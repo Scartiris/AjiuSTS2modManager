@@ -1,0 +1,9 @@
+# Preserve the original source and binary resources used for v1.0.10 builds.
+src/** -text
+*.md text eol=lf
+*.png binary
+*.jpg binary
+*.ico binary
+*.dll binary
+*.webp binary
+

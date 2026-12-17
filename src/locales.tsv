@@ -1,0 +1,2029 @@
+阿九的尖塔Mod管理器	阿九的尖塔Mod管理器	阿九的尖塔Mod管理器
+关于阿九的尖塔Mod管理器	About 阿九的尖塔Mod管理器	阿九的尖塔Mod管理器 について
+阿九大魔王　✦　Mod Manager v1.0	阿九大魔王　✦　Mod Manager v1.0	阿九大魔王　✦　Mod Manager v1.0
+管理播放集，置顶、对比或还原	Pin, compare or restore playsets	プレイセットの固定・比較・復元
+播放集	Playsets	プレイセット
+选择播放集	Choose a playset	プレイセットを選択
+新建	New	新規
+保存到所选播放集 (Ctrl+S)	Save to the selected playset (Ctrl+S)	選択中のプレイセットを保存 (Ctrl+S)
+保存	Save	保存
+重命名 / 删除播放集	Rename or delete a playset	プレイセットの名前変更・削除
+播放集管理	Manage playsets	プレイセットを管理
+一键复制当前列表的联机码，发送给好友	Copy a co-op code for this list to share with friends	このリストのマルチ用コードをコピーしてフレンドと共有
+复制联机码	Copy co-op code	共有コードをコピー
+粘贴联机码、对比、导入或导出 JSON	Paste a code, compare lists or import and export JSON	コードの貼り付け、リストの比較、JSONの入出力
+导入 / 导出	Import / Export	入出力
+设置	Settings	設定
+重新扫描游戏与工坊目录 (F5)	Rescan the game and Workshop folders (F5)	ゲームとワークショップのフォルダーを再スキャン (F5)
+重新扫描	Rescan	再スキャン
+创意工坊	Workshop	ワークショップ
+从本地 ZIP 文件安装 MOD	Install a mod from a local ZIP file	ローカルのZIPからMODをインストール
+安装	Install	導入
+创作中心 · 上传新 MOD / 更新我的 MOD	Creator Center · Upload a mod or update one of your Workshop items	クリエイターセンター · 新規投稿・自作MODの更新
+上传 / 更新	Upload / Update	投稿 / 更新
+工具	Tools	ツール
+备份	Backups	バックアップ
+与还原	& Restore	と復元
+自动检查冲突、覆盖风险和前置依赖	Check for conflicts, potential overrides and missing dependencies	競合、上書きの可能性、前提MODを自動チェック
+切换游戏的 MOD 总开关	Turn all mods on or off for the game	ゲーム全体のMODをオン・オフ
+应用更改	Apply changes	変更を適用
+启动游戏	Play	ゲーム開始
+正在扫描本地与创意工坊 MOD…	Scanning local and Workshop mods…	ローカルとワークショップのMODをスキャン中…
+(行	(line	（行
+同时启用了相同 ID 的 MOD	Multiple enabled mods have the same ID	同じIDのMODが複数有効になっています
+游戏版本超过声明的上限	Your game version exceeds the supported maximum	ゲームのバージョンが対応上限を超えています
+游戏版本至少需要	Minimum game version	必要なゲームバージョン
+尚未安装	Not installed	未インストール
+未启用	Disabled	無効
+至少需要	Needs at least	必要な最低バージョン
+不能高于	Must not exceed	対応上限
+检测到循环依赖，已保留原顺序。请查看相关 MOD 的前置要求。	A dependency cycle was found. The original order was kept. Check the affected requirements.	前提MODが循環しています。元の順序を維持しました。該当MODの依存関係を確認してください。
+缺少前置 MOD，请先安装	Missing dependencies. Install these first	前提 MOD が不足しています。先にインストールしてください
+同时启用前置 MOD？	Enable dependencies too?	前提MODも有効にしますか？
+此 MOD 还需要	This mod also requires	このMODには次の前提MODも必要です
+一起启用	Enable all	まとめて有効化
+一起停用关联 MOD？	Disable dependent mods too?	関連するMODも無効にしますか？
+以下 MOD 需要该前置，继续将同时停用它们。	The following mods require this one. Continuing will also disable them.	次のMODはこのMODに依存しているため、一緒に無効になります。
+一起停用	Disable all	まとめて無効化
+Mod Launch Manager 启用时固定排在首位	Mod Launch Manager is pinned first when enabled	Mod Launch Manager は有効時に先頭に固定されます
+全部	All	すべて
+本地	Local	ローカル
+影响玩法	Affects gameplay	ゲームに影響
+不影响玩法	Cosmetic / UI	ゲームに影響なし
+新增	New	新規
+最近变动	Recent changes	最近の変更
+收藏	Favorites	お気に入り
+已锁定	Locked	ロック中
+有提示	Alerts	要確認
+覆盖风险	Override risk	上書きの可能性
+已隐藏	Hidden	非表示
+未启用 MOD	Disabled mods	無効なMOD
+已启用 MOD	Enabled mods	有効なMOD
+工坊图库 · 查看 MOD 封面、补图与缓存设置	Workshop gallery · Browse covers and manage the cache	ワークショップの画像一覧・取得・キャッシュ設定
+批量	Batch	一括
+依赖排序	Sort by dependencies	依存順に整列
+按前置依赖和自定义规则调整加载顺序	Order mods by dependencies and custom rules	依存関係とカスタムルールに従って読み込み順を調整
+更多操作	More actions	その他の操作
+筛选	Filter	フィルター
+按状态筛选	Filter by status	状態で絞り込む
+按 MOD 类型筛选	Filter by mod type	MODの種類で絞り込む
+按类型筛选	Filter by type	種類で絞り込む
+全部类型	All types	全種類
+搜索 MOD、作者、备注	Mods, authors, notes	MOD・作者・メモを検索
+搜索 MOD	Find a mod	MODを検索
+列表显示排序	Sort view	表示順
+列表显示排序 ·	Sort view ·	表示順 ·
+降序	↓	降順
+升序	↑	昇順
+单击选中，双击查看大图	Click to select, double-click to enlarge	クリックで選択、ダブルクリックで拡大
+上移一位，按住 Shift 置顶	Move up, or hold Shift to move to the top	1つ上へ。Shiftを押しながらで先頭へ
+下移一位，按住 Shift 置底	Move down, or hold Shift to move to the bottom	1つ下へ。Shiftを押しながらで末尾へ
+停用	Disable	無効化
+启用	Enable	有効化
+Ctrl 多选，Shift 连选，右键更多操作	Ctrl for multiple, Shift for a range, right-click for more	Ctrlで複数選択、Shiftで範囲選択、右クリックでメニュー
+加载顺序	Load order	読み込み順
+工坊	Steam	工房
+在 Steam 中打开此 MOD	Open this mod in Steam	SteamでこのMODを開く
+请检查	Check	要確認
+覆盖	Override	上書き
+作者未注明	Unknown author	作者不明
+未找到 MOD	No mods found	MODが見つかりません
+从中间列表添加 MOD	Add mods from the middle list	中央のリストからMODを追加してください
+所有 MOD 都已启用	All mods are enabled	すべてのMODが有効です
+没有匹配的 MOD	No matching mods	一致するMODがありません
+清除筛选	Clear filters	絞り込みを解除
+打开设置	Open settings	設定を開く
+放大书房封面	Enlarge the reading room artwork	書斎のイラストを拡大
+查看大图	Enlarge	拡大表示
+尚未发现 MOD	No mods yet	MODはまだありません
+订阅创意工坊 MOD 或将本地 MOD 放入游戏的 Mods 目录后，点击重新扫描。	Subscribe on the Workshop or put your local mods in the game’s Mods folder, then click Rescan.	ワークショップで購読するか、ゲームのModsフォルダーにMODを入れてから再スキャンしてください。
+检查路径	Check paths	パスを確認
+启动器方案	Launcher plan	ランチャー設定
+当前游戏配置	Game settings	現在のゲーム設定
+项提示	alerts	件の注意
+组覆盖	overrides	組の上書き
+项扫描提示	scan alerts	件のスキャン通知
+通过	Passed	問題なし
+杀戮尖塔 2	Slay the Spire 2	Slay the Spire 2
+MOD 已开启	Mods on	MOD有効
+总开关已关闭	Mods off	MOD無効
+全部 MOD	All mods	全MOD
+已选	Selected	選択済み
+未选	Inactive	未選択
+工坊封面	Workshop covers	工房のカバー画像
+冲突与依赖	Conflict check	競合と依存関係
+更新与安装记录	Updates & installs	更新・導入履歴
+项变动	changes	件の変更
+查看	View	表示
+还缺	Missing	未取得
+张工坊图	Workshop covers	枚のカバー画像
+客户端补图	Fetch via Steam	Steamから取得
+单击任意 MOD 查看封面与详情，按	Select a mod for details. Press	MODを選択して詳細を表示。
+回到书房。	to return here.	で書斎に戻ります。
+我的播放集	My playsets	プレイセット
+联机前体检	Co-op check	マルチ診断
+未注明	Unknown	記載なし
+（可选）	(optional)	（任意）
+未安装	Not installed	未導入
+查看前置	View dependency	前提MODを見る
+取消选中	Deselect	選択解除
+取消选中，回到书房 (Esc)	Deselect and return to the reading room (Esc)	選択を解除して書斎に戻る (Esc)
+STEAM 创意工坊	STEAM WORKSHOP	STEAM ワークショップ
+本地 MOD	LOCAL MOD	ローカルMOD
+新增 · 未写入配置	New · not applied	新規 · 未適用
+作者	Author	作者
+版本	Version	バージョン
+是	Yes	はい
+否	No	いいえ
+创意工坊 ID	Workshop ID	工房ID
+安装来源	Installed from	導入元
+本地目录	Local folder	ローカルフォルダー
+简介	Description	説明
+作者没有提供简介。	The author did not include a description.	作者による説明はありません。
+创意工坊详情	Workshop details	ワークショップの詳細
+前置 MOD	Dependencies	前提MOD
+无前置要求	No dependencies	前提MODなし
+依赖此 MOD	Required by	このMODを必要とするMOD
+文件夹	Folders	フォルダー
+本地位置	Local path	ローカルの保存先
+文件更新于	File updated	ファイル更新日
+订阅于	Subscribed	購読日
+游戏 ≥	Game ≥	ゲーム ≥
+目录	Folder	フォルダー
+Steam 工坊	Steam Workshop	Steam工房
+在 Steam 客户端中打开此 MOD（Shift + W）	Open this mod in the Steam client (Shift + W)	SteamクライアントでこのMODを開く (Shift + W)
+工坊搜索	Find on Steam	工房を検索
+个 MOD  ·	mods ·	個のMOD ·
+个已选	selected	個選択中
+冲突检查	Conflicts	競合チェック
+正常	Clear	問題なし
+检查冲突、依赖和资源覆盖 ·	Check conflicts, dependencies and overrides ·	競合・依存・上書きをチェック ·
+个 MOD	mods	個のMOD
+应用列表	Apply list	リストを適用
+MOD 总开关	Mods	MOD全体
+另存当前配置为播放集 (Ctrl+S)	Save the current list as a new playset (Ctrl+S)	現在のリストを新規プレイセットとして保存 (Ctrl+S)
+更新当前播放集 (Ctrl+S)	Update this playset (Ctrl+S)	現在のプレイセットを更新 (Ctrl+S)
+关闭	Close	閉じる
+确定	OK	OK
+取消	Cancel	キャンセル
+播放集名称	Playset name	プレイセット名
+输入名称	Enter a name	名前を入力
+请填写有效的播放集名称	Enter a valid playset name.	有効なプレイセット名を入力してください。
+游戏目录	Game folder	ゲームフォルダー
+游戏配置	Game settings	ゲーム設定
+工坊目录	Workshop folder	ワークショップフォルダー
+管理器数据	Manager data	管理データ
+阿九的尖塔Mod管理器 v1.0　·　杀戮尖塔 2	阿九的尖塔Mod管理器 v1.0　·　Slay the Spire 2	阿九的尖塔Mod管理器 v1.0　·　Slay the Spire 2
+未找到	Not found	見つかりません
+打开	Open	開く
+更改	Change	変更
+后台识别工坊封面与标签	Fetch Workshop covers and tags in the background	工房のカバーとタグをバックグラウンドで取得
+按编号从 Steam 读取公开资料，缓存 48 小时。关闭后只显示已有缓存与随包预览。	Look up public Steam data by item ID and cache it for 48 hours. Turn this off to use cached and bundled images only.	作品IDでSteamの公開情報を取得し、48時間保存します。オフにすると保存済みの画像と同梱画像のみを表示します。
+已关闭	Off	オフ
+已开启	On	オン
+用 Steam 客户端自动补全缺图	Fetch missing covers via the Steam client	不足画像をSteamクライアントから自動取得
+只在缺图时查询已安装作品。客户端可能短暂显示游戏运行中。	Only looks up installed items with missing covers. Steam may briefly show the game as running.	画像未取得の導入済み作品のみを照会します。Steamで一時的にゲーム起動中と表示されることがあります。
+游戏配置请选对应账号的 settings.save。按 F5 重新扫描，Ctrl+S 保存播放集，Ctrl+Z 撤销，按住 Shift 点击排序箭头可置顶或置底。	Choose settings.save for the correct account. F5 rescans, Ctrl+S saves a playset and Ctrl+Z undoes a change. Shift-click a move arrow to jump to either end.	対象アカウントのsettings.saveを選んでください。F5で再スキャン、Ctrl+Sで保存、Ctrl+Zで元に戻します。Shiftを押して矢印をクリックすると先頭・末尾に移動します。
+更换封面	Change artwork	表紙の変更
+恢复自动检测	Auto-detect paths	自動検出に戻す
+完成	Done	完了
+每次应用或还原前会自动备份。还原时仅替换 MOD 配置和已备份的启动器方案，保留当前画面、音量和按键设置。	Applying and restoring both create a backup first. Restore changes only mod settings and the saved launcher plan. Video, sound and controls stay as they are.	適用や復元の前にバックアップを自動作成します。復元するのはMOD設定と保存済みのランチャー設定のみです。映像、音量、キー設定は維持されます。
+已启用	Enabled	有効
+总开关关闭	Mods off	MOD全体がオフ
+含启动器方案	Includes launcher plan	ランチャー設定あり
+还原	Restore	復元
+还没有备份。	No backups yet.	バックアップはまだありません。
+备份与还原	Backup & restore	バックアップと復元
+打开备份目录	Open backup folder	バックアップ先を開く
+还原 MOD 配置？	Restore mod settings?	MOD設定を復元しますか？
+将还原至	Restore to	復元先
+，未保存的调整会被放弃。	. Unsaved changes will be lost.	。未保存の変更は失われます。
+确认还原	Restore now	復元する
+已还原 MOD 配置	Mod settings restored	MOD設定を復元しました
+个 MOD · 停用	mods · Disable	個のMOD · 無効化
+个	items	件
+关闭 MOD 总开关，保留所选列表	Turn off all mods while keeping the selection	選択を維持してMOD全体をオフにする
+将启用	Enable	有効化
+将停用	Disable	無効化
+以下新增项目将记为未启用	These new items will be marked as disabled	次の新規項目は無効として記録されます
+将按右侧顺序更新游戏的 MOD 配置	Mod settings will follow the order on the right	右側の順番でMOD設定を更新します
+，并同步 Mod Launch Manager 的启动方案	and sync with Mod Launch Manager	。Mod Launch Managerにも同期します
+。写入前会自动备份。	. A backup will be made first.	。先にバックアップを作成します。
+发现	Found	検出
+项依赖或文件提示，请先检查。	dependency or file alerts. Review them first.	件の依存・ファイル通知があります。先に確認してください。
+有	Found	検出
+组资源覆盖风险。可在“冲突检查”中查看文件明细。	possible overrides. See Conflicts for file details.	組の上書き候補があります。競合チェックで詳細を確認できます。
+确认应用更改	Apply changes?	変更を適用しますか？
+应用并启动	Apply & play	適用して起動
+确认应用	Apply	適用する
+配置已应用，原配置已备份	Applied and backed up the previous settings	適用し、元の設定をバックアップしました
+。原播放集未覆盖	. Original playset kept.	。元のプレイセットを維持しました
+管理我的播放集	Manage playsets	プレイセットを管理
+另存为新播放集	Save as new playset	新しいプレイセットとして保存
+重命名	Rename	名前を変更
+删除播放集	Delete playset	プレイセットを削除
+撤销上次调整	Undo last change	直前の変更を元に戻す
+重做	Redo	やり直す
+回到游戏配置	Return to game settings	ゲーム設定に戻す
+删除播放集？	Delete playset?	プレイセットを削除しますか？
+仅删除本机播放集“	Delete the local playset “	ローカルのプレイセット「
+”，不改动游戏文件。	” without changing game files.	」を削除します。ゲームファイルは変更しません。
+删除	Delete	削除
+当前调整尚未应用。选择直接启动时，游戏沿用磁盘中的配置。	There are unapplied changes. Playing now uses the settings on disk.	未適用の変更があります。そのまま起動すると保存済みの設定が使われます。
+检测到新增 MOD 或启动器方案差异。直接启动将由游戏和已有启动器处理。	New mods or a different launcher plan were found. If you play now, the game and launcher will handle them.	新規MODまたはランチャー設定の差があります。そのまま起動するとゲームとランチャーに処理を任せます。
+直接启动	Play now	そのまま起動
+启动请求已发送至 Steam	Launch request sent to Steam	Steamに起動をリクエストしました
+本地 MOD 目录	Local mods folder	ローカルMODフォルダー
+游戏配置目录	Game settings folder	ゲーム設定フォルダー
+游戏日志	Game logs	ゲームログ
+正在扫描 MOD…	Scanning mods…	MODをスキャン中…
+扫描完成 ·	Scan complete ·	スキャン完了 ·
+项变化，可在工具中查看	changes. See Tools for details.	件の変更。ツールで確認できます
+工坊图库	Cover gallery	カバー一覧
+查看已隐藏的 MOD	Show hidden mods	非表示のMODを表示
+取消全部隐藏	Unhide all	すべて再表示
+清除搜索和筛选	Clear search and filters	検索と絞り込みを解除
+全选筛选结果	Select all results	検索結果をすべて選択
+故障排查	Troubleshooting	トラブルシューティング
+按依赖排序	Sort by dependencies	依存関係で並べ替え
+自定义加载顺序	Custom load order	読み込み順を指定
+冲突与依赖检查	Conflicts and dependencies	競合・依存関係のチェック
+补齐前置并排序	Add dependencies and sort	前提MODを追加して並べ替え
+生成联机播放集	Create co-op playset	マルチ用プレイセットを作成
+全部停用	Disable all	すべて無効にする
+停用筛选结果	Disable filtered mods	絞り込んだMODを無効化
+文件夹管理	Manage folders	フォルダーを管理
+启用筛选结果	Enable filtered mods	絞り込んだMODを有効化
+隐藏筛选结果	Hide filtered mods	絞り込んだMODを非表示にする
+当前顺序已满足已安装的前置顺序	Installed dependencies are already in order.	前提MODはすでに正しく並んでいます。
+已按前置要求和顺序规则调整，可按 Ctrl+Z 撤销	Sorted by dependencies and custom rules. Ctrl+Z to undo.	前提MODとルールに従って並べ替えました。Ctrl+Zで元に戻せます。
+批量停用	Disable multiple mods	複数のMODを無効化
+个 MOD，包括依赖这些项目的已启用 MOD。	mods, including any enabled mods that depend on them.	個のMOD。これらに依存する有効なMODも含まれます。
+没有可撤销的调整	Nothing to undo	元に戻せる操作はありません
+没有可重做的调整	Nothing to redo	やり直せる操作はありません
+前置库	Libraries	前提ライブラリ
+角色	Characters	キャラクター
+卡牌	Cards	カード
+遗物	Relics	レリック
+玩法扩展	Gameplay	ゲーム拡張
+皮肤	Skins	スキン
+卡面	Card art	カードイラスト
+动画特效	Animation & VFX	演出・エフェクト
+界面	Interface	UI
+音效音乐	Audio	音楽・効果音
+汉化文本	Translation	翻訳
+联机	Co-op	マルチ
+存档	Saves	セーブ
+辅助工具	Utilities	ツール
+兼容补丁	Compatibility	互換パッチ
+药水	Potions	ポーション
+事件	Events	イベント
+怪物	Monsters	モンスター
+章节地图	Acts & maps	幕・マップ
+其他	Other	その他
+手动标注	Manual	手動設定
+工坊标签 + 本地推断	Workshop tags and local detection	工房タグとローカル判定
+本地推断	Local detection	ローカル判定
+标注 MOD 类型	Set mod types	MODの種類を設定
+可选择多个类别，点击顺序决定主标签。	Choose one or more types. The first becomes the primary tag.	複数選択できます。最初に選んだ種類がメインタグになります。
+本地与工坊识别	Detected types	自動検出した種類
+原始工坊标签	Original Workshop tags	元の工房タグ
+暂无缓存	Not cached	キャッシュなし
+恢复自动识别	Use automatic detection	自動判定に戻す
+保存标签	Save tags	タグを保存
+请至少选择一个分类	Select at least one type.	種類を1つ以上選択してください。
+已更新分类	Types updated	種類を更新しました
+MOD ID 相同或仅大小写不同	Duplicate mod IDs, ignoring case	大文字・小文字を区別しない場合にIDが重複
+你设置的互斥规则	Your mutual exclusion rule	設定した排他ルール
+清单声明互斥	Incompatibility declared in the manifest	マニフェストに非互換の記載あり
+循环依赖 ·	Dependency cycle ·	依存関係の循環 ·
+发现可能的冲突	Possible conflicts	競合の可能性
+资源覆盖有时是有意替换。继续只调整当前草稿，可在冲突检查中查看详情。	Some overrides are intentional. This changes only your current draft. See Conflicts for details.	意図的な上書きもあります。現在の下書きのみを変更します。競合チェックで詳細を確認できます。
+仍然加入	Add anyway	そのまま追加
+示例	Examples	例
+图集布局不同	Different atlas layouts	アトラスの配置が異なります
+资源可能互相覆盖	Resources may override each other	リソースが上書きされる可能性があります
+文本或导入信息不同	Text or import settings differ	テキストまたはインポート設定に差があります
+个同名路径	matching paths	件の同名パス
+与	and	と
+查看其余	Show remaining	残りを表示
+条	entries	件
+重叠路径过多，已折叠次要结果。	Many paths overlap. Lower-priority results were collapsed.	重複パスが多いため、優先度の低い結果を折りたたみました。
+扫描	Scanned	スキャン済み
+个 PCK，共	PCKs with	個のPCK、合計
+条目录记录。忽略常见工程文件和内容相同的资源。	entries. Common project files and identical resources were excluded.	件の項目。同一内容のリソースと一般的なプロジェクトファイルは除外しました。
+阿九的尖塔Mod管理器 · 配置检查	阿九的尖塔Mod管理器 · Configuration report	阿九的尖塔Mod管理器 · 設定レポート
+游戏	Game	ゲーム
+个 MOD · 已选	mods · Selected	個のMOD · 選択
+· 总开关	· Mods	· MOD全体
+开	On	オン
+关	Off	オフ
+个 PCK，	PCKs,	個のPCK、
+条资源目录记录	resource entries	件のリソース
+[需处理]	[Action needed]	[要対応]
+提示	Notice	通知
+个路径	paths	パス
+当前加载顺序	Current load order	現在の読み込み順
+仅依据安装的 MOD 清单和可读取的 PCK 目录检查，代码层与运行时行为请结合游戏日志验证。	Checks use installed manifests and readable PCK indexes. Check the game log for code and runtime issues.	導入済みのマニフェストと読み取れるPCK索引を検査します。コードや実行時の動作はゲームログで確認してください。
+当前列表	Current list	現在のリスト
+未同时启用	Not active together	同時に有効でない組み合わせ
+扫描详情	Scan details	スキャン詳細
+项需检查　·	need review ·	件の要確認 ·
+组覆盖风险　·	possible overrides ·	組の上書き候補 ·
+组提示	notices	組の通知
+依据清单、依赖关系与可读的 PCK 资源目录。资源重叠不能直接判定不兼容，DLL 运行时行为需进游戏确认。	Checks use manifests, dependencies and readable PCK indexes. Shared resources can be intentional. Test DLL behavior in the game.	マニフェスト、依存関係、読み取れるPCK索引を検査します。重複リソースには意図的なものもあります。DLLの動作はゲーム内で確認してください。
+未发现缺失前置、版本超限、启用项重复或已声明的互斥问题。	No missing dependencies, version issues, duplicate enabled IDs or declared conflicts were detected.	前提MOD不足、対応バージョン外、有効IDの重複、宣言済みの競合は見つかりませんでした。
+点击 MOD 名称可定位。遇到卡图、皮肤或界面异常，建议先建测试播放集，每次只保留一方验证。	Click a mod name to locate it. For art, skin or UI issues, make a test playset and try one side of the pair at a time.	MOD名をクリックするとリストに移動します。画像・スキン・UIに問題がある場合は、テスト用プレイセットで片方ずつ試してください。
+较低风险 ·	Low risk ·	低リスク ·
+组文本或导入差异	text or import differences	組のテキスト・インポート差異
+这些组合当前没有同时启用。仅在尝试一起启用时提醒。	These pairs are not active together. An alert appears only when enabling both.	現在は同時に有効になっていません。両方を有効にしようとしたときに通知します。
+未发现重叠资源。	No overlapping resources found.	重複リソースは見つかりませんでした。
+新增 · 尚未写入游戏配置	New · not in game settings yet	新規 · ゲーム設定に未登録
+无	None	なし
+游戏可能在首次启动时自动加载未记录项目。点击“应用更改”可明确写入启停状态。	The game may load unlisted mods on first launch. Use Apply changes to set their status explicitly.	未登録のMODは初回起動時に自動で読み込まれることがあります。「変更を適用」で有効・無効を保存できます。
+旧记录 · 未找到文件	Older entries · files missing	古い記録 · ファイルなし
+游戏与启动器方案有差异，可用顶部播放集切换查看。	The game and launcher lists differ. Switch playsets at the top to compare.	ゲームとランチャーのリストが異なります。上部のプレイセットを切り替えて確認してください。
+方案与游戏列表相符。	The plan matches the game list.	ランチャーとゲームのリストは一致しています。
+总开关开启且已启用该 MOD 时，应用会同步两份配置。	When mods and this launcher are enabled, Apply syncs both configurations.	MOD全体とこのランチャーが有効な場合、適用時に両方の設定を同期します。
+已忽略的资源重叠	Ignored resource overlaps	無視した重複リソース
+恢复 ·	Restore ·	復元 ·
+扫描提示	Scan alerts	スキャン通知
+自定义互斥	Custom exclusions	カスタム排他設定
+右键 MOD 可以设置一对互斥项目。	Right-click a mod to flag a pair as incompatible.	MODを右クリックすると、同時に使わない組み合わせを指定できます。
+上次游戏日志	Last game log	前回のゲームログ
+条不同的 MOD 相关错误或警告。显示最近 40 条。日志可能对应旧方案，归属仅供参考。	distinct mod errors or warnings. Showing the latest 40. The log may be from another playset. Check the source before drawing conclusions.	種類のMOD関連エラー・警告。直近40件を表示します。別のプレイセットのログの場合があります。原因の推定は参考情報です。
+还没有找到 godot.log。	No godot.log found.	godot.logが見つかりません。
+打开游戏日志目录	Open game log folder	ゲームログフォルダーを開く
+个纳入比对的 PCK 资源	PCK resources compared	件のPCKリソースを比較
+没有此项的清单错误提示。	No manifest errors for this item.	このMODのマニフェストに問題は見つかりません。
+含未同时启用的组合。	Includes pairs that are not enabled together.	同時に有効でない組み合わせも含みます。
+未发现与其他包重叠的有效资源。	No relevant resources overlap with other packs.	他のパックと重複する対象リソースはありません。
+复制报告	Copy report	レポートをコピー
+顺序规则	Order rules	順序ルール
+检查报告和加载顺序已复制	Report and load order copied	レポートと読み込み順をコピーしました
+前置已齐全，当前顺序符合声明要求	All dependencies are present and ordered correctly.	前提MODはすべて揃い、指定の順序になっています。
+按依赖调整播放集？	Adjust playset for dependencies?	依存関係に合わせて調整しますか？
+同时启用	Also enable	同時に有効化
+前置项目将排在使用它们的 MOD 前面。不会自动停用出现资源覆盖的项目。	Dependencies will load first. Mods with overlapping resources will stay enabled.	前提MODを先に読み込みます。上書きのあるMODも有効のままです。
+仍需安装	Still needed	未導入
+调整列表	Adjust list	リストを調整
+设置互斥提醒	Set an incompatibility alert	排他通知を設定
+选择不希望一起启用的另一个 MOD。以后加载播放集或启用相关 MOD 时会自动提示。	Select another mod you do not want to use with this one. You will be warned when enabling both or loading a playset that contains them.	一緒に使わないMODを選んでください。両方を有効にするときやプレイセットの読み込み時に通知します。
+可在“冲突检查 → 扫描详情”中移除规则。	Remove this rule under Conflicts → Scan details.	「競合チェック → スキャン詳細」でルールを削除できます。
+保存规则	Save rule	ルールを保存
+已保存这对 MOD 的互斥规则	Incompatibility rule saved	排他ルールを保存しました
+阿九的尖塔Mod管理器　v1.0	阿九的尖塔Mod管理器　v1.0	阿九的尖塔Mod管理器　v1.0
+为《杀戮尖塔 2》Steam 版制作。角色原画由阿九提供。	For Slay the Spire 2 on Steam. Original character artwork by 阿九.	Steam版『Slay the Spire 2』用です。キャラクター原画は阿九提供です。
+默认显示书房。单击 MOD 切换左侧封面，点大图放大，按 Esc 回到书房。双击行内文字切换启停，拖动调整顺序。Ctrl 多选，Shift 连选，Ctrl+A 选择本栏全部。右键可收藏、锁定、标注类型、记笔记或指定互斥组合。顶部“播放集”管理多套配置。	Select a mod to show its cover. Click the cover to enlarge it, or press Esc to return to the reading room. Double-click row text to toggle a mod. Drag to reorder. Use Ctrl, Shift or Ctrl+A for multiple, range or full-column selection. Right-click for favorites, locks, categories, notes and exclusion rules. Manage configurations under Playsets.	MODを選ぶと表紙が切り替わります。画像クリックで拡大、Escで書斎に戻ります。行の文字をダブルクリックして有効・無効を切り替え、ドラッグで順序を変更できます。Ctrlで複数、Shiftで範囲、Ctrl+Aで列全体を選択します。右クリックでお気に入り、ロック、分類、メモ、排他ルールを設定できます。複数の構成は「プレイセット」で管理します。
+Ctrl+S 保存播放集　Ctrl+Z 撤销　Ctrl+Y 重做　F5 重新扫描	Ctrl+S Save　Ctrl+Z Undo　Ctrl+Y Redo　F5 Rescan	Ctrl+S 保存　Ctrl+Z 元に戻す　Ctrl+Y やり直し　F5 再スキャン
+第三方许可	Third-party licenses	サードパーティライセンス
+创作中心 · 上传与更新	Creator Center · Upload & update	クリエイターセンター · 投稿・更新
+扫描本地 MOD 文件	Scan local mod files	ローカルのMODをスキャン
+我的文件夹	My folders	マイフォルダー
+继续故障排查	Resume troubleshooting	診断を続ける
+读取 Steam 订阅时间	Read Steam subscriptions	Steamの購読情報を取得
+工坊图库与封面	Workshop cover gallery	工房のカバー一覧
+刷新工坊信息	Refresh Workshop details	工房情報を更新
+打开目录	Open folder	フォルダーを開く
+最近游戏日志	Recent game log	最近のゲームログ
+已移出的本地 MOD	Removed local mods	退避したローカルMOD
+撤销调整	Undo	元に戻す
+重做调整	Redo	やり直す
+更换管理器封面	Change manager artwork	管理画面の表紙を変更
+关于阿九	About 阿九	阿九について
+已取消	Removed	解除しました
+已	Applied	設定しました
+锁定	Lock	ロック
+本机备注	Local note	ローカルメモ
+例如 与某个皮肤搭配使用，或只在单人模式开启	For example, pair with a skin or enable only when playing solo	例　特定のスキンと組み合わせる、ソロ時のみ有効にする
+可从搜索框查找备注。联机码不会包含此内容。	Notes are searchable and stay out of co-op codes.	メモは検索できます。共有コードには含まれません。
+联机播放集 · 保留影响玩法、未注明、联机及前置项目	Co-op playset · Keeps gameplay, unclassified, multiplayer and required mods	マルチ用 · ゲームに影響するMOD、未指定、マルチ、前提MODを保持
+联机搭配	Co-op setup	マルチ構成
+按清单初筛，请和好友对比后再联机。	Filtered by manifest. Compare with friends before playing.	マニフェストによる一次判定です。開始前にフレンドと比較してください。
+修改类型	Edit types	種類を変更
+已收藏	Favorite	お気に入り
+备注	Note	メモ
+检查	Check	確認
+移出本地 MOD	Move local mod out	ローカルMODを退避
+请等待上一项操作完成	Wait for the previous action to finish.	前の操作が終わるまでお待ちください。
+书房封面	Reading room cover	書斎の表紙
+未选中 MOD 时左侧显示书房封面，选中后自动显示对应的 MOD 封面。图片只在本机使用。支持 PNG、JPG、BMP，推荐 1920 × 1088 或相近比例，管理器会保留原图。	The reading room appears until you select a mod. Its cover then appears on the left. Images stay on this PC. Use PNG, JPG or BMP, ideally near 1920 × 1088. The original is kept.	MODの未選択時は書斎、選択時はそのMODの表紙を左に表示します。画像はこのPCに保存されます。PNG・JPG・BMP対応。1920 × 1088前後を推奨します。元画像は保持します。
+恢复书房封面	Restore reading room	書斎の表紙に戻す
+选择图片	Choose image	画像を選択
+恢复书房封面？	Restore reading room artwork?	書斎の表紙に戻しますか？
+移除管理器中的自定义封面副本，保留你的原图。	Removes the manager’s custom copy and keeps your original file.	管理画面のカスタム表紙のコピーのみを削除し、元画像は保持します。
+恢复	Restore	元に戻す
+阿九的书房	阿九’s reading room	阿九の書斎
+管理器封面设置	Cover settings	表紙の設定
+安装与识别本地 MOD	Install and detect local mods	ローカルMODの導入と検出
+选择文件来源	Choose a source	ファイルを選択
+扫描时只读取清单和文件信息。安装到游戏的 Mods 子目录，不覆盖已有内容。	Scanning reads only manifests and file information. Installation uses the game’s Mods folder and leaves existing files intact.	スキャンはマニフェストとファイル情報だけを読み込みます。ゲームのModsフォルダーに導入し、既存の内容は上書きしません。
+选择单个 MOD 的 ZIP 包	Choose a single-mod ZIP	1つのMODを含むZIPを選択
+从其他文件夹识别 MOD	Find mods in another folder	別のフォルダーからMODを検出
+查看游戏 Mods 文件夹 ·	Check game Mods folder ·	ゲームのModsフォルダーを確認 ·
+个待检查文件	files to review	件の確認対象
+还原已移出的 MOD	Restore a removed mod	退避したMODを復元
+正在读取 ZIP 清单…	Reading ZIP manifest…	ZIPのマニフェストを読み取り中…
+请先停用该 MOD	Disable this mod first	先にこのMODを無効にしてください
+为保护加载列表，请先停用并应用更改，然后再移出这个文件夹。	To protect your load order, disable the mod and apply the list before moving its folder.	読み込み順を維持するため、無効にして設定を適用してからフォルダーを退避してください。
+该 MOD 已锁定	This mod is locked	このMODはロックされています
+只允许本次移出，锁定标记继续保留。	Allow this move only. The lock will stay in place.	今回の退避だけを許可し、ロックを維持します。
+允许移出	Allow move	退避を許可
+移出本地 MOD？	Move this local mod out?	このローカルMODを退避しますか？
+将整个独立目录连同其内部文件移至游戏目录下的 .SpireModDesk\Removed。	The entire mod folder will move to .SpireModDesk\Removed under the game folder.	ゲームフォルダー内の.SpireModDesk\Removedにフォルダーごと移動します。
+可在“工具 → 已移出的本地 MOD”中还原。	Restore it under Tools → Removed local mods.	「ツール → 退避したローカルMOD」で復元できます。
+移出	Move out	退避する
+正在移出本地 MOD…	Moving local mod…	ローカルMODを退避中…
+已移出，可通过工具菜单还原	Moved. Restore it from Tools.	退避しました。ツールから復元できます。
+没有移出的本地 MOD。	No local mods in storage.	退避したローカルMODはありません。
+还原本地 MOD？	Restore this local mod?	このローカルMODを復元しますか？
+将	Move	対象
+放回 Mods 目录。原有启停记录仍会生效。	back to Mods. Previous enable and disable settings still apply.	をModsに戻します。以前の有効・無効の記録が適用されます。
+正在还原…	Restoring…	復元中…
+已还原并重新扫描	Restored and rescanned	復元して再スキャンしました
+正在检查文件夹和清单…	Checking folders and manifests…	フォルダーとマニフェストを確認中…
+尚未找到游戏路径	Game path not found	ゲームの場所が見つかりません
+完整清单 ·	Valid manifests ·	有効なマニフェスト ·
+定位	Locate	移動
+没有找到带有效清单的本地 MOD。	No local mods with valid manifests were found.	有効なマニフェストを持つローカルMODがありません。
+压缩包与待检查文件 ·	Archives and files to review ·	圧縮ファイル・要確認ファイル ·
+单独的 DLL 或 PCK 可能是依赖或资源。请使用作者提供的完整 MOD 与 JSON 清单，管理器不会运行或自动启用散件。	Standalone DLL or PCK files may be libraries or resources. Use the author’s full mod and JSON manifest. Loose files are never run or enabled automatically.	単体のDLLやPCKはライブラリやリソースの場合があります。作者配布のMOD一式とJSONマニフェストを使用してください。単体ファイルは実行も自動有効化もしません。
+扫描本地文件夹	Scan a local folder	ローカルフォルダーをスキャン
+扫描其他文件夹	Scan another folder	別のフォルダーをスキャン
+核对清单与文件…	Checking the manifest and files…	マニフェストとファイルを確認中…
+个文件	files	ファイル
+已排除	Excluded	除外済み
+个无关或非分发文件。	unrelated or non-release files.	件の無関係なファイル・非配布ファイル。
+检查本次文件清单	Review the file list	ファイル一覧を確認
+确认安装本地 MOD	Install local mod?	ローカルMODの導入を確認
+包含 DLL，游戏启动时可执行其中的代码。	Contains a DLL. Its code can run when the game starts.	DLLを含みます。ゲーム起動時にコードが実行される可能性があります。
+只安装可信作者提供的内容。	Only install mods from authors you trust.	信頼できる作者のMODのみを導入してください。
+不会主动改写游戏配置。新增项目可能被游戏自动加载，请在启动前确认启停并应用列表。	Game settings will stay unchanged. The game may load new mods automatically. Review and apply your list before playing.	ゲーム設定は変更しません。新規MODが自動で読み込まれる場合があります。起動前に有効・無効を確認し、リストを適用してください。
+安装到 Mods	Install to Mods	Modsに導入
+正在安装并检查文件…	Installing and checking files…	導入とファイル検証を実行中…
+已安装	Installed	導入済み
+，请确认启停状态	. Review the enabled state.	。有効・無効を確認してください。
+优先级	Priority	優先度
+类型	Type	種類
+文件名	File name	ファイル名
+模组名	Mod name	MOD名
+更新时间	Updated	更新日時
+创建时间	Created	作成日時
+订阅时间	Subscribed	購読日時
+文件大小	File size	ファイルサイズ
+切换	Switch	切り替え
+恢复加载顺序显示	Show load order	読み込み順に戻す
+自定义加载顺序…	Custom load order…	読み込み順を指定…
+只改变列表显示，不会修改真实加载顺序。缺少日期的项目排在末尾。	Only the view changes. Load order stays the same. Undated items are listed last.	表示だけを変更します。実際の読み込み順は変わりません。日付がない項目は末尾に表示します。
+未缓存订阅时间。请在排序菜单选择“读取 Steam 订阅时间”。	Subscription dates are not cached. Select Read Steam subscriptions in the sort menu.	購読日時が未取得です。並べ替えメニューで「Steamの購読情報を取得」を選んでください。
+按	Sort by	表示順
+显示 · 不改变加载顺序	view only · load order unchanged	表示のみ · 読み込み順は維持
+未知	Unknown	不明
+加入	Add	追加
+改名	Rename	名前を変更
+添加到文件夹	Add to folder	フォルダーに追加
+按用途把 MOD 分组。两栏的状态筛选里都可以选文件夹。	Group mods by purpose. Choose a folder in either column’s status filter.	用途別に分類できます。どちらの列でも状態フィルターからフォルダーを選べます。
+· 可同时加入多个文件夹。	· Can belong to multiple folders.	· 複数のフォルダーに追加できます。
+仅整理管理器内的列表，不移动文件。	Organizes the list without moving any files.	管理画面のリストだけを整理します。ファイルは移動しません。
+还没有文件夹。	No folders yet.	フォルダーはまだありません。
+新建文件夹	New folder	新規フォルダー
+修改文件夹名称	Rename folder	フォルダー名を変更
+文件夹名称	Folder name	フォルダー名
+例如 联机必备	For example, Co-op essentials	例　マルチ必須
+名称不可为空或重复	Enter a name that is not already in use.	空欄や重複のない名前を入力してください。
+删除文件夹？	Delete folder?	フォルダーを削除しますか？
+游戏中的 MOD 文件不会受到影响。	This leaves all game mod files intact.	ゲーム内のMODファイルには影響しません。
+删除分组	Delete group	グループを削除
+已忽略本次版本的资源重叠提示	Ignoring resource overlaps for these versions	このバージョンのリソース重複を無視します
+已恢复提示	Alerts restored	通知を再開しました
+移动到指定加载位置	Move to load position	読み込み位置へ移動
+当前位置	Current position	現在の位置
+，编号按实际加载顺序计算。	. Numbers refer to actual load order.	。番号は実際の読み込み順です。
+目标位置	Target position	移動先の番号
+也可以选一个 MOD	Or choose a mod	またはMODで指定
+按编号移动	Move by number	番号で移動
+排在 #	Place before #	次のMODの前へ #
+移动	Move	移動
+请选择有效的位置	Select a valid position.	有効な位置を選択してください。
+已在这个播放集中	Already in this playset	このプレイセットに追加済みです
+添加到播放集？	Add to playset?	プレイセットに追加しますか？
+加入“	to “	を追加するプレイセット「
+本机缺少	Missing on this PC	このPCにない項目
+当前列表和游戏配置保持不变。	The current list and game settings stay unchanged.	現在のリストとゲーム設定は変わりません。
+添加	Add	追加
+增量	Additions	追加分
+已写入播放集，随时可以载入	Saved to the playset. Load it anytime.	プレイセットに保存しました。いつでも読み込めます。
+读取 PCK 目录…	Reading PCK index…	PCK索引を読み込み中…
+PCK 资源目录	PCK resources	PCKリソース一覧
+包内共	Total	合計
+条记录，显示	entries. Showing	件のうち、表示中
+个可比对资源路径。忽略常见引擎和项目文件。	comparable resource paths. Common engine and project files are excluded.	件の比較可能なリソースパス。一般的なエンジン・プロジェクトファイルは除外します。
+搜索资源路径	Search resource paths	リソースパスを検索
+复制筛选结果	Copy results	検索結果をコピー
+没有匹配项	No matches	該当なし
+资源路径	Resource paths	リソースパス
+查看 MOD 清单	Mod manifest	MODマニフェスト
+复制清单	Copy manifest	マニフェストをコピー
+清单	Manifest	マニフェスト
+已复制	Copied	コピーしました
+添加到播放集	Add to playset	プレイセットに追加
+用此 MOD 新建播放集	New playset with this mod	このMODでプレイセットを作成
+移动到	Move to	移動先
+顶部	Top	先頭
+指定位置…	Position…	位置を指定…
+底部	Bottom	末尾
+上移一位	Move up	1つ上へ
+下移一位	Move down	1つ下へ
+收藏、锁定与备注	Favorite, lock and notes	お気に入り・ロック・メモ
+取消收藏	Remove favorite	お気に入り解除
+收藏 MOD	Favorite mod	お気に入りに追加
+取消锁定	Unlock	ロック解除
+锁定启用状态	Lock enabled state	有効状態をロック
+创意工坊客户端	Open in Steam	Steamで開く
+创意工坊网页	Open in browser	ブラウザーで開く
+Steam 操作	Steam actions	Steamの操作
+更新我发布的作品…	Update my published mod…	自分の投稿を更新…
+下载订阅更新	Download subscription update	購読中の更新をダウンロード
+复制工坊链接	Copy Workshop link	工房リンクをコピー
+工坊链接	Workshop link	工房リンク
+复制工坊编号	Copy Workshop ID	工房IDをコピー
+工坊编号	Workshop ID	工房ID
+查看工坊封面	View Workshop cover	工房カバーを表示
+刷新此项封面与资料	Refresh cover and details	カバーと詳細を更新
+取消订阅…	Unsubscribe…	購読を解除…
+发布或更新到工坊…	Publish or update…	工房に投稿・更新…
+上传新 MOD…	Upload new mod…	新規MODを投稿…
+更新我的 MOD…	Update my mod…	自作MODを更新…
+继续编辑草稿…	Continue editing draft…	下書きの編集を再開…
+检查冲突与依赖	Check conflicts and dependencies	競合と依存関係を確認
+设置自定义互斥	Set incompatibility	排他ルールを設定
+忽略资源提示	Ignore resource alerts	リソース通知を無視
+按当前 MOD 版本记录，不会忽略缺失依赖。	Applies to current versions only. Missing dependencies still trigger alerts.	現バージョンにのみ適用します。前提不足は引き続き通知します。
+忽略 ·	Ignore ·	無視 ·
+复制 MOD 路径	Copy mod path	MODパスをコピー
+MOD 路径	Mod path	MODパス
+打开文件目录	Open file location	保存先を開く
+查看清单文件	View manifest	マニフェストを表示
+浏览 PCK 资源	Browse PCK resources	PCKリソースを表示
+取消隐藏	Unhide	再表示
+从列表中隐藏	Hide from list	リストから非表示
+移出本地 MOD…	Move local mod out…	ローカルMODを退避…
+等	and more	ほか
+我的尖塔播放集	My Spire playset	マイプレイセット
+尖塔联机	Spire co-op	マルチプレイ
+本次调整涉及锁定的 MOD	Locked mods affected	ロック済みMODへの変更
+将改变以下项目的启用状态。锁定标记会保留。	These mods will change enabled state. Their locks will stay active.	次のMODの有効状態を変更します。ロックは維持します。
+仅本次允许	Allow once	今回のみ許可
+副本	Copy	コピー
+播放集数据无效，可能存在重复的项目。	Invalid playset data. Check for duplicate items.	プレイセットのデータが無効です。重複を確認してください。
+已存在同名播放集。	A playset already uses that name.	同じ名前のプレイセットがあります。
+新建播放集	New playset	新規プレイセット
+保存当前选择，或从空列表开始。	Save your selection or start with an empty list.	現在の選択を保存するか、空のリストから始められます。
+名称	Name	名前
+备注（可选，仅本机可见）	Note (optional, local only)	メモ（任意・このPCのみ）
+例如 周五联机 · 三人组	For example, Friday co-op · Trio	例　金曜マルチ · 3人用
+新建空白	Start empty	空で作成
+保存当前	Save current	現在の構成で保存
+请使用其他名称	Use a different name.	別の名前を指定してください。
+空白播放集已创建，请添加 MOD	Empty playset created. Add some mods.	空のプレイセットを作成しました。MODを追加してください。
+播放集已保存到本机	Playset saved locally	プレイセットをこのPCに保存しました
+如何处理缺少的 MOD？	What about missing mods?	不足しているMODをどうしますか？
+该播放集有	This playset has	このプレイセットの未導入数
+个未安装项目。保留后可在安装完成时重新载入。	missing items. Keep them to load after installation.	件。記録を残すと導入後に再読み込みできます。
+从播放集移除	Remove from playset	プレイセットから削除
+保留记录	Keep entries	記録を保持
+已更新“	Updated “	更新しました「
+”，上个版本可在播放集管理中还原	”. You can restore the previous version in Playsets.	」。前のバージョンはプレイセット管理から復元できます。
+重命名播放集	Rename playset	プレイセット名を変更
+播放集资料	Playset details	プレイセットの詳細
+名称不可为空或重复。	Enter a unique, non-empty name.	空欄や重複のない名前を入力してください。
+播放集资料已更新	Playset details updated	プレイセット情報を更新しました
+保留未保存的调整？	Keep unsaved changes?	未保存の変更を残しますか？
+当前有	Currently selected	現在の選択
+个已选 MOD。可以另存为播放集，之后再回来编辑。	mods. Save as a playset to continue editing later.	個のMOD。別のプレイセットとして保存し、後で編集を再開できます。
+放弃调整	Discard changes	変更を破棄
+另存并继续	Save as & continue	別名保存して続行
+保存调整	Save changes	変更を保存
+草稿	Draft	下書き
+总开关已开	Mods on	MOD全体オン
+总开关已关	Mods off	MOD全体オフ
+游戏版本不同。目标	Game version differs. Target	ゲームバージョンが異なります。対象
+，本机	, local	、ローカル
+MOD 总开关状态不同。	The global mod switch differs.	MOD全体の設定が異なります。
+版本差异	Version differences	バージョン差異
+相对顺序不同	Different relative order	相対順序の差異
+列表中的项目、顺序、总开关和已提供的版本信息一致。	Items, order, global switch and supplied version information match.	項目、順序、MOD全体の設定、提供されたバージョン情報が一致しています。
+同步不能更换游戏或 MOD 版本。进入联机房间前请核对版本。	Sync does not change game or mod versions. Check versions before joining a co-op lobby.	同期ではゲームやMODのバージョンは変わりません。マルチ参加前に確認してください。
+打开工坊	Open Workshop	工房を開く
+本地 MOD · 需单独安装	Local mod · Install separately	ローカルMOD · 別途導入
+版本不同	Version mismatch	バージョン不一致
+共同项目的相对顺序不同	Shared items have a different relative order	共通項目の相対順序が異なります
+完整目标顺序 ·	Full target order ·	対象の読み込み順 ·
+部分 MOD 未安装	Some mods are missing	一部のMODが未導入です
+复制缺失清单	Copy missing list	不足リストをコピー
+载入已有项目	Load installed items	導入済みのみ読み込む
+已载入，点击“应用更改”后写入游戏	Loaded. Apply changes to write to the game.	読み込みました。「変更を適用」でゲームに反映します。
+置顶或取消置顶	Pin or unpin	固定・固定解除
+个已选 ·	selected ·	個選択 ·
+已开	On	オン
+已关	Off	オフ
+缺少	Missing	不足
+对比	Compare	比較
+载入	Load	読み込む
+创建副本	Duplicate	複製
+与当前组合	Combine with current	現在の構成と組み合わせる
+名称与备注	Name and notes	名前とメモ
+导出	Export	エクスポート
+还原上一版	Restore previous version	前の版を復元
+我的播放集 ·	My playsets ·	マイプレイセット ·
+搜索播放集名称、备注或包含的 MOD ID	Search by name, note or mod ID	名前、メモ、含まれるMOD IDで検索
+保存第一套搭配	Save your first setup	最初の構成を保存
+新建后可以随时切换单人、联机或测试配置。	Switch between solo, co-op and test setups at any time.	ソロ・マルチ・テスト用の構成をいつでも切り替えられます。
+备份全部	Back up all	すべてバックアップ
+导入	Import	インポート
+还没有播放集	No playsets yet	プレイセットはまだありません
+阿九的尖塔播放集合集	阿九 Spire playset collection	阿九のプレイセット集
+播放集和备注已备份到文件	Playsets and notes backed up to file	プレイセットとメモをファイルに保存しました
+”。游戏配置不会改变。	”. Your game settings will stay the same.	」。ゲーム設定は変わりません。
+还原播放集上一版？	Restore the previous playset version?	プレイセットを前の版に戻しますか？
+将已保存的列表切换到上一版。可以再次还原，上一次应用到游戏的设置保持不变。	Switches to the previous saved list. You can switch back. Your last applied game settings stay unchanged.	前回保存したリストに切り替えます。もう一度復元すれば戻せます。ゲームに適用済みの設定は変わりません。
+没有缺失的 MOD	No missing mods	不足MODはありません
+已复制缺失项目和工坊链接	Missing items and Workshop links copied	不足項目と工房リンクをコピーしました
+列表中存在重复、ID 或版本号异常的项目，请先在冲突检查中确认。	The list has duplicates or invalid IDs or versions. Check the conflict report first.	重複、IDまたはバージョンの異常があります。先に競合チェックで確認してください。
+个 MOD 的联机码 ·	mods · Co-op code	個のMODの共有コード ·
+发给好友即可	Share it with friends	フレンドに送信してください
+已导出播放集和加载顺序	Playset and load order exported	プレイセットと読み込み順を出力しました
+缺失清单	Missing items	不足リスト
+重新检测	Rescan	再検出
+订阅缺少项	Subscribe to missing	不足分を購読
+重新核对文件	Recheck files	ファイルを再確認
+核对主文件	Verify files	主要ファイルを照合
+仅存为播放集	Save as playset only	保存のみ
+同步到列表	Sync list	リストを同期
+同步并应用	Sync & apply	同期して適用
+联机配置对比	Compare co-op setups	マルチ構成の比較
+播放集对比	Compare playsets	プレイセットの比較
+目标校验码	Target checksum	対象の確認コード
+附带主文件校验值。点“核对主文件”检查内容一致性，预计读取	File hashes included. Select Verify files to check the contents. Estimated read size	主要ファイルのハッシュ付きです。「主要ファイルを照合」で確認できます。読み取り予定量
+同步会按目标顺序排列已安装项目，并停用多余项目。不会下载、换版本或删除 MOD。	Sync arranges installed mods in the target order and disables extras. It leaves downloads, versions and files alone.	同期では導入済みMODを対象の順序に並べ、余分なMODを無効にします。ダウンロード、バージョン変更、削除は行いません。
+可单独订阅缺少的工坊项目。点击“订阅缺少项”可批量处理，下载完成后点重新检测。	Subscribe individually or select Subscribe to missing for all missing Workshop items. Rescan after downloading.	不足している工房作品は個別に購読するか「不足分を購読」で一括処理できます。ダウンロード後に再検出してください。
+未完成订阅	Subscription incomplete	購読は完了していません
+也可用缺失清单里的工坊链接手动订阅。	You can also subscribe manually using links in the missing items list.	不足リストの工房リンクから手動で購読することもできます。
+重新扫描已安装项目…	Rescanning installed items…	導入済み項目を再スキャン中…
+保存为独立播放集	Save as a separate playset	別のプレイセットとして保存
+已保存完整播放集，可在“我的播放集”中继续对比	Full playset saved. Compare it again in My playsets.	プレイセット全体を保存しました。「プレイセット」で再比較できます。
+这份合集包含无效的播放集。	This collection includes an invalid playset.	このコレクションには無効なプレイセットがあります。
+导入播放集合集？	Import playset collection?	プレイセット集を取り込みますか？
+将新增	Add	追加数
+份播放集。同名列表会自动编号，不修改现有配置。	playsets. Duplicate names will be numbered. Existing settings stay unchanged.	個のプレイセット。同名の場合は自動で番号を付けます。既存の設定は変わりません。
+无法识别播放集。请使用本管理器导出的 JSON 或 ST2- 联机码。	Unrecognized playset. Use a JSON file or ST2- code exported by this manager.	認識できません。この管理ツールで出力したJSONまたはST2-共有コードをお使いください。
+联机分享与导入	Co-op sharing and import	マルチ共有・インポート
+阿九　✦　联机播放集	阿九　✦　Co-op playset	阿九　✦　マルチ用プレイセット
+个 MOD　·	mods ·	個のMOD ·
+·　总开关	· Mods	· MOD全体
+列表校验码	List checksum	リスト確認コード
+暂不可用	Unavailable	利用不可
+复制并打开 Steam 好友	Copy & open Steam Friends	コピーしてSteamフレンドを開く
+请先检查当前列表后再复制联机码。仍可接收好友配置。	Check your list before copying a co-op code. You can still import a friend’s list.	共有コードをコピーする前にリストを確認してください。フレンドの構成は受け取れます。
+导出 JSON	Export JSON	JSON出力
+导出主文件核对包	Export verification file	照合データを出力
+复制顺序清单	Copy load order	読み込み順をコピー
+发送联机码或文件给好友即可。校验码按游戏版本、总开关、ID、来源、MOD 版本和顺序计算。不会包含账号、私人备注、本地路径或存档。	Send the code or file to a friend. The checksum covers game version, mod switch, IDs, sources, mod versions and order. Account details, notes, paths and saves stay private.	共有コードかファイルをフレンドに送ります。確認コードにはゲームバージョン、MOD全体の設定、ID、導入元、バージョン、順序を使用します。アカウント、メモ、パス、セーブは含みません。
+联机码较长。聊天软件如限制字数，请改发 JSON。	This code is long. Share a JSON file if your chat has a character limit.	コードが長いため、文字数制限がある場合はJSONファイルを送ってください。
+接收好友配置	Receive a friend’s setup	フレンドの構成を受け取る
+粘贴好友发来的 ST2- 联机码，或导入 JSON 文件	Paste a friend’s ST2- code or import a JSON file	フレンドのST2-コードを貼り付けるか、JSONファイルを取り込んでください
+也可直接在主界面按 Ctrl+V 粘贴联机码。	You can also paste a code with Ctrl+V on the main screen.	メイン画面でもCtrl+Vでコードを貼り付けられます。
+导入 JSON	Import JSON	JSON読込
+读取剪贴板	Paste	貼り付け
+对比配置	Compare setups	構成を比較
+阿九的尖塔Mod管理器 ·	阿九的尖塔Mod管理器 ·	阿九的尖塔Mod管理器 ·
+（总开关已关闭）	(mods off)	（MOD全体オフ）
+已复制带工坊链接的加载顺序	Load order and Workshop links copied	読み込み順と工房リンクをコピーしました
+联机码无法读取	Could not read the co-op code	共有コードを読み取れません
+返回	Back	戻る
+MOD 总开关关闭	Mods are off	MOD全体がオフです
+分享码也会保留关闭状态。想带 MOD 联机时，请先打开。	The shared code will also have mods off. Turn them on first for a modded co-op game.	共有コードにもオフの設定が含まれます。MODありで遊ぶ場合は先にオンにしてください。
+没有可写的游戏配置	No writable game settings	書き込み可能なゲーム設定がありません
+在设置里确认游戏路径和账号，然后重新扫描。	Confirm the game folder and account in Settings, then rescan.	設定でゲームの場所とアカウントを確認し、再スキャンしてください。
+尚未应用当前列表	List not applied yet	リストが未適用です
+分享码会使用你正在编辑的顺序。进游戏前先应用。	The code uses your current edits. Apply them before starting the game.	コードには編集中の順序を使用します。起動前に適用してください。
+启动器加载方案有差异	Launcher plan differs	ランチャーの構成が異なります
+Mod Launch Manager 的已选顺序与当前列表不同。应用时会同步。	Mod Launch Manager has a different order. Applying will sync it.	Mod Launch Managerの順序が異なります。適用時に同期します。
+新增 MOD 尚未写入 ·	New mods not applied ·	新規MODが未適用 ·
+首次启动时游戏可能加载这些项目。应用列表可明确指定状态。	The game may load these on first launch. Apply the list to set their status.	初回起動時に読み込まれる可能性があります。リストを適用して状態を指定してください。
+当前播放集缺少	Missing from this playset	このプレイセットの不足数
+项	items	件
+当前列表联机码只含已安装的项目。需要完整列表可在播放集里复制。	The current code includes installed items only. Copy the complete list from Playsets.	現在のコードには導入済みの項目のみ含まれます。完全なリストは「プレイセット」でコピーできます。
+清单与依赖提示 ·	Manifest and dependency alerts ·	マニフェスト・依存関係の通知 ·
+检查缺失文件、顺序、互斥与版本要求。	Check missing files, order, conflicts and version requirements.	不足ファイル、順序、排他設定、バージョン要件を確認してください。
+资源覆盖风险 ·	Override risk ·	上書きの可能性 ·
+组	pairs	組
+同名资源可能彼此替换，建议好友也使用相同顺序。	Files at the same path can override each other. Use the same order as your friends.	同一パスのリソースは上書きされる場合があります。フレンドと順序を合わせてください。
+Steam 缓存显示部分项目待更新	Steam cache reports pending updates	Steamキャッシュに更新待ちの項目があります
+请在下载后重新扫描，并和好友重新核对。	Rescan after downloading and compare with friends again.	ダウンロード後に再スキャンし、フレンドともう一度照合してください。
+本地 MOD ·	Local mods ·	ローカルMOD ·
+局域或远程联机都需要自行准备对应本地文件。分享码只含清单。	Everyone needs the same local files, even on a LAN. Codes only include the list.	LANでもオンラインでも各自で同じローカルファイルが必要です。コードに含まれるのはリストのみです。
+未声明版本号 ·	No version declared ·	バージョン未記載 ·
+可导出主文件核对包，检查同版本不同文件的情况。	Export a verification file to check for different files with the same version.	同じバージョンでもファイルが異なる場合は照合データで確認できます。
+清单检查通过	Manifest check passed	マニフェスト検査に合格
+未检测到列表差异和明显依赖问题。进房前仍建议核对好友的列表校验码。	No obvious list or dependency problems found. Compare checksums with friends before joining.	目立つリストや依存関係の問題はありません。参加前にフレンドと確認コードを照合してください。
+无法生成	Cannot generate	生成できません
+杀戮尖塔 2　✦	Slay the Spire 2　✦	Slay the Spire 2　✦
+个工坊 ·	Workshop ·	件の工房作品 ·
+个本地	local	件のローカルMOD
+当前列表校验码	Current checksum	現在の確認コード
+校验码用于比对顺序、来源、总开关和声明版本。可用核对包再检查清单、DLL 和 PCK 内容。检查不包含本地存档、个人配置和运行中的游戏逻辑。	The checksum covers order, sources, global switch and declared versions. Verify files to compare manifests, DLLs and PCKs. Local saves, personal settings and runtime logic are excluded.	確認コードは順序、導入元、MOD全体の設定、宣言バージョンを比較します。照合データではマニフェスト・DLL・PCKも比較できます。セーブ、個人設定、実行中のゲーム処理は対象外です。
+复制体检结果	Copy results	診断結果をコピー
+阿九的尖塔Mod管理器 · 联机前体检	阿九的尖塔Mod管理器 · Co-op check	阿九的尖塔Mod管理器 · マルチ診断
+· 列表校验码	· List checksum	· リスト確認コード
+个本地 · 总开关	local · Mods	件のローカルMOD · MOD全体
+体检结果	Check results	診断結果
+请先选择有效的 MOD 列表。	Select a valid mod list first.	先に有効なMODリストを選んでください。
+为好友生成主文件核对包？	Create a verification file for friends?	フレンド用の照合データを作成しますか？
+将只读检查	Read-only check of	読み取り専用で照合
+个 MOD，约	mods, about	個のMOD、約
+导出的 JSON 包含联机播放集和每个 MOD 的 SHA-256 校验值。好友可在“导入 / 导出”打开，对比文件是否一致。	The exported JSON contains the co-op playset and each mod’s SHA-256 digest. Your friend can open it via Import / Export to compare files.	出力するJSONにはマルチ用プレイセットと各MODのSHA-256が含まれます。フレンドは「入出力」から読み込んで照合できます。
+检查 JSON 清单以及声明的主 DLL、PCK，不会打包文件本身、账号、存档或其他本机资料。大型列表需要一点时间。	Checks JSON manifests and declared main DLLs and PCKs. Files, accounts, saves and other local data are excluded from the export. Large lists take longer.	JSONマニフェストと指定された主要DLL・PCKを検査します。ファイル本体、アカウント、セーブなどは出力しません。大きいリストには時間がかかります。
+开始核对	Verify	照合を開始
+正在计算文件校验值…	Computing file hashes…	ファイルのハッシュを計算中…
+· 联机主文件核对	· Co-op verification	· マルチ用照合
+已导出播放集和主文件校验值	Playset and file hashes exported	プレイセットとファイルハッシュを出力しました
+主文件核对包不完整或格式错误。	Incomplete or invalid verification file.	照合データが不完全か、形式が無効です。
+本机没有可核对的对应 MOD。	No matching local mods to check.	照合できるMODがこのPCにありません。
+正在读取本机清单和主文件…	Reading local manifests and primary files…	ローカルのマニフェストと主要ファイルを読み込み中…
+主文件核对 · 一致	File verification · Matched	主要ファイル · 一致
+不同	Different	不一致
+标记不同的 MOD，其清单或声明的主文件与对方不同。仅同步加载顺序无法修复文件差异。	Marked mods have different manifests or primary files. Syncing order alone cannot fix those differences.	不一致のMODはマニフェストまたは主要ファイルの内容が異なります。読み込み順の同期だけでは解消できません。
+本机 / 好友的 SHA-256 前缀	SHA-256 prefixes, local / friend	SHA-256の先頭部分　自分 / フレンド
+仅核对双方都安装的清单与声明的主 DLL、PCK。个人配置及其他文件不在此范围内。	Checks only shared mods’ manifests and declared primary DLLs and PCKs. Personal settings and other files are excluded.	双方にあるMODのマニフェストと指定された主要DLL・PCKのみを照合します。個人設定やその他のファイルは除きます。
+合并	Merge	結合
+共同项目	Common items	共通項目
+只保留当前独有	Current only	現在の固有項目のみ
+项　与	items and	件と
+按当前列表顺序保留项目，合并时再追加对方独有的项目。缺失项保留，结果另存，不会改写原播放集或游戏设置。	Retains the current order. Merge appends unique items from the other list. Missing items stay listed. The result is saved separately, leaving playsets and game settings intact.	現在の順序を維持し、結合時は相手にだけある項目を末尾に追加します。不足項目も保持します。結果は別名保存し、元のプレイセットとゲーム設定は変更しません。
+双方记录的版本不同，将沿用当前列表版本	Version records differ. Keeping the current version	記録されたバージョンが異なるため、現在のリストの版を保持します
+结果缺少必要前置	Result lacks required dependencies	組み合わせた結果に前提MODが不足しています
+。载入后可补齐前置并排序。	. Add dependencies and sort after loading.	。読み込み後に前提MODを補って並べ替えられます。
+同一 ID 来自不同工坊项目，请先分别确认来源	The same ID comes from different Workshop items. Check both sources	同じIDが異なる工房作品にあります。導入元を確認してください
+组合播放集	Combine playsets	プレイセットの組み合わせ
+另存	Save as	別名保存
+保存组合结果	Save combination	組み合わせを保存
+由当前列表与“	Combined the current list with “	現在のリストとの組み合わせ「
+”组合。	”.	」。
+已另存“	Saved as “	別名保存しました「
+”，当前列表未变	”. Current list unchanged.	」。現在のリストは維持しました。
+批量操作	Batch actions	一括操作
+批量添加到文件夹	Add selection to folder	選択項目をフォルダーに追加
+个已选项目加入虚拟文件夹，不改动游戏文件。	selected items to a virtual folder. Game files stay in place.	件の選択項目を仮想フォルダーに追加します。ゲームファイルは移動しません。
+名称不能为空或重复。	Enter a unique name.	空欄や重複のない名前を入力してください。
+已添加到“	Added to “	追加しました「
+启动管理器固定在首位	The launcher stays first	ランチャーは先頭に固定されます
+已按原有相对顺序移动	Moved in original relative order	相対順序を維持して移動しました
+项，可撤销	items. You can undo this.	件。元に戻せます。
+移动选中项目	Move selected items	選択項目を移動
+共	Total	合計
+项，保留这些 MOD 原本的相对加载顺序。启用的启动管理器固定在首位。	items. Their relative order will be kept. The enabled launcher stays first.	件。相対順序を維持します。有効なランチャーは先頭に固定されます。
+第一个项目的目标加载序号	Target load position of the first item	最初の項目の移動先番号
+位置无效。	Invalid position.	位置が無効です。
+请先安装缺少的前置 MOD	Install missing dependencies first	先に不足する前提MODを導入してください
+批量启用？	Enable selection?	まとめて有効化しますか？
+共将启用	Total to enable	有効にする数
+项，含必要前置。	items, including dependencies.	件。前提MODを含みます。
+批量停用？	Disable selection?	まとめて無効化しますか？
+共将停用	Total to disable	無効にする数
+项，包括依赖所选项目的 MOD。	items, including dependent mods.	件。選択項目に依存するMODを含みます。
+已选择	Selected	選択済み
+批量启用	Enable selection	まとめて有効化
+移动到指定位置	Move to position	位置を指定して移動
+排查这些 MOD	Troubleshoot these mods	選択したMODを診断
+批量收藏	Favorite selection	まとめてお気に入りに追加
+存为独立播放集	Save as separate playset	個別のプレイセットとして保存
+保存已选项目及必要前置	Save selection and required dependencies	選択項目と前提MODを保存
+选中项目	Selected items	選択項目
+已保存选中项目和所需前置	Selection and dependencies saved	選択項目と前提MODを保存しました
+复制选中项目名称	Copy selected names	選択した名前をコピー
+名称清单	Names	名前一覧
+复制订阅链接	Copy subscription links	購読リンクをコピー
+订阅链接	Subscription links	購読リンク
+选择本栏筛选结果	Select all results in this column	この列の検索結果を全選択
+取消选择	Clear selection	選択解除
+本机 MOD 变动	Local mod changes	ローカルMODの変更
+记录从	Tracking since	記録開始
+首次成功扫描	First successful scan	初回スキャン成功時
+开始。比较清单版本、修改时间与文件大小，保留最近 30 次有变化的扫描。	. Compares manifest versions, modification times and sizes. Keeps the last 30 scans with changes.	。マニフェストの版、更新日時、ファイルサイズを比較し、変更のあった直近30回の結果を保存します。
+本次扫描有异常，未替换历史基准。	Scan issues detected. Previous baseline kept.	スキャンに問題があり、以前の比較基準を保持しました。
+暂无变化。此后安装、移出或更新 MOD，再扫描时会记录在这里。	No changes yet. Install, move or update mods and rescan to record changes here.	まだ変更はありません。導入、退避、更新後に再スキャンすると、ここに記録されます。
+项变化	changes	件の変更
+未注明版本	Version not specified	バージョン未記載
+仅展示前	Showing the first	先頭のみ表示
+项。	items.	件。
+扫描变动…	Scanning for changes…	変更を確認中…
+请先选择需要排查的播放集	Choose a playset to troubleshoot first.	先に診断するプレイセットを選択してください。
+排查前的加载顺序	Load order before troubleshooting	診断前の読み込み順
+选中的项目都已锁定或固定在首位	All selected items are locked or fixed at the top.	選択項目はすべてロック中か先頭に固定されています。
+建立故障排查播放集？	Create a troubleshooting playset?	診断用のプレイセットを作成しますか？
+保留原来的	Keep the original	元の順序を維持
+个项目和顺序。按组测试	items in order. Test	件。グループでテストする候補
+个候选项，	candidates in groups with	件。共通のベースは
+个锁定或未选项作为共同基础。	locked or unselected items in both groups.	件のロック中または選択外の項目です。
+每轮手动应用并启动测试，回来记录结果。组合冲突、版本问题和存档差异可能干扰判断，建议用单独的测试存档。	Apply and start the game for each test, then return to record the result. Use a separate test save. Interactions, version differences and saves can affect the result.	各回で手動適用してゲームを起動し、戻って結果を記録します。組み合わせによる競合やバージョン差、セーブの違いが影響するため、専用のテストセーブを推奨します。
+建立排查	Start diagnosis	診断を開始
+自动生成的排查播放集，可载入对比。不会覆盖你的常用播放集。	A separate test playset for comparison. Existing playsets stay intact.	比較用に自動作成した診断プレイセットです。既存のプレイセットは変更しません。
+个待排查项目	candidates	件の診断候補
+原列表	Original list	元のリスト
+项。各组自动带上所需的前置和锁定项目，并保留原本的加载次序。	items. Each group includes required and locked mods in the original order.	件。各グループには前提MODとロック項目が元の順序で含まれます。
+排查期间有项目缺失或版本变化，请恢复原有文件或重新开始。	A mod is missing or its version changed during testing. Restore the original files or restart the diagnosis.	診断中に不足やバージョン変更が発生しました。元のファイルを復元するか、診断をやり直してください。
+先载入 A 组，应用后进游戏复现问题，再从“工具 → 故障排查”记录结果。若问题仍出现，继续拆分 A 组。若问题消失，下一轮测试未包含的项目。	Load group A, apply it and try to reproduce the problem in the game. Return to Tools → Troubleshooting to log the result. If the issue persists, group A is split again. Otherwise, test the other items.	Aを読み込んで適用し、ゲームで問題を再現します。「ツール → トラブルシューティング」で結果を記録してください。再発したらAをさらに分割し、解消したら残りをテストします。
+剩余候选	Remaining candidate	残りの候補
+。分别用包含它的 A 组和去掉它的 B 组复核，确认后再决定是否停用。	. Compare A with it and B without it, then decide whether to disable it.	。含めたAと外したBで再確認してから、無効にするか決めてください。
+剩余项目因前置关系无法继续二分，建议结合日志或选取更小范围重新排查。	Dependencies prevent a further split. Check the log or start again with a smaller selection.	依存関係によりさらに分割できません。ログを確認するか、範囲を絞って再診断してください。
+测试 A 组 ·	Test group A ·	テストA ·
+载入 A 组	Load group A	Aを読み込む
+载入 B 组 ·	Load B ·	Bを読み込む ·
+载入原列表	Load original list	元のリストを読み込む
+两组共用 ·	Shared by both groups ·	両グループ共通 ·
+全部待排查项	All candidates	全候補
+二分适合定位单一故障。若两组都正常，检查不同组间的互斥和资源覆盖。退出窗口会保留进度，结束排查只清除排查进度。	Splitting groups helps find a single cause. If both work, check cross-group conflicts and overrides. Closing saves progress. Ending the diagnosis clears its progress only.	二分探索は単独の原因の特定に向いています。両方が正常ならグループ間の競合や上書きを確認してください。画面を閉じても進捗は残り、診断終了で進捗のみを消去します。
+稍后再试	Later	後で
+结束排查	End diagnosis	診断終了
+上轮	Previous	前の回
+A 组仍有问题	Issue persists in A	Aで再発
+A 组问题消失	Issue gone in A	Aで解消
+结束故障排查？	End troubleshooting?	診断を終了しますか？
+可同时将排查前的完整列表保存为独立播放集并载入。缺失项目会保留，应用前请确认。	You can also save and load the original list as a separate playset. Missing items are kept. Review before applying.	診断前のリストを別のプレイセットとして保存して読み込めます。不足項目は保持します。適用前に確認してください。
+仅结束	End only	終了のみ
+载入排查前配置	Load original setup	診断前の構成を読み込む
+已结束排查，未改动游戏设置	Diagnosis ended. Game settings unchanged.	診断を終了しました。ゲーム設定は変更していません。
+排查	Diagnosis	診断
+请重新排查	Restart diagnosis	再診断が必要です
+MOD 文件或版本已变更。请结束本次排查后重新开始。	Mod files or versions changed. End this diagnosis and start again.	MODファイルまたはバージョンが変わりました。診断を終了してやり直してください。
+尚未检测到应用 A 组	Group A is not applied	Aの適用を確認できません
+当前游戏配置和 A 组不同。请确认你已在这套配置下复现过问题。	Your current game settings differ from group A. Confirm that you tested that setup.	現在のゲーム設定とAが異なります。対象の構成でテストしたか確認してください。
+仍然记录结果	Record anyway	そのまま記録
+（缺失）	(missing)	（不足）
+固定先后关系	Load order rules	順序ルール
+只在两个 MOD 同时启用时生效。冲突检查会提醒，点“依赖排序”时统一调整。规则仅在本机保存，不会随着联机码发送。	Rules apply when both mods are enabled. Conflict checks flag issues. Sort by dependencies applies the rules. Rules stay on this PC and are excluded from co-op codes.	両方が有効なときだけ適用します。競合チェックで通知し、「依存順に整列」で調整します。ルールはこのPCに保存し、共有コードには含めません。
+第一个 MOD	First mod	最初のMOD
+顺序	Order	順序
+排在此 MOD 之前	Before target	対象より前
+排在此 MOD 之后	After target	対象より後
+目标 MOD	Target mod	対象MOD
+添加规则	Add rule	ルールを追加
+相关规则	Related rules	関連ルール
+所有规则	All rules	すべてのルール
+顺序正确	Correct order	順序は正常
+需要调整	Needs adjustment	要調整
+移除	Remove	削除
+还没有规则。箭头左侧的 MOD 会排在右侧之前。	No rules yet. The mod on the left of the arrow loads first.	ルールはまだありません。矢印の左側のMODが先に読み込まれます。
+全部规则	All rules	全ルール
+请调整规则	Adjust the rule	ルールを修正してください
+请选择两个不同的 MOD。	Choose two different mods.	異なる2つのMODを選択してください。
+Mod Launch Manager 启用时固定在第一位，无法将其他 MOD 排在它之前。	Mod Launch Manager is fixed at the top when enabled. Nothing can load before it.	Mod Launch Managerを有効にすると先頭に固定されます。他のMODをその前には置けません。
+顺序规则有循环	Circular load order	順序ルールが循環しています
+这条规则与已有前置关系或其他规则矛盾，未保存。	This rule conflicts with dependencies or another rule. It was not saved.	依存関係または他のルールと矛盾するため、保存しませんでした。
+保存此 MOD 和必要前置	Save this mod and its dependencies	このMODと前提MODを保存
+”，当前列表保持不变	”. Current list unchanged.	」。現在のリストは変わりません。
+未找到随包封面	No bundled cover found	同梱のカバー画像なし
+正在从工坊读取封面…	Fetching Workshop cover…	工房のカバーを取得中…
+自动补图已关闭	Auto-fetch is off	自動取得はオフです
+暂无工坊封面	No Workshop cover yet	工房のカバーがありません
+创意工坊封面	Workshop cover	工房カバー
+随包预览	Bundled image	同梱画像
+重新获取	Retry	再取得
+从工坊重新获取此 MOD 的封面	Fetch the cover again from the Workshop	このMODの表紙を工房から再取得
+从 Steam 客户端按编号补回此封面	Get this cover by ID using the Steam client	SteamクライアントからIDで画像を取得
+查看目录	Open folder	フォルダーを開く
+点击查看大图	Click to enlarge	クリックで拡大
+的封面	cover	の表紙
+读取中	Loading…	読み込み中…
+补图中…	Loading…	取得中…
+后台识别工坊封面 ·	Fetching covers ·	カバー取得中 ·
+工坊图库 · 浏览所有封面、补图与缓存设置	Workshop gallery · Browse, fetch and cache covers	工房の画像一覧 · 閲覧・不足分の取得・キャッシュ設定
+自动补图已关闭，可手动补全缺图	Automatic downloads are off. You can fetch missing covers manually.	自動取得はオフです。不足画像を手動で取得できます。
+可补全缺图或从 Steam 客户端读取	Fetch missing covers here or through Steam.	不足分を取得するかSteamクライアントを使用できます。
+已从游戏目录恢复	Restored from game folder	ゲームフォルダーから復元
+张封面	covers	枚
+已使用	Using	使用中
+张备用封面	backup covers	枚の予備画像
+正在识别	Fetching	取得中
+封面暂时不可用	Cover temporarily unavailable	一時的に画像を取得できません
+工坊连接未完成，可从 Steam 客户端读取	Workshop connection failed. Try Fetch via Steam.	工房への接続に失敗しました。「Steamから取得」をお試しください。
+本次仍缺	Still missing	残り
+张工坊图，可稍后重试	Workshop covers. Try again later.	枚が未取得です。後でもう一度お試しください。
+，已保留可用的预览	. Existing preview kept.	。既存の画像を保持しました。
+Steam 资料暂时不可用，已保留缓存。可在工坊图库选择“客户端补图”。	Steam data is unavailable. Cache kept. Choose Fetch via Steam in the cover gallery.	Steamの情報を取得できません。キャッシュを保持しました。画像一覧で「Steamから取得」を選んでください。
+已识别该工坊项目封面	Workshop cover found	工房のカバーを取得しました
+暂未取得该项目封面，保留已有预览	Could not fetch this cover. Existing preview kept.	カバーを取得できず、現在の画像を保持しました。
+已查询	Checked	照会済み
+个项目	items	件
+暂无需要补全的项目	No missing covers	未取得の画像はありません
+，暂未更新	, not updated	、未更新
+本次补图失败，可从 Steam 客户端读取	Could not fetch covers. Try the Steam client.	画像を取得できません。Steamクライアントをお試しください。
+正在从 Steam 客户端读取封面	Fetching covers via Steam	Steamクライアントから画像を取得中
+当前没有已安装的工坊项目	No Workshop items installed	工房作品が導入されていません
+从 Steam 客户端获取封面	Fetch covers via Steam	Steamからカバーを取得
+使用本机已登录的 Steam，按编号读取	Use the signed-in Steam client to get covers and tags for	ログイン中のSteamからカバーとタグを取得します。対象
+个工坊项目的预览图和标签。Steam 可能短暂显示游戏运行中。	Workshop items. Steam may briefly show the game as running.	件。Steamで一時的にゲーム起動中と表示される場合があります。
+只读取作品资料，保留现有订阅和游戏配置。可以在设置里关闭客户端自动补图。	Only reads item details. Subscriptions and settings stay unchanged. Turn off automatic fetching in Settings.	作品情報だけを読み取ります。購読とゲーム設定は変更しません。自動取得は設定でオフにできます。
+以后自动补图	Always fetch missing	今後は自動取得
+本次读取	Fetch once	今回だけ
+正在向 Steam 客户端查询工坊封面…	Requesting Workshop covers from Steam…	Steamに工房カバーを照会中…
+Steam 客户端未返回封面地址，请检查登录或联网状态	Steam did not provide cover URLs. Check your login and network connection.	Steamから画像URLを取得できません。ログイン状態と通信を確認してください。
+客户端未返回封面	Steam returned no cover	Steamから画像を取得できません
+刷新工坊封面和标签？	Refresh Workshop covers and tags?	工房のカバーとタグを更新しますか？
+通过 Steam 公开接口按编号核对	Use Steam’s public API to look up	Steamの公開APIで照会
+个项目，更新封面、标题和标签，保存在本机。已有的封面和类型在离线时仍可使用。	items by ID. Covers, titles and tags will be cached locally for offline use.	件。カバー、タイトル、タグを保存しオフラインでも使用できます。
+后台刷新	Refresh in background	バックグラウンド更新
+暂无封面	No cover	カバーなし
+返回图库	Back to gallery	一覧に戻る
+定位 MOD	Locate mod	MODへ移動
+刷新此项	Refresh item	この項目を更新
+预览图	Preview	プレビュー
+此项目暂时没有可用的预览图	This item has no available preview yet.	この作品の画像はまだありません。
+工坊 #	Workshop #	工房 #
+个子项	submods	サブMOD
+备用封面	Backup cover	予備画像
+待补图	Missing	未取得
+没有符合条件的工坊项目。	No matching Workshop items.	一致する工房作品はありません。
+已识别	Found	取得済み
+张工坊封面　·　显示	Workshop covers · Showing	枚の工房画像 · 表示中
+创意工坊图库	Workshop cover gallery	工房カバー一覧
+名称、标签或工坊编号	Name, tag or Workshop ID	名前・タグ・工房ID
+全部项目	All items	全項目
+缺少工坊封面	Missing covers	カバー未取得
+绿点表示已启用。点图查看大图与来源，多个子项共用一张工坊封面。按工坊编号查询 Steam，不发送存档和本机路径。	Green dots indicate enabled mods. Click to see a larger image and source. Submods share a cover. Steam receives item IDs only, without saves or local paths.	緑の点は有効なMODです。クリックすると拡大画像と出典を表示します。サブMODは画像を共有します。Steamには作品IDのみを送信し、セーブやパスは送りません。
+更新备份	Update backup	バックアップ更新
+备份封面	Back up covers	画像を保存
+自动补图 ·	Auto ·	自動取得 ·
+补全缺图	Fetch missing	不足分を取得
+刷新全部	Refresh all	すべて更新
+尚无可备份的工坊图	No Workshop covers to back up	保存できる工房画像がありません
+请先确认游戏目录并补全工坊封面。	Check the game folder and fetch covers first.	先にゲームフォルダーを確認し、カバーを取得してください。
+请等本轮补图完成再备份	Wait for the current fetch to finish before backing up.	取得完了後にバックアップしてください。
+更新离线封面备份？	Update offline cover backup?	オフライン画像を更新しますか？
+在游戏目录备份封面？	Back up covers to the game folder?	ゲームフォルダーに画像を保存しますか？
+将当前	Save	保存対象
+张可用的工坊封面、编号、标题、标签和预览图路径保存到	available Workshop covers and their IDs, titles, tags and preview paths to	枚のカバー、作品ID、タイトル、タグ、画像パス。保存先
+更换启动位置或本机缓存丢失时，会自动按编号恢复。仅保留本次扫描到的项目，替换旧副本。不包含账号、存档、播放集或 MOD 文件。	Covers restore automatically by ID if the launch location changes or your cache goes missing. This replaces the previous backup with current items only. No accounts, saves, playsets or mod files are included.	起動場所が変わったときやキャッシュ消失時はIDで自動復元します。今回の検出分のみで以前のバックアップを置き換えます。アカウント、セーブ、プレイセット、MOD本体は含みません。
+保存备份	Save backup	バックアップを保存
+正在校验并备份封面…	Verifying and backing up covers…	画像を検証してバックアップ中…
+已备份	Backed up	保存済み
+张工坊封面	Workshop covers	枚の工房画像
+备份未完成	Backup incomplete	バックアップ未完了
+已在后台识别中	Already fetching in the background	バックグラウンドで取得中です
+刷新所有工坊封面？	Refresh all Workshop covers?	工房の全カバーを更新しますか？
+按项目编号向 Steam 查询公开资料。已有图片会保存在本机，刷新时仍可使用列表。	Query Steam’s public data by item ID. Existing images stay on this PC. You can use the list during refresh.	作品IDでSteamの公開データを取得します。既存画像は保持され、更新中もリストを操作できます。
+开始读取	Fetch now	取得する
+从 Steam 读取订阅信息？	Read subscriptions from Steam?	Steamの購読情報を取得しますか？
+通过本机已登录的 Steam 客户端读取本游戏的订阅时间、工坊封面、作者标签和下载状态。客户端可能会短暂显示游戏正在运行。只查询资料，不会更改订阅。	Use the signed-in Steam client to read dates, covers, tags and download status for this game. Steam may briefly show the game as running. Subscriptions stay unchanged.	ログイン中のSteamクライアントから本ゲームの購読日時、カバー、タグ、ダウンロード状況を読み取ります。一時的にゲーム起動中と表示される場合があります。購読は変更されません。
+读取订阅	Read subscriptions	購読情報を取得
+正在连接 Steam…	Connecting to Steam…	Steamに接続中…
+Steam 订阅状态	Steam subscriptions	Steam購読状況
+个订阅项目 ·	subscriptions ·	件の購読 ·
+个可更新	updates available	件の更新あり
+个正在下载或排队中。时间由 Steam 返回，未提供的时间显示为未知。	downloading or queued. Dates come from Steam. Missing dates are shown as unknown.	件がダウンロード中または待機中です。日時はSteamの情報を使い、未提供の場合は不明と表示します。
+可更新	Update available	更新あり
+下载中	Downloading	ダウンロード中
+没有读取到订阅。请核对 Steam 账号。	No subscriptions found. Check your Steam account.	購読が見つかりません。Steamアカウントを確認してください。
+更新这些项目	Update these items	対象を更新
+没有需要处理的工坊项目	Nothing to process	操作対象の工房作品がありません
+订阅	Subscribe	購読
+取消订阅	Unsubscribe	購読解除
+请求更新	Request update	更新をリクエスト
+即将通过当前登录的 Steam 账号	Using the current Steam account to	ログイン中のSteamアカウントで実行
+以下	the following	対象
+个项目。	items.	件。
+工坊项目	Workshop item	工房作品
+Steam 会移除该工坊项目的全部文件，可能影响其他播放集或依赖它的 MOD。如需临时停用，直接使用列表的减号即可。	Steam removes all files for the item. Other playsets or dependent mods may be affected. To disable it temporarily, use the minus button in the list.	Steamがこの作品の全ファイルを削除するため、他のプレイセットや依存MODに影響する場合があります。一時的な無効化にはリストのマイナスボタンを使用してください。
+将核对工坊项目属于本游戏。Steam 在后台下载，完成后需要重新扫描。不会自动应用配置。	The game ID will be checked. Steam downloads in the background. Rescan when done. Settings are not applied automatically.	対象ゲームを確認し、Steamがバックグラウンドでダウンロードします。完了後に再検出してください。設定は自動適用されません。
+确认	Confirm	確認
+Steam 操作结果	Steam results	Steam操作の結果
+Steam 已接受	Steam accepted	Steam受付済み
+请求。	requests.	リクエスト。
+请在 Steam 下载完成后重新检测。	Rescan after Steam finishes downloading.	ダウンロード完了後に再検出してください。
+公开	Public	公開
+仅好友	Friends only	フレンドのみ
+仅自己	Private	非公開
+不公开列出	Unlisted	限定公開
+保持原可见性	Keep current visibility	公開範囲を維持
+裸露或性内容	Nudity or sexual content	ヌードまたは性的な内容
+频繁暴力或血腥	Frequent violence or gore	頻繁な暴力・流血表現
+仅限成人	Adults only	成人向け
+露骨性内容	Explicit sexual content	露骨な性的表現
+其他成人内容	Other mature content	その他の成人向け内容
+选择来源	Choose files	ファイル選択
+编辑资料	Edit details	情報編集
+核对提交	Review & submit	確認・送信
+请提供正确的工坊编号。	Enter a valid Workshop ID.	有効な工房IDを入力してください。
+正在向 Steam 核对作者与作品编号…	Checking ownership and item ID with Steam…	Steamで作者と作品IDを確認中…
+Steam 未能确认作品的作者或更新时间，请重新读取。	Steam could not verify the owner or modification time. Try again.	Steamで作者または更新日時を確認できません。再取得してください。
+通过编号更新作品	Update by Workshop ID	工房IDで更新
+工坊编号或 Steam 作品链接	Workshop ID or Steam item URL	工房IDまたはSteamの作品リンク
+粘贴工坊详情页链接，或填写作品编号	Paste a Workshop link or enter an item ID	工房リンクを貼り付けるか作品IDを入力
+使用当前登录的 Steam 账号核对作者与游戏，只有作品所有者可以继续。客户端可能短暂显示游戏运行中。	The current Steam account must own this item for this game. Steam may briefly show the game as running.	ログイン中のSteamで作者とゲームを確認します。作品の所有者だけが操作できます。短時間、ゲーム起動中と表示される場合があります。
+核对作者	Verify owner	作者を確認
+请检查工坊编号	Check the Workshop ID	工房IDを確認
+请输入有效的数字编号或包含 id 的 Steam 工坊详情页链接。	Enter a valid numeric ID or a Steam Workshop URL containing the item ID.	数字のIDまたはidを含むSteamワークショップの作品リンクを入力してください。
+无法选用此项目	Cannot use this item	この作品は選べません
+正在读取当前 Steam 账号发布的作品…	Loading mods published by the current Steam account…	ログイン中のSteamアカウントの投稿を取得中…
+更新我的 MOD	Update my mod	自作MODを更新
+搜索我的作品名称或工坊编号	Search my titles or Workshop IDs	自分の作品名または工房IDで検索
+当前 Steam 账号拥有	This Steam account owns	このSteamアカウントの投稿
+个尖塔作品。选择原项目，将保留原链接和订阅关系。	Spire items. Updating the original keeps its link and subscribers.	件。元の作品を選ぶとリンクと購読者が維持されます。
+粘贴链接或编号	Paste link or ID	リンク・IDを貼り付け
+未命名	Untitled	名前なし
+更新此作品	Update this item	この作品を更新
+没有匹配的作品。	No matching items.	該当する作品がありません。
+没有查到已发布的作品。可核对登录账号，或用工坊编号查找。	No published items found. Check the account or look up a Workshop ID.	投稿が見つかりません。アカウントを確認するか工房IDで検索してください。
+没有对应版本的审核记录。	No review record for this version.	この版の審査記録がありません。
+正在向 Mega Crit 查询该版本的审核状态…	Checking this version’s review status with Mega Crit…	Mega Critにこの版の審査状況を照会中…
+等待审核	Awaiting review	審査待ち
+审核通过	Approved	承認済み
+未通过审核	Not approved	未承認
+暂未查到该版本，请稍后再试	This version has not appeared yet. Try again later.	まだこの版が反映されていません。後で再確認してください。
+代码语言与原生代码限制	Language and native code restrictions	言語・ネイティブコードの制限
+启动其他程序	Launching other programs	別プログラムの起動
+使用了提交包外的代码	Code outside the submitted package	提出パッケージ外のコード
+隐藏代码	Concealed code	コードの隠蔽
+提交频率限制	Submission rate limit	投稿頻度の制限
+作品审核状态	Review status	審査状況
+状态未知	Unknown status	状態不明
+规则	Rule	ルール
+请查看官方规则	See the official rules	公式ルールをご確認ください
+仅代表此版本的游戏审核状态。作品的可见性和工坊协议仍以 Steam 为准。	This is the game review for this version only. Check visibility and the Workshop agreement in Steam.	このバージョンのゲーム側の審査結果です。公開範囲や工房規約はSteamで確認してください。
+官方规则	Official rules	公式ルール
+我的提交记录	Submission history	投稿履歴
+本机最近 100 次成功提交。查询审核只向 Mega Crit 发送工坊编号和对应版本的文件校验值。	Last 100 successful submissions on this PC. Status checks send only the Workshop ID and file checksum to Mega Crit.	このPCで成功した直近100件の投稿です。審査照会時は作品IDとファイル確認値だけをMega Critに送ります。
+更新日志和版本校验	Change notes and checksum	更新内容とチェックサム
+查审核	Review status	審査状況
+继续更新	Update again	追加更新
+还没有在这台电脑上提交过作品。	No submissions on this PC yet.	このPCからの投稿はまだありません。
+暂时无法查询	Query unavailable	照会できません
+阿九大魔王　✦　STEAM WORKSHOP	阿九大魔王　✦　STEAM WORKSHOP	阿九大魔王　✦　STEAM WORKSHOP
+管理你的工坊作品	Your Workshop items	ワークショップの自作MOD
+上传新 MOD	Upload new mod	新規MODを投稿
+创建新作品，默认仅自己可见	Create an item, private by default	新しい作品を作成。初期設定は非公開
+选择原作品，保留链接与订阅	Keep your link and subscribers	元のリンクと購読者を維持
+粘贴工坊链接或编号	Paste Workshop link or ID	工房リンク・IDを入力
+读取已有工作目录	Open workspace	作業フォルダーを開く
+提交记录与审核	History & review status	投稿履歴と審査状況
+继续上次未完成的上传	Resume unfinished upload	前回のアップロードを再開
+最近的作品	Latest item	最近の作品
+工坊页面	Workshop page	作品ページ
+继续上传	Resume upload	投稿を再開
+更新	Update	更新
+支持单个 MOD 文件夹、分发 ZIP、官方上传工具工作目录	Use a mod folder, release ZIP or official uploader workspace	単体のMODフォルダー、配布用ZIP、公式ツールの作業フォルダー
+和已安装的本地 MOD	or an installed local mod	、導入済みのローカルMODに対応
+请先登录 Steam。读取作品时可能短暂显示游戏运行中，提交前会再核对账号和文件。	Sign in to Steam. Looking up items may briefly show the game as running. Ownership and files are checked before submission.	Steamにログインしてください。照会中に短時間ゲーム起動中と表示される場合があります。投稿前に作者とファイルを再確認します。
+更新我发布的作品	Update my published item	自分の投稿を更新
+通过 Steam 核对作者。请选择你自己的新版本分发包，订阅文件保持原样。	Steam will check ownership. Choose your new release package. Subscribed files stay untouched.	Steamで作者を確認します。自作の新版配布パッケージを選んでください。購読ファイルは変更しません。
+创作中心	Creator Center	クリエイターセンター
+发布规则	Mod rules	投稿ルール
+工坊协议	Workshop agreement	工房規約
+可以返回选择其他文件，或通过工坊链接重新核对。	Go back to choose different files or check again using the Workshop link.	戻って別のファイルを選択するか、工房リンクで再確認してください。
+未命名作品	Untitled item	無題の作品
+作者已核对 · #	Owner verified · #	作者確認済み · #
+查看原作品	View original	元の作品を見る
+选择 MOD 文件夹或官方工作目录	Choose mod folder or official workspace	MODフォルダーまたは公式の作業フォルダーを選択
+选择分发 ZIP，无需安装	Choose release ZIP, no installation required	配布用ZIPを選択（導入不要）
+或选择已安装的本地 MOD	Or pick an installed local mod	または導入済みのローカルMODを選択
+选用	Select	選択
+请选择包含一个 MOD 清单的分发包，或含 workshop.json 与 content 的工作目录。不会直接上传订阅文件。	Choose a package containing one mod manifest, or a workspace with workshop.json and content. Subscription folders cannot be used as upload sources.	1つのMODマニフェストを含む配布パッケージ、またはworkshop.jsonとcontentを含む作業フォルダーを選んでください。購読フォルダーからは投稿できません。
+选择新版本文件	Choose updated files	新版のファイルを選択
+检查 MOD 清单与文件内容…	Checking manifest and file contents…	MODマニフェストとファイルを検査中…
+文件检查未通过	File check failed	ファイル検査に失敗しました
+这个工作目录已绑定作品 #	This workspace is linked to item #	作業フォルダーの作品は #
+，与所选作品 #	, but you selected #	、選択した作品は #
+不一致。请核对工作目录。	. Check the workspace.	 です。作業フォルダーを確認してください。
+这个 MOD 已关联工坊作品	This mod already has a Workshop item	このMODは工房作品に関連付け済みです
+继续更新可以保留原工坊链接和订阅。如果是独立作品，也可以另建新条目。	Updating keeps the current link and subscribers. For a separate creation, make a new item.	既存作品を更新するとリンクと購読者が維持されます。独立した作品なら新規作成してください。
+另建新作品	Create separate item	別の作品を作成
+核对并更新原作品	Verify & update original	元の作品を確認して更新
+MOD 标识发生变化	Mod ID changed	MOD IDが変わりました
+原作品的 MOD ID 为	Original mod ID	元のMOD ID
+，本次为	, new ID	、今回のID
+。可能会影响旧存档、订阅或前置关系。请确认这是同一作品的新版本。	. This may affect saves, subscriptions or dependencies. Confirm this is an update to the same item.	。セーブ、購読、依存関係に影響する場合があります。同じ作品の更新か確認してください。
+确认为同一作品	Same item	同一作品です
+新建作品需要标题和主封面。可直接选用随包预览图。	A new mod needs a title and cover. You can use the bundled image.	新規投稿にはタイトルとカバーが必要です。同梱画像も使用できます。
+请填写本次更新日志。	Enter a change note for this version.	今回の更新内容を入力してください。
+请检查标题中的特殊字符及各项字节上限。中文通常每字占 3 字节。	Check the title for special characters and review the byte limits. Many Asian characters use 3 bytes.	タイトルの特殊文字とバイト数の上限を確認してください。日本語や中国語は通常1文字3バイトです。
+最多 32 个标签，单个最多 100 字节，合计最多 1024 字节。	Use up to 32 tags, 100 bytes each and 1,024 bytes total.	タグは最大32個、各100バイト、合計1024バイトまでです。
+请填写最多 50 个工坊前置编号，用逗号分隔，不能包含本作品编号。	Enter up to 50 required Workshop IDs, separated by commas. Do not include this item’s own ID.	工房の前提IDをカンマ区切りで50件まで入力してください。自分自身のIDは指定できません。
+ZIP 分发包	Release ZIP	配布用ZIP
+本地分发目录	Release folder	配布フォルダー
+官方工作目录	Official workspace	公式作業フォルダー
+个文件 ·	files ·	ファイル ·
+查看清单	File list	一覧を確認
+已跳过	Skipped	除外済み
+个文件。	files.	ファイル。
+已核对作者	Owner verified	作者確認済み
+创建新的 Steam 工坊作品	Create a new Steam Workshop item	Steamワークショップに新規投稿
+默认为仅自己可见，发布后可在同一个编号继续更新。	Private by default. Use the same ID for updates.	初期設定は非公開です。以降は同じIDで更新できます。
+改为更新作品	Update instead	既存作品を更新
+主封面	Main cover	メイン画像
+工坊主封面	Workshop cover	工房メイン画像
+· 已压缩副本	· Compressed copy	· 圧縮コピー
+本次保留工坊原图	Keeping the original cover	元のカバーを維持
+JPG 或 PNG，超出限制自动压缩	JPG or PNG, compressed if needed	JPG・PNG対応。必要に応じて圧縮
+上次提交	Last submission	前回の投稿
+未标版本	Unversioned	バージョンなし
+·　文件内容未变化	· Files unchanged	· ファイル変更なし
+只填更新日志即可替换文件，留空的资料保持原样。	Just add change notes to replace files. Blank fields stay unchanged.	ログだけでファイル更新が可能です。空欄の情報は維持します。
+载入工坊资料	Load Steam details	工房情報を読込
+载入工作区资料	Load workspace	作業情報を読込
+工坊标题	Workshop title	工房タイトル
+保留原名	Keep original title	元のタイトルを維持
+作品标题	Item title	作品タイトル
+可见性	Visibility	公開範囲
+保持原有设置	Keep current	現在の設定を維持
+本次更新日志	Change notes	今回の更新内容
+本次增加了什么？修复了哪些问题？	What changed or was fixed in this version?	新機能や修正した問題を記入してください
+用随包图	Use bundled	同梱画像を使う
+保留原图	Keep original	元画像を維持
+作品简介、标签与前置	Description, tags and dependencies	説明・タグ・前提MOD
+·　选填	· Optional	· 任意
+作品简介	Description	作品説明
+留空保留工坊原说明	Leave blank to keep current description	空欄で元の説明を維持
+介绍你的 MOD、前置和兼容性	Describe your mod, requirements and compatibility	MODの特徴、前提、互換性について記入
+工坊标签	Workshop tags	工房タグ
+留空保留原标签，填写将替换原标签	Leave blank to keep tags. Entering tags replaces the original list.	空欄で元のタグを維持。入力するとタグ一覧を置き換えます
+多个标签用逗号分隔	Separate tags with commas	タグをカンマで区切って入力
+新增工坊前置	Add required items	工房の前提を追加
+填写作品编号，用逗号分隔，保留已有前置	Comma-separated item IDs. Existing requirements stay in place.	IDをカンマで区切ります。既存の前提は維持します
+可选，填写数字工坊编号	Optional numeric Workshop IDs	任意。数字の工房IDを入力
+已有前置	Existing requirements	既存の前提
+已找到本机对应的前置	Installed dependencies found	導入済みの前提を検出
+填入前置	Fill IDs	IDを入力
+内容标识　·　勾选适用的类别，已有标识将保留	Content descriptors · Select all that apply. Existing descriptors are kept.	コンテンツの区分 · 該当する項目を選択。既存の指定は維持します
+字节	bytes	バイト
+保留 ·	Keeping ·	維持 ·
+新增前置	Required items to add	追加する前提
+新增内容标识	New content descriptors	追加する区分
+更新工坊 #	Update Workshop #	工房作品を更新 #
+创建新工坊作品	Create new Workshop item	新規工房作品を作成
+原标题	Previous title	元のタイトル
+更新日志	Change notes	更新内容
+已填写说明	Description supplied	説明あり
+保留原说明	Keep description	元の説明を維持
+未填说明	No description	説明なし
+标签	Tags	タグ
+保留原标签	Keep tags	元のタグを維持
+未添加标签	No tags	タグなし
+上传主封面	Upload cover	カバーを投稿
+本次将替换原项目的全部分发文件，沿用原工坊编号。	All release files on the original item will be replaced under the same Workshop ID.	同じ工房IDのまま、配布ファイル全体を置き換えます。
+提交后 Steam 将创建新条目。	Steam will create a new item.	Steamに新しい作品を作成します。
+请确保清单内没有私人文件。	Check that your file list contains no private files.	個人用ファイルが含まれていないことを確認してください。
+我有权发布这些内容，已核对目标、文件与可见性，并同意 Steam 工坊协议	I have publishing rights, checked the target, files and visibility, and agree to the Steam Workshop terms.	投稿権限があり、対象・ファイル・公開範囲を確認し、Steamワークショップ規約に同意します
+首次发布	Initial release	初回公開
+，可另选主封面	. Choose another cover.	。別のカバーを選べます
+工作区可见性为“	Workspace visibility is “	作業フォルダーの公開範囲は「
+”。新作品默认仅自己可见，需要公开时请手动选择。	”. New items default to private. Select Public manually if needed.	」です。新規作品は初期設定で非公開です。公開する場合は手動で選択してください。
+保存草稿	Save draft	下書き保存
+核对并继续	Review	確認へ
+已保存本机草稿，下次选择同一个 MOD 时可继续。请重新核对主封面。	Draft saved locally. Choose the same mod to resume. Check the cover again before submitting.	下書きを保存しました。同じMODを選んで再開し、表紙を再確認してください。
+编号不匹配	ID mismatch	IDが一致しません
+工作目录已关联作品 #	This workspace belongs to #	作業フォルダーの作品は #
+，请重新选择。	. Choose again.	。選び直してください。
+请确认	Confirm that	確認してください
+的新版本。	is a new version of the same mod.	の新しい版です。
+暂时无法选择作品	Cannot select this item now	作品を選択できません
+替换已填的项目资料？	Replace edited details?	編集中の情報を置き換えますか？
+将覆盖编辑框里的标题、简介和标签，保留这次的更新日志、可见性及主封面。	Replace the title, description and tags. Keep this change note, visibility and cover.	タイトル、説明、タグを置き換えます。今回の更新内容、公開範囲、カバーは維持します。
+填入资料	Fill details	情報を入力
+图片无法读取	Cannot read image	画像を読み取れません
+请检查发布信息	Check submission details	投稿内容を確認
+尚未提交	Not submitted	未送信
+原作品有更新	Original item changed	元の作品に更新があります
+Steam 上的作品在编辑时发生了变化。已经刷新目标信息，请核对新版资料后再继续。	The Workshop item changed while you were editing. Its details have been refreshed. Review the new version before continuing.	編集中に工房作品が変更されました。対象情報を更新したので、新しい内容を確認してから続行してください。
+确认更新原作品	Confirm update	元の作品の更新を確認
+确认上传新 MOD	Confirm new mod upload	新規MODの投稿を確認
+返回修改	Back to edit	編集に戻る
+提交更新	Submit update	更新を送信
+发布到 Steam	Publish to Steam	Steamに投稿
+准备向 Steam 提交…	Preparing Steam submission…	Steamへの投稿を準備中…
+未确认提交成功	Submission not confirmed	投稿完了を確認できません
+请先核实工坊状态，避免重复提交。可以返回草稿继续修改。	Check the Workshop first to avoid duplicate submissions. Return to your draft to edit it.	重複投稿を防ぐため、先に工房で状態を確認してください。下書きに戻って編集できます。
+打开作品	Open item	作品を開く
+返回草稿	Back to draft	下書きに戻る
+未能清除本机草稿。请保留工坊编号。	Could not clear the local draft. Keep the Workshop ID.	下書きを消去できません。工房IDを控えてください。
+原工作目录仍关联 #	Original workspace still points to #	元の作業フォルダーは引き続き #
+。新项目已在本机记录，后续请另存该项目的工作目录。	. The new item was recorded locally. Keep a separate workspace for it.	 に関連付けられています。新しい作品を記録しました。作業フォルダーは別に保存してください。
+新作品已提交到 Steam	New mod submitted to Steam	Steamに新規投稿しました
+Steam 已接收作品更新	Steam accepted the update	Steamが更新を受け付けました
+Steam 提示作者还需接受工坊协议。	Steam requires the author to accept the Workshop agreement.	作者によるSteamワークショップ規約への同意が必要です。
+发布记录已显示在创作中心。版本需经过审核，能否下载以工坊状态为准。	See submissions in Creator Center. Versions are reviewed. Check availability on the Workshop.	投稿はクリエイターセンターで確認できます。審査があるため、ダウンロードの可否は工房で確認してください。
+查询审核只向 Mega Crit 发送编号和本次内容的 SHA-256 校验值。	Status requests send only the item ID and this version’s SHA-256 digest to Mega Crit.	審査照会時にMega Critへ送るのは作品IDと今回のSHA-256のみです。
+复制链接	Copy link	リンクをコピー
+审核状态暂不可用	Review status unavailable	審査状況を取得できません
+不是可识别的 GDPC 包	Unrecognized GDPC package	GDPCパッケージを認識できません
+此版本暂不支持（PCK	Unsupported format (PCK	未対応の形式（PCK
+目录已加密，未读取	Encrypted index skipped	暗号化された索引をスキップしました
+目录偏移异常	Invalid index offset	索引オフセットが無効です
+资源条目数超出范围	Resource count out of range	リソース数が範囲外です
+资源目录不完整	Incomplete resource index	リソース索引が不完全です
+资源偏移或长度异常	Invalid resource offset or size	リソースのオフセットまたはサイズが無効です
+同一路径提供了不同的资源，可能互相覆盖。	Different resources share a path and may override each other.	同一パスに異なるリソースがあり、上書きされる可能性があります。
+一方声明删除该路径，另一方也提供此资源。	One mod deletes a path where another supplies a resource.	一方が削除するパスにもう一方がリソースを提供します。
+同一引入路径指向不同的资源文件。	The same import path points to different resources.	同じインポートパスが別のリソースを参照しています。
+个同名图块的位置或图集信息不同	tiles have different positions or atlas data	個の同名タイルで位置またはアトラス情報が異なります
+，另有	, plus	、ほかに
+个仅在一方出现	unique to one side	個は一方にしか存在しません
+。若游戏按整张图集加载，可能出现错图或缺图。	. Loading the whole atlas may cause wrong or missing images.	。アトラス全体を読み込むと画像の取り違えや欠落が起こる場合があります。
+本地化文本	Localization	翻訳テキスト
+JSON 数据	JSON data	JSONデータ
+中	contains	のうち
+个同名键的值不同，另有	shared keys have different values and	個の同名キーで値が異なり、ほかに
+个键仅在一方出现。	keys exist on one side only.	個のキーが一方にのみ存在します。
+导入信息有差异，无法确认目标资源是否相同。	Import data differs. Target resource equality could not be verified.	インポート情報に差があり、対象リソースの一致を確認できません。
+JSON 文件不同，未能逐项比较。	JSON files differ. Individual entries could not be compared.	JSONファイルが異なり、項目ごとの比較ができません。
+同一路径缺少可比对的校验值，请核实。	No comparable checksum for this shared path. Check manually.	同一パスで比較可能な確認値がありません。手動で確認してください。
+已跳过链接	Skipped link	リンクをスキップ
+同名资源过多，已达到分析上限，报告为部分结果。	Too many shared paths. The report shows partial results.	同一パスが分析上限を超えたため一部の結果のみ表示します。
+版本变化	Version changed	バージョン変更
+文件变化	Files changed	ファイル変更
+无法保存本机变更记录。	Could not save local change history.	変更履歴を保存できません。
+MOD 配置格式无法识别，请在游戏内检查配置后重新扫描。	Unrecognized mod settings. Check the in-game configuration and rescan.	MOD設定を認識できません。ゲーム内の設定を確認して再スキャンしてください。
+配置已被其他程序更改。请重新扫描并确认当前状态。	Another program changed the settings. Rescan and review them.	別のプログラムが設定を変更しました。再スキャンして確認してください。
+未找到配置文件	Missing settings file	設定ファイルがありません
+，请先运行游戏并正常退出，再重新扫描。	. Start and exit the game normally, then rescan.	。ゲームを起動して正常に終了し、再スキャンしてください。
+无法读取	Cannot read	読み取れません
+，请确认文件是完整的 UTF-8 JSON。	. Check that the file is a complete UTF-8 JSON document.	。正しいUTF-8のJSONか確認してください。
+请选择游戏账号目录中的 settings.save。	Select settings.save from the game account folder.	ゲームのアカウントフォルダーからsettings.saveを選択してください。
+Mod Launch Manager 方案版本不兼容，已停止操作。	Incompatible Mod Launch Manager plan version. Operation stopped.	Mod Launch Managerの設定形式に対応していません。操作を中止しました。
+同一来源存在重复 MOD ID，无法安全应用：	Duplicate mod ID from the same source. Cannot apply safely.	同じ導入元に重複IDがあり、安全に適用できません。
+MOD 目录不存在，请重新扫描：	Mod folder missing. Rescan first.	MODフォルダーがありません。再スキャンしてください。
+未设置备份位置。	Backup location not set.	バックアップ先が設定されていません。
+备份编号无效。	Invalid backup ID.	バックアップIDが無効です。
+备份校验失败，已取消还原。	Backup verification failed. Restore canceled.	バックアップの検証に失敗し、復元を中止しました。
+同步方案失败，配置未能自动回滚。请检查备份目录	Sync and automatic rollback failed. Check the backup folder	同期と自動ロールバックに失敗しました。バックアップ先を確認してください
+。原因：	. Cause	。原因
+无法同步 Mod Launch Manager 方案，原游戏设置已回滚。原因：	Could not sync the launcher plan. Original game settings restored.	ランチャーとの同期に失敗したため、元のゲーム設定に戻しました。
+请重新扫描后再核对文件。	Rescan before verifying files.	ファイル照合前に再スキャンしてください。
+的清单或主文件缺失，无法核对。	has no manifest or main file to verify.	のマニフェストまたは主要ファイルがなく、照合できません。
+已有更新，请先重新扫描。	has changed. Rescan first.	が更新されました。再スキャンしてください。
+文件已更新，请重新扫描。	Files changed. Rescan first.	ファイルが更新されました。再スキャンしてください。
+存在无效字符或字段过长，请检查标题、简介、标签和更新说明。	Check the title, description, tags and notes for invalid characters or excessive length.	タイトル、説明、タグ、更新内容の文字と長さを確認してください。
+发布方式与工坊目标不匹配，请重新选择。	The selected action and Workshop item do not match. Choose again.	投稿方法と工房の対象が一致しません。選び直してください。
+最多添加 50 个工坊前置，并且不能引用自己。	Add up to 50 dependencies. A mod cannot require itself.	追加できる前提は50件までです。自分自身は指定できません。
+内容标识无效。	Invalid content descriptor.	コンテンツの区分が無効です。
+新作品需要填写标题。	Enter a title for the new item.	新作のタイトルを入力してください。
+标题含有无法支持的字符。	The title contains unsupported characters.	タイトルに使えない文字があります。
+请写一段简短的更新说明。	Enter a short change note.	短い更新内容を入力してください。
+请选择可见性。	Choose visibility.	公開範囲を選択してください。
+可见性选项无效。	Invalid visibility option.	公開範囲が無効です。
+标签超过 32 个、过长或包含无效字符。	Too many tags, long tags or invalid characters. Maximum 32 tags.	タグが32個を超えているか、長すぎるか、無効な文字が含まれます。
+需要先确认作品、文件和可见性。	Confirm the item, files and visibility first.	先に作品、ファイル、公開範囲を確認してください。
+暂存目录已存在。	Staging folder already exists.	一時フォルダーが既に存在します。
+请选择作品目录或 ZIP 文件。	Choose a mod folder or ZIP file.	MODフォルダーまたはZIPを選んでください。
+请选择你自己的分发包，不能直接发布来自工坊订阅目录的文件。	Choose your own release. Files in Workshop subscription folders cannot be published directly.	自分の配布パッケージを選択してください。購読フォルダーから直接投稿できません。
+分发包中没有可用的预览图。	No usable preview image in the package.	配布パッケージに使用可能な画像がありません。
+预览图太大，请换一张更小的图片。	Preview too large. Choose a smaller image.	画像が大きすぎます。小さな画像を指定してください。
+请先选择作品。	Select an item first.	先に作品を選んでください。
+请选择不超过 48 MB 的 JPG 或 PNG 普通图片文件。	Choose a regular JPG or PNG file up to 48 MB.	48 MB以下の通常のJPGまたはPNGを選択してください。
+图片已变更，请重新选择。	Image changed. Select it again.	画像が変わりました。選び直してください。
+请选择 JPG 或 PNG 图片。	Choose a JPG or PNG image.	JPGまたはPNG画像を選択してください。
+请使用 JPG 或 PNG 预览图，尺寸不超过 4800 万像素。	Use JPG or PNG up to 48 megapixels.	4800万画素以下のJPGまたはPNGを指定してください。
+请先重新选择作品目录或 ZIP。	Select the source folder or ZIP again.	作品フォルダーまたはZIPを選び直してください。
+请为新作品选择一张预览图。	Choose a cover for the new item.	新作のカバーを選んでください。
+Steam 已创建项目	Steam created item	Steamが作成した作品
+，请使用这个编号继续上传。	. Continue with this ID.	。このIDで投稿を再開してください。
+mod_id.txt 与工坊目标不一致，已停止更新。请选对工作目录。	mod_id.txt does not match the Workshop item. Update stopped. Check the workspace.	mod_id.txtが工房の対象と一致しないため更新を中止しました。作業フォルダーを確認してください。
+该工作目录已绑定工坊作品，需明确确认另建新作品。	This workspace is already linked. Confirm that you want a separate item.	作業フォルダーは作品に関連付け済みです。別の作品を作成するか確認してください。
+发布源已更改。	Upload source changed.	投稿元が変更されました。
+正在校验文件并准备上传内容…	Verifying files and preparing upload…	ファイル検証と投稿の準備中…
+工作目录或工坊编号已变更，请重新选择。	Workspace or Workshop ID changed. Choose again.	作業フォルダーまたは工房IDが変わりました。選び直してください。
+文件清单发生变化，请重新选择作品并核对。	File list changed. Select and review the item again.	ファイル一覧が変わりました。選び直して再確認してください。
+正在连接 Steam 并验证作者…	Connecting to Steam and verifying ownership…	Steamに接続して作者を確認中…
+文件超过 8 MB。	File exceeds 8 MB.	ファイルが8 MBを超えています。
+文件内容不是 JSON 对象。	The file does not contain a JSON object.	ファイルの内容がJSONオブジェクトではありません。
+数据为空。	Empty data.	データが空です。
+《杀戮尖塔 2》正在运行，请先退出游戏。	Exit Slay the Spire 2 first.	先にSlay the Spire 2を終了してください。
+，请在设置中选择游戏程序。	. Choose the game executable in Settings.	。設定からゲームの実行ファイルを選択してください。
+检测到多个 Steam 账号，请在设置中选择对应账号的 settings.save。	Multiple Steam accounts detected. Choose the correct settings.save in Settings.	複数のSteamアカウントがあります。設定で対象のsettings.saveを選んでください。
+未找到 settings.save，请先运行游戏并正常退出，或手动选择配置。	No settings.save found. Run the game and exit normally, or select the file manually.	settings.saveがありません。ゲームを起動して正常に終了するか、手動でファイルを選択してください。
+当前配置不可用或已更改。请检查设置并重新扫描。	Settings changed or unavailable. Check Settings and rescan.	設定が変更されたか使用できません。設定を確認し再スキャンしてください。
+MOD 索引无效，请重新扫描。	Invalid mod index. Rescan first.	MODの番号が無効です。再スキャンしてください。
+无效的 MOD 列表。	Invalid mod list.	MODリストが無効です。
+请先选择游戏目录。	Choose the game folder first.	先にゲームフォルダーを選択してください。
+启用列表中有重复项。	The enabled list contains duplicate entries.	有効リストに重複があります。
+已安装的 MOD 发生了变化，请重新扫描后再应用。	Installed mods changed. Rescan before applying.	導入済みMODに変更があります。適用前に再スキャンしてください。
+工坊编号列表无效。	Invalid list of Workshop IDs.	工房IDリストが無効です。
+未取得可用的工坊图片地址。	No usable Workshop image URL found.	利用できる工房画像のURLがありません。
+请重新扫描后选择已安装的工坊项目。	Rescan and choose an installed Workshop item.	再スキャンして導入済みの工房作品を選択してください。
+无效的工坊列表。	Invalid Workshop list.	工房リストが無効です。
+请选择本地 MOD。	Select a local mod.	ローカルMODを選択してください。
+缺少目标或文件核对信息，请重新选择。	Missing target or file verification data. Choose again.	対象またはファイルの照合情報がありません。選び直してください。
+Steam 已接收作品，本机未能保存完整记录。请记下上方工坊编号。	Steam accepted the item, but the local record could not be saved in full. Keep the Workshop ID above.	Steamが受け付けましたが、記録を完全には保存できません。上記の工房IDを控えてください。
+无法读取该清单。	Could not read this manifest.	マニフェストを読み取れません。
+请先选择本地目录。	Choose a local folder first.	先にローカルフォルダーを選択してください。
+请重新扫描目录。	Rescan the folder.	フォルダーを再スキャンしてください。
+请先选择本地 MOD。	Choose a local mod first.	先にローカルMODを選択してください。
+仅支持 ZIP 格式。	Only ZIP files are supported.	ZIP形式のみ対応しています。
+本地 MOD 已变更，请重新扫描。	Local mod changed. Rescan first.	ローカルMODが変わりました。再スキャンしてください。
+无效的文件核对列表。	Invalid file verification list.	ファイル照合リストが無効です。
+操作不受支持。	Unsupported operation.	未対応の操作です。
+找不到目录。	Folder not found.	フォルダーが見つかりません。
+选择杀戮尖塔 2 的游戏程序	Select the Slay the Spire 2 executable	Slay the Spire 2の実行ファイルを選択
+选择游戏账号下的 settings.save	Choose settings.save for the game account	ゲームアカウントのsettings.saveを選択
+请选择	Choose	選択してください
+播放集文件 (*.json)|*.json	Playset files (*.json)|*.json	プレイセット (*.json)|*.json
+单个 MOD 压缩包 (*.zip)|*.zip	Single mod ZIP (*.zip)|*.zip	単体MODのZIP (*.zip)|*.zip
+选择自己的分发 ZIP，仅读取，不安装	Open release ZIP for inspection only	配布ZIPを読み取り専用で開く（インストールなし）
+选择自己的 MOD 分发目录，或含 workshop.json 与 content 的官方工作目录	Choose your release folder or a workspace with workshop.json and content	配布先フォルダーまたはworkshop.jsonとcontentを含む作業フォルダーを選択
+工坊预览图|*.png;*.jpg;*.jpeg	Workshop cover|*.png;*.jpg;*.jpeg	工房カバー|*.png;*.jpg;*.jpeg
+选择工坊主封面（JPG 或 PNG，超过限制将自动压缩副本）	Choose a Workshop cover (JPG or PNG, compressed if needed)	工房のカバーを選択（JPG・PNG、必要に応じて圧縮）
+封面图片|*.png;*.jpg;*.jpeg;*.bmp	Cover image|*.png;*.jpg;*.jpeg;*.bmp	カバー画像|*.png;*.jpg;*.jpeg;*.bmp
+选择你画的管理器封面	Choose manager artwork	管理画面の表紙を選択
+选择要扫描的 MOD 目录，可包含多个 MOD 子文件夹	Choose a folder to scan for mods, including subfolders	サブフォルダーも含めてMODを検索する場所を選択
+本地 MOD 压缩包 (*.zip)|*.zip	Local mod ZIP (*.zip)|*.zip	ローカルMODのZIP (*.zip)|*.zip
+选择要安装的 MOD 压缩包	Choose a mod ZIP to install	導入するMODのZIPを選択
+请先设置游戏目录。	Set the game folder first.	先にゲームの場所を設定してください。
+要复制的内容为空或太长。	Clipboard text is empty or too long.	コピーする文字が空か、長すぎます。
+剪贴板中没有文字。	Clipboard contains no text.	クリップボードに文字がありません。
+导入播放集	Import playset	プレイセットを取り込む
+请选择 JSON 文件。	Select a JSON file.	JSONファイルを選択してください。
+尖塔播放集	Spire playset	尖塔のプレイセット
+导出播放集	Export playset	プレイセットを出力
+请保存为 JSON 文件。	Save as a JSON file.	JSON形式で保存してください。
+文件太多，请选择范围更小的 MOD 目录。	Too many files. Choose a smaller folder.	ファイル数が多すぎます。小さいフォルダーを選択してください。
+请选择 MOD 文件夹，不能直接扫描整个磁盘。	Choose a mod folder. Whole-drive scans are unavailable.	MODフォルダーを選択してください。ドライブ全体はスキャンできません。
+ZIP 压缩包	ZIP archive	ZIPファイル
+压缩包 · 请先解压	Archive · Extract first	圧縮ファイル · 先に展開
+清单待检查	Check manifest	マニフェスト要確認
+未匹配有效清单	No valid manifest found	有効なマニフェストなし
+仅显示前 300 个待检查文件。	Showing the first 300 files for review.	確認対象の先頭300件のみ表示します。
+请选择单个 MOD 的独立目录。	Select a separate folder for a single mod.	1つのMOD専用のフォルダーを選んでください。
+请直接选择仅含一个 MOD 的文件夹，清单应放在该文件夹首层。	Choose a folder containing one mod, with the manifest at its root.	フォルダーの直下に1つのMODのマニフェストがある場所を選択してください。
+文件不属于所选目录。	File is outside the selected folder.	ファイルは選択フォルダーの外にあります。
+单个 MOD 不能超过 6500 个文件或 1.5 GB。	One mod can contain at most 6,500 files totaling up to 1.5 GB.	1つのMODは最大6500ファイル、合計1.5 GBまでです。
+缺少清单或清单要求的有效 DLL / PCK 文件。	Missing manifest or required DLL / PCK.	マニフェストまたは必要なDLL・PCKがありません。
+需要空的独立暂存目录。	A separate empty staging folder is required.	独立した空の一時フォルダーが必要です。
+文件在预览后发生变化，请重新选择目录。	File changed after preview. Choose the folder again.	プレビュー後にファイルが変わりました。フォルダーを選び直してください。
+文件内容在预览后发生变化，请重新选择分发目录。	File contents changed after preview. Choose the release folder again.	プレビュー後にファイル内容が変わりました。配布フォルダーを選び直してください。
+复制不完整，已停止。	Copy incomplete. Operation stopped.	コピーが不完全なため中止しました。
+本机已安装相同 ID，请检查订阅或先移出旧版本。	ID already installed. Check subscriptions or move the old version out.	同じIDが導入済みです。購読を確認するか、旧版を退避してください。
+目标已存在，未覆盖。	Destination exists. Nothing was overwritten.	移動先は既に存在します。上書きしませんでした。
+暂存的 MOD 未通过清单检查。	Staged mod failed its manifest check.	一時配置したMODがマニフェスト検査に失敗しました。
+封面文件不能超过 48 MB。	Cover file exceeds 48 MB.	カバー画像が48 MBを超えています。
+图片尺寸无效或超过 4800 万像素。	Invalid dimensions or over 48 megapixels.	画像サイズが無効か、4800万画素を超えています。
+压缩后的图片仍超过 8 MB。	Compressed image still exceeds 8 MB.	圧縮後も8 MBを超えています。
+阿九	阿九	阿九
+管理器已经打开，请切换到现有窗口。	The manager is already running. Switch to its window.	管理ツールは既に起動しています。既存のウィンドウに切り替えてください。
+仍有未保存的调整。确定放弃这些调整并退出吗？	Discard unsaved changes and exit?	未保存の変更を破棄して終了しますか？
+关闭管理器	Close manager	管理ツールを閉じる
+无法打开界面。请确认已安装 Microsoft Edge WebView2 运行时。	Could not open the interface. Check that Microsoft Edge WebView2 Runtime is installed.	画面を開けません。Microsoft Edge WebView2ランタイムの導入を確認してください。
+正在更新工坊封面，请稍候。	Updating Workshop covers. Please wait.	工房カバーを更新中です。お待ちください。
+上一项操作还未完成，请稍后再试。	Previous action still in progress. Try again shortly.	前の処理が進行中です。しばらくしてから再試行してください。
+不支持的文件名或目录名，请检查压缩包。	Unsupported name in the archive. Check file and folder names.	圧縮ファイル内のファイル名またはフォルダー名が未対応です。
+文件路径超出目标目录或长度限制。	File path is outside the target or too long.	ファイルパスが移動先の外か、長すぎます。
+只允许操作独立的本地文件夹，已跳过链接或异常路径。	Only ordinary local folders are supported. Links or unusual paths were skipped.	通常のローカルフォルダーを指定してください。リンクや異常なパスは除外しました。
+目录层级过深。	Folder nesting too deep.	フォルダーの階層が深すぎます。
+文件夹中含有链接，已停止操作。	Folder contains links. Operation stopped.	フォルダーにリンクがあるため中止しました。
+请先选择有效的游戏目录。	Choose a valid game folder first.	先に有効なゲームフォルダーを選択してください。
+ZIP 解压长度不符。	Uncompressed ZIP size mismatch.	ZIPの展開後のサイズが一致しません。
+压缩包不完整。	Incomplete archive.	圧縮ファイルが不完全です。
+压缩包文件数超过 6500。	Archive contains more than 6,500 entries.	圧縮ファイルが6500項目を超えています。
+ZIP 内含无效的路径。	Invalid ZIP path.	ZIP内のパスが無効です。
+压缩包目录嵌套过深。	Archive nesting too deep.	ZIPの階層が深すぎます。
+不支持包含链接或特殊文件的压缩包。	Archives with links or special files are unsupported.	リンクや特殊ファイルを含むZIPには対応していません。
+压缩包包含额外的程序、快捷方式或脚本。请选择只含 MOD 文件的 ZIP。	Extra programs, shortcuts or scripts found. Choose a ZIP containing mod files only.	追加の実行ファイル、ショートカット、スクリプトがあります。MODのみのZIPを選んでください。
+解压后不能超过 1.5 GB。	Unpacked size exceeds 1.5 GB.	展開後のサイズが1.5 GBを超えています。
+压缩包中的文件重名。	Duplicate file names in ZIP.	ZIP内のファイル名が重複しています。
+包含过多 JSON 文件。	Too many JSON files.	JSONファイルが多すぎます。
+此 ZIP 含多个 MOD。请将每个 MOD 单独打包。	This ZIP contains multiple mods. Package each one separately.	複数のMODが入っています。1つずつZIPにしてください。
+找不到有效的《杀戮尖塔 2》MOD 清单。请确认压缩包中包含对应 JSON。	No valid Slay the Spire 2 mod manifest found. Check for the correct JSON in the archive.	Slay the Spire 2の有効なマニフェストが見つかりません。ZIP内のJSONを確認してください。
+已有同名 MOD ID「	Mod ID already installed “	導入済みのMOD ID「
+」。请先检查重复订阅或移出旧版。	”. Check for duplicate subscriptions or move the old version out first.	」。購読の重複を確認するか、先に旧版を退避してください。
+同名目录或文件已存在，未覆盖原有内容。	A file or folder with that name exists. Nothing was overwritten.	同名のファイルまたはフォルダーが既にあります。上書きはしていません。
+清单声明的文件缺失或为空，请检查	Required file missing or empty. Check	必要なファイルがないか空です。確認対象
+请选择 ZIP 压缩包。	Select a ZIP archive.	ZIPファイルを選んでください。
+请选择普通 ZIP 文件。	Select a regular ZIP file.	通常のZIPファイルを指定してください。
+临时路径已存在，请重试。	Temporary path exists. Try again.	一時パスが既にあります。再試行してください。
+ZIP 文件不能超过 1.5 GB。	ZIP exceeds 1.5 GB.	ZIPが1.5 GBを超えています。
+ZIP 已移动或被替换，请重新选择。	ZIP moved or replaced. Select it again.	ZIPが移動または置換されました。選び直してください。
+预览后 ZIP 已变更，请重新选择并核对内容。	ZIP changed after preview. Select it again and recheck.	プレビュー後にZIPが変わりました。再選択して確認してください。
+请选择 ZIP 文件。	Choose a ZIP file.	ZIPファイルを選んでください。
+请重新选择 ZIP。	Select the ZIP again.	ZIPを選び直してください。
+预览后压缩包已更改，请重新选择。	Archive changed after preview. Select it again.	プレビュー後に圧縮ファイルが変わりました。選び直してください。
+临时目录已存在，请重试。	Temporary folder exists. Try again.	一時フォルダーが既にあります。再試行してください。
+缺少文件	Missing file	ファイル不足
+空文件	Empty file	空のファイル
+解压后未通过 MOD 清单检查，安装已取消。	Extracted files failed manifest validation. Installation canceled.	展開後のマニフェスト検査に失敗し、導入を中止しました。
+不能移出创意工坊内容。	Workshop files cannot be moved out.	工房のファイルは退避できません。
+仅支持移出 Mods 下的独立单一 MOD 文件夹。	Only separate single-mod folders under Mods can be moved out.	Mods直下にある単体MODの専用フォルダーのみ退避できます。
+移出记录无效。	Invalid move record.	退避記録が無効です。
+没有可还原的唯一目录。	Cannot identify a single folder to restore.	復元対象のフォルダーを特定できません。
+同名 MOD 目录已存在。为避免覆盖，未还原。	A mod folder with this name exists. Restore canceled to prevent overwriting.	同じ名前のMODフォルダーがあります。上書き防止のため復元を中止しました。
+移出的文件夹内容已变化，未能识别独立 MOD。	The stored folder changed and no longer contains a single identifiable mod.	退避した内容が変わり、単体MODを識別できません。
+已安装相同 ID 的 MOD，请先处理重复项。	This ID is already installed. Resolve the duplicate first.	同じIDが導入済みです。先に重複を解消してください。
+文件正在变化，请等编译完成后再选择。	Files are changing. Wait for the build to finish, then choose again.	ファイルが変化しています。ビルド完了後に選び直してください。
+审核服务返回的资料无效，请稍后重试。	Invalid review response. Try again later.	審査サービスの応答が無効です。後でもう一度お試しください。
+没有该版本的上传校验值。	No upload checksum for this version.	このバージョンの投稿確認値がありません。
+暂时无法读取审核结果。	Review results unavailable right now.	現在審査結果を取得できません。
+审核回执超过长度限制。	Review response exceeds the size limit.	審査の応答がサイズ上限を超えています。
+暂时无法连接 Mega Crit 审核服务，已提交的作品不受影响。请稍后重试。	Cannot reach the Mega Crit review service. Your submission is unaffected. Try again later.	Mega Critの審査サービスに接続できません。投稿に影響はありません。後で再試行してください。
+工作目录中的	Workspace file	作業フォルダーのファイル
+不可读或过大。	is unreadable or too large.	は読み取れないか、大きすぎます。
+workshop.json 的	workshop.json field	workshop.jsonの項目
+应填写为文本。	must be text.	は文字列にしてください。
+应填写为数组。	must be an array.	は配列にしてください。
+无法读取工作目录下的 workshop.json，请检查格式或直接选择 content 文件夹。	Cannot read workshop.json. Check its format or select the content folder directly.	workshop.jsonを読み取れません。形式を確認するか、contentフォルダーを直接選択してください。
+workshop.json 需要一个 JSON 对象。	workshop.json must contain a JSON object.	workshop.jsonにはJSONオブジェクトが必要です。
+workshop.json 包含无法识别的内容描述符。	Unknown content descriptor in workshop.json.	workshop.jsonのコンテンツ区分を認識できません。
+workshop.json 的 visibility 无效。	Invalid visibility in workshop.json.	workshop.jsonのvisibilityが無効です。
+只处理主封面，附加预览图请到工坊页面管理。	Only the main cover is handled. Manage additional previews on the Workshop page.	メイン画像のみを処理します。追加画像は工房ページで管理してください。
+请在工坊页面核对支持的游戏分支，本次不会调整分支限制。	Check supported game branches on the Workshop page. Existing restrictions will be kept.	対応ブランチは工房ページで確認してください。ブランチ制限は維持します。
+无法读取工坊目录	Cannot read Workshop folder	工房フォルダーを読み取れません
+重复的 MOD ID	Duplicate mod ID	MOD ID重複
+存在相同 ID 的其他 MOD，请检查重复安装。	Another mod has this ID. Check for duplicate installations.	同じIDの別のMODがあります。重複導入を確認してください。
+已跳过链接目录：	Skipped linked folder	リンクされたフォルダーを除外
+已跳过链接或嵌套过深的目录：	Skipped linked or deeply nested folder	リンクまたは階層が深すぎるフォルダーを除外
+无法解析清单	Cannot parse manifest	マニフェストを解析できません
+无法扫描	Cannot scan	スキャンできません
+清单超过 1 MB，已跳过：	Skipped manifest over 1 MB	1 MBを超えるマニフェストを除外
+清单不是 JSON 对象：	Manifest must be a JSON object	マニフェストはJSONオブジェクトにしてください
+清单缺少有效的 MOD ID：	Manifest lacks a valid mod ID	マニフェストに有効なMOD IDがありません
+清单未声明 has_dll 或 has_pck。	Manifest omits has_dll or has_pck.	マニフェストにhas_dllまたはhas_pckがありません。
+清单中的依赖列表格式异常。	Invalid manifest dependency list.	マニフェストの依存リストが無効です。
+无法识别清单中的一项依赖。	Unknown dependency entry in the manifest.	マニフェストに認識できない前提項目があります。
+分享项目含无效字符或长度超出限制。	Shared item has invalid characters or exceeds the length limit.	共有項目に無効な文字があるか、長さ制限を超えています。
+播放集内容不完整或项目过多。	Incomplete playset or too many items.	プレイセットが不完全か、項目が多すぎます。
+无效的播放集来源或 MOD ID。	Invalid playset source or mod ID.	プレイセットの導入元またはMOD IDが無効です。
+分享码过长，请改用 JSON 文件。	Code too long. Use a JSON file.	コードが長すぎます。JSONファイルをご利用ください。
+联机码不完整、已损坏或格式不支持。请从 ST2- 开头复制至末尾校验值，也可导入 JSON 文件。	Code incomplete, damaged or unsupported. Copy from ST2- through the final checksum, or import JSON.	コードが不完全、破損または未対応です。ST2-から末尾の確認値までコピーするか、JSONを取り込んでください。
+游戏附带的 Steamworks 版本缺少	Game’s Steamworks library lacks	付属のSteamworksライブラリに不足
+，请更新游戏。	. Update the game.	。ゲームを更新してください。
+请先在设置中选择游戏。	Choose the game in Settings first.	先に設定でゲームを選んでください。
+找不到游戏自带的 Steamworks 组件，请在 Steam 中验证游戏文件。	Game’s Steamworks library is missing. Verify game files in Steam.	付属のSteamworksがありません。Steamでゲームファイルを検証してください。
+游戏的 Steamworks 组件不是普通文件。	The Steamworks library must be a regular file.	通常のSteamworksファイルが必要です。
+无法验证游戏目录中的 Valve 组件，请使用 Steam 验证游戏文件。	Cannot verify the Valve library. Verify game files in Steam.	Valveのライブラリを確認できません。Steamでゲームファイルを検証してください。
+无法加载游戏自带的 Steamworks 组件。	Cannot load the game’s Steamworks library.	ゲーム付属のSteamworksを読み込めません。
+请先启动 Steam 并登录，再重试读取工坊。	Start Steam and sign in before trying again.	Steamを起動してログイン後、再試行してください。
+Steam 客户端版本过旧，请先更新客户端。	Update your Steam client first.	Steamクライアントを更新してください。
+Steam 连接失败。请先登录拥有游戏的 Steam 账号，并确保管理器和客户端以相同权限运行。	Steam connection failed. Sign in with an account that owns the game. Run Steam and the manager with matching permissions.	Steamに接続できません。ゲームを所有するアカウントでログインし、Steamと管理ツールを同じ権限で実行してください。
+Steam 返回的游戏编号不匹配，操作已停止。	Steam returned a different game ID. Operation stopped.	SteamのゲームIDが一致しないため中止しました。
+此游戏版本的工坊接口不可用。	Workshop unavailable for this game version.	このゲーム版では工房インターフェイスが利用できません。
+请先登录 Steam。	Sign in to Steam first.	先にSteamにログインしてください。
+Steam 服务器暂时无法完成请求。	Steam cannot complete this request right now.	現在Steamサーバーがリクエストを処理できません。
+Steam 未联网。	Steam is offline.	Steamがオフラインです。
+Steam 未接受某项参数，请检查标题、标签或文件路径。	Steam rejected a parameter. Check title, tags and paths.	Steamがパラメーターを拒否しました。タイトル、タグ、パスを確認してください。
+没有找到对应的工坊项目。	Workshop item not found.	工房作品が見つかりません。
+当前账号没有此项目的操作权限，请检查作者权限和工坊协议。	This account lacks permission. Check ownership and the Workshop agreement.	権限がありません。作者権限と工房規約を確認してください。
+Steam 请求超时，请先查看工坊中的实际状态。	Steam request timed out. Check the Workshop first.	Steamがタイムアウトしました。先に工房の状態を確認してください。
+该服务暂时不可用。	Service temporarily unavailable.	現在サービスは利用できません。
+请登录 Steam。	Sign in to Steam.	Steamにログインしてください。
+账号权限不足。	Insufficient account privileges.	アカウントの権限が不足しています。
+超过 Steam 对文件大小或数量的限制。	Steam file size or item count limit exceeded.	Steamのファイルサイズまたは個数の上限を超えています。
+已有版本锁定，请稍后再试。	An existing version is locked. Try again later.	既存の版がロックされています。後でもう一度お試しください。
+提交被 Steam 拒绝。	Steam rejected the submission.	Steamが投稿を拒否しました。
+请求次数过多，请稍后再试。	Too many requests. Try again later.	リクエストが多すぎます。後で再試行してください。
+Steam 返回错误。	Steam returned an error.	Steamからエラーが返されました。
+Steam 没有接受请求，请检查客户端联网状态。	Steam did not accept the request. Check the client’s connection.	Steamがリクエストを受け付けませんでした。接続状態を確認してください。
+Steam 请求超时。请先检查项目实际状态，避免重复提交。	Steam request timed out. Check the item before submitting again to avoid duplicates.	Steamがタイムアウトしました。重複投稿を避けるため、先に作品の状態を確認してください。
+等待 Steam 确认	Waiting for Steam	Steamの確認待ち
+正在检查上传配置	Checking upload settings	投稿設定を確認中
+正在整理内容	Preparing content	コンテンツを準備中
+正在上传 MOD	Uploading mod	MODをアップロード中
+正在上传预览图	Uploading preview	画像をアップロード中
+等待工坊确认	Waiting for Workshop	工房の確認待ち
+Steam 回执读取失败，请先在工坊确认实际结果。	Could not read the Steam receipt. Verify the result on the Workshop first.	Steamの応答を読み取れません。先に工房で結果を確認してください。
+无法创建 Steam 工坊查询。	Cannot create a Workshop query.	工房クエリを作成できません。
+读取工坊前置的请求	request to read dependencies	前提情報の取得
+工坊查询结果无效。	Invalid Workshop query result.	工房の検索結果が無効です。
+Steam 返回的前置数量异常，已停止。	Unexpected dependency count from Steam. Operation stopped.	Steamの前提件数が異常なため中止しました。
+读取前置列表的请求	request for the dependency list	前提リストの取得
+Steam 返回的内容标识无效。	Steam returned an invalid content descriptor.	Steamから無効なコンテンツ区分が返されました。
+正在读取已发布作品	Loading published items	投稿作品を取得中
+正在读取 Steam 订阅	Reading Steam subscriptions	Steam購読を取得中
+当前 Steam 账号不是此尖塔 MOD 的作者，或该项目不可访问。没有提交任何更新。	This Steam account does not own the mod, or it is unavailable. No update was submitted.	このSteamアカウントは作者ではないか、作品にアクセスできません。更新は送信していません。
+正在向 Steam 查询封面 ·	Fetching covers from Steam ·	Steamでカバーを照会中 ·
+无效的工坊编号。	Invalid Workshop ID.	工房IDが無効です。
+无效的 Steam 操作。	Invalid Steam action.	Steam操作が無効です。
+单次请操作 1 至 500 个工坊项目。	Select 1 to 500 Workshop items per action.	1回につき1～500件の工房作品を選んでください。
+正在处理工坊项目	Processing Workshop item	工房作品を処理中
+此项目不可用，或不属于《杀戮尖塔 2》。	Item unavailable or for a different game.	この作品は利用できないか、別のゲーム用です。
+尚未订阅。	Not subscribed.	未購読です。
+Steam 未接受下载请求。	Steam rejected the download request.	Steamがダウンロードを受け付けませんでした。
+返回的项目编号不一致。	Returned item ID does not match.	応答の作品IDが一致しません。
+Steam 未接受	Steam rejected	Steamが拒否しました
+，请检查内容和权限。	. Check content and permissions.	。内容と権限を確認してください。
+项目标签	Item tags	作品タグ
+这个作品在你打开后已更新。请先重新读取工坊目标，避免覆盖较新的版本。	The item changed after opening. Reload it to avoid overwriting a newer version.	開いた後で作品が更新されました。新しい版を上書きしないよう再取得してください。
+正在核对工坊前置…	Checking required Workshop items…	工房の前提を確認中…
+工坊前置	Required item	工房の前提
+不存在、不可访问或不属于本游戏。	is missing, unavailable or for another game.	が見つからないか、利用できないか、別のゲーム用です。
+正在创建新的工坊项目…	Creating a new Workshop item…	工房に新規作品を作成中…
+创建结果缺少工坊编号，请先检查已发布作品。	No item ID in creation result. Check your published items first.	作成結果に工房IDがありません。先に投稿一覧を確認してください。
+无法创建工坊更新任务。	Cannot start a Workshop update.	工房の更新処理を開始できません。
+标题	Title	タイトル
+说明	Description	説明
+内容标识	Content descriptor	コンテンツ区分
+MOD 文件夹	Mod folder	MODフォルダー
+项目编号与回执不匹配，请查看工坊实际状态。	Unexpected receipt ID. Check the item on the Workshop.	応答の作品IDが一致しません。工房で状態を確認してください。
+作品已提交，正在添加前置	Item submitted. Adding dependency	投稿完了。前提を追加中
+工坊回执不一致，请到原页面核对。	Mismatched Workshop receipt. Check the original page.	工房の応答が一致しません。元のページで確認してください。
+前置	Required item	前提
+未确认添加成功。	could not be confirmed.	の追加を確認できません。
+，未确认内容提交成功。请查看已发布作品，后续请更新这个编号，避免重复创建。	. Submission of files was not confirmed. Check published items, then update this ID to avoid a duplicate.	。内容の送信完了は未確認です。投稿一覧を確認し、このIDで更新して重複を防いでください。
+缓存目录是链接。	Cache folder is a link.	キャッシュフォルダーがリンクです。
+缓存文件是链接。	Cache file is a link.	キャッシュファイルがリンクです。
+缓存图片损坏	Cached image damaged	キャッシュ画像が破損
+缓存没有读取权限	Cannot access cache	キャッシュの読み取り権限がありません
+缓存暂时无法读取	Cache temporarily unreadable	一時的にキャッシュを読み取れません
+缓存内容无效	Invalid cache	キャッシュが無効です
+备用封面暂时无法写入	Backup cover could not be written	予備画像を保存できません
+部分离线图片校验失败，已跳过	Some offline images failed verification and were skipped	一部の画像は検証に失敗したため除外
+部分离线图片编号不符，已跳过	Some offline image IDs did not match and were skipped	IDが一致しない画像を除外
+部分离线图片无效，已跳过	Invalid offline images skipped	無効なオフライン画像を除外
+离线封面备份不完整，可在图库重新备份	Incomplete cover backup. Recreate it in the gallery.	画像のバックアップが不完全です。一覧で再作成してください。
+游戏目录无效，无法保存封面备份。	Invalid game folder. Could not save cover backup.	ゲームフォルダーが無効で、画像のバックアップを保存できません。
+封面备份超过 64 MB，已保留上次的副本。	Backup exceeds 64 MB. Previous copy kept.	64 MBを超えたため、以前のバックアップを保持しました。
+还没有可以备份的工坊封面，请先补图。	No covers to back up. Fetch them first.	保存できる表紙がありません。先に取得してください。
+无法读取离线封面目录	Cannot read offline cover folder	オフライン画像フォルダーを読み取れません
+已读取离线副本，本机缓存暂时无法写入	Offline image loaded. Could not update local cache.	オフライン画像を読み込みました。キャッシュに書き込めません。
+封面总量较大，暂未载入这张图片	Image limit reached. This cover has not loaded yet.	画像の合計が大きいため、この表紙は未読み込みです
+当前列表没有此工坊项目。	This Workshop item is not in the current list.	この工房作品は現在のリストにありません。
+未知的封面读取方式。	Unknown cover source.	未対応のカバー取得方法です。
+Steam 资料连接失败	Steam details unavailable	Steamの資料に接続できません
+客户端未提供封面	Steam client returned no cover	Steamから画像を取得できません
+未取到工坊资料	No Workshop data	工房情報を取得できません
+图片暂时下载失败	Image download failed	画像の取得に失敗
+工坊没有可用预览	No Workshop preview available	工房の画像がありません
+本机缓存写入失败，本次仍可查看	Could not cache. Available for this session.	保存できませんが、今回は表示できます
+工坊资料格式异常	Invalid Workshop metadata	工房情報の形式が無効です
+界面语言	Interface language	表示言語
+切换语言	Change language	言語を変更
+选择语言	Select language	言語を選択
+立即切换，自动记住你的选择。	The interface changes immediately. Your choice is saved on this PC.	すぐに切り替わり、このPCに選択内容を保存します。
+当前语言	Current language	現在の言語
+语言设置未保存，请检查管理器数据目录权限。	Could not save the language. Check permissions for the manager’s data folder.	言語設定を保存できません。管理データの保存先のアクセス権を確認してください。
+工坊编号无效。	Invalid Workshop ID.	ワークショップIDが無効です。
+此 MOD 没有创意工坊页面。	This mod has no Workshop page.	このMODにはワークショップページがありません。
+待复核	Verification pending	再確認待ち
+搜索	Search	検索
+正在核对作者	Verifying ownership	作者を確認中
+即将发布的作品	Ready to upload	投稿予定の作品
+更新前请重新核对作者和目标。	Verify the author and target again before updating.	更新する前に作者と対象をもう一度確認してください。
+重复安装	Duplicates	重複インストール
+本地与工坊重复	Local and Workshop copies	ローカルと工房の重複
+本地重复	Local copy	ローカル重複
+工坊重复	Steam copy	工房重複
+重复	Duplicate	重複
+检查重复安装	Review duplicates	重複を確認
+查看重复版本	Compare copies	重複版を比較
+本地和创意工坊中都找到了这个 MOD ID。点击核对版本与文件。	This mod ID exists locally and in the Workshop. Click to compare versions and files.	ローカルと工房に同じMOD IDがあります。クリックしてバージョンとファイルを照合します。
+查看全部重复项	All duplicates	重複をすべて表示
+只看重复项	Filter both lists	両方の一覧を絞り込む
+未发现本地与创意工坊重复安装的 MOD。	No mod ID is installed both locally and from the Workshop.	ローカルとワークショップの両方にあるMOD IDはありません。
+同一 ID 的本地版和工坊版均已安装。红色表示重复安装，即使只启用一份仍会标记。	These IDs exist both locally and in the Workshop. Both copies stay marked in red even if only one is enabled.	ローカルと工房に同じMOD IDがあります。片方だけを有効にしても、両方を赤で表示します。
+已同时启用多份，建议只启用一份。	Multiple copies are enabled. Keep only one active.	複数のコピーが有効です。1つだけ有効にすることをおすすめします。
+仅启用了一份	One copy enabled	1つだけ有効
+全部未启用	All copies disabled	すべて無効
+已同时启用多份	Multiple copies enabled	複数同時に有効
+目前只启用了这一份	This is the only active copy	このコピーだけが有効です
+用这份	Use this copy	こちらを使用
+保留这份启用	Keep this one	これだけ有効
+核对两边的版本、来源、路径及文件内容。不会删除文件或更改订阅。	Compare versions, sources, paths and files. This will not delete files or change subscriptions.	バージョン、導入元、パス、内容を確認します。ファイルの削除や購読の変更は行いません。
+版本不一致	Versions differ	バージョン違い
+主文件一致	Core files match	主要ファイルは一致
+主文件不同	Core files differ	主要ファイルに差異
+核对主文件时只读取清单及声明的 DLL 和 PCK，不比较个人设置与其他文件。	Only the manifest and declared DLL and PCK files are compared. Personal settings and other files are excluded.	マニフェストと記載されたDLL・PCKのみ照合します。個人設定や他のファイルは対象外です。
+正在核对重复 MOD 的主文件…	Comparing core files…	重複MODの主要ファイルを照合中…
+在当前列表中只启用这份？	Use only this copy in the current list?	現在の一覧ではこちらだけを有効にしますか？
+将停用同组的其他副本，沿用原加载位置。只调整当前草稿，可撤销。其他播放集、文件与订阅保持不变。	Other copies in this group will be disabled. The selected copy takes the original load position. You can undo this draft change. Files, subscriptions and other playsets are unchanged.	同じグループの他のコピーを無効にし、元の位置にこのコピーを入れます。編集中のリストのみを変更し、元に戻せます。他のプレイセット、ファイル、購読には影響しません。
+已切换启用来源，可按 Ctrl+Z 撤销。	Active copy changed. Press Ctrl+Z to undo.	有効なコピーを切り替えました。Ctrl+Zで元に戻せます。
+请先核对前置与顺序。	Check the dependencies and load order first.	前提MODと読み込み順を確認してください。
+使用当前副本	Use this copy	このコピーを使用
+已在列表中标出重复安装的 MOD。	Duplicates are highlighted in both lists.	重複MODを両方の一覧で強調表示しました。
+文件相同	Files match	ファイル一致
+文件不同	Files differ	ファイルに差異
+存在同一来源的多份副本，游戏无法区分。请先整理同一来源目录。	Several copies share a source. The game cannot distinguish them. Review the folders for that source first.	同じ導入元に複数のコピーがあり、ゲーム側で区別できません。先に該当フォルダーを確認してください。
+单个同名路径	matching path	件の同名パス
+应排在 {0} 之后	Must load after {0}	{0} より後に読み込んでください
+已启用 · 第 {0} 位	Enabled · #{0}	有効 · {0}番目
+按自定义顺序，应排在 {0} 之后	Your rule requires this mod to load after {0}	指定したルールに従い、{0} より後に配置してください
+清单要求排在 {0} 之前	The manifest requires this mod to load before {0}	マニフェストの指定に従い、{0} より前に配置してください
+清单要求排在 {0} 之后	The manifest requires this mod to load after {0}	マニフェストの指定に従い、{0} より後に配置してください
+实际加载位置已改为第 {0} 位	Moved to position #{0} in the load order	読み込み順を{0}番目に変更しました
+第 {0} 位 → 第 {1} 位	#{0} → #{1}	{0}番目 → {1}番目
+第 {0} 轮	Round {0}	第{0}回
+第 {0} 页	Page {0}	{0}ページ
+管理器已更新到 v{0}，播放集与设置已保留。	Updated to v{0}. Your playsets and settings are intact.	v{0} に更新しました。プレイセットと設定は保持されています。
+新版未正常打开，已恢复上一版。	The new version failed to start. The previous version has been restored.	新版が起動しなかったため、前のバージョンに戻しました。
+管理器未能更新，已保留原版本。	Update failed. The previous version is still installed.	更新できなかったため、元のバージョンを保持しています。
+尚未确认新版启动，上一版仍保存在更新目录中。	Startup is unconfirmed. The previous version is still in the update folder.	新版の起動を確認できていません。前のバージョンは更新フォルダーに残っています。
+管理器 v{0} 可更新	Manager v{0} is available	管理ツール v{0} が利用可能です
+检查更新与设置自动更新	Check for updates and set preferences	更新の確認と自動更新の設定
+连接作者的更新源	Connect to the publisher’s update source	作者の配信元に接続
+管理器本体更新	Manager updates	管理ツール本体の更新
+管理器更新	Updates	本体を更新
+v{0} 已就绪，下次启动时自动安装。	v{0} is ready and will install on the next launch.	v{0} を次回起動時にインストールします。
+发现管理器 v{0}。点击设置中的“管理器更新”查看。	Manager v{0} is available. Open Updates in Settings.	管理ツール v{0} を配信中です。設定の「本体を更新」を開いてください。
+可随时取消，现有程序会保留。	Cancel at any time to keep your current version.	いつでもキャンセルできます。現在のバージョンは残ります。
+正在检查管理器更新…	Checking for manager updates…	管理ツールの更新を確認中…
+同步目录	Synced folder	同期フォルダー
+主更新源	Primary source	配信元
+备用更新源	Backup source	予備の配信元
+一次连接，后续在原地更新	Connect once and update in place	一度接続すればアプリ内で更新できます
+粘贴作者提供的更新码。随首次安装包附带更新源时，管理器会自动连接。	Paste the publisher’s update code. A starter kit with a source file connects automatically.	作者の更新コードを貼り付けます。配信元ファイルが初回配布版に含まれていれば自動で接続します。
+作者更新码	Publisher’s update code	作者の更新コード
+也可以选择已同步到本机的发版目录。只读取经过阿九签名的清单和更新包。	You can also select a local synced release folder. Only manifests and packages signed by 阿九 are accepted.	配信ファイルを同期したローカルフォルダーも指定できます。阿九の署名がある情報とパッケージだけを使用します。
+连接更新源	Connect source	配信元に接続
+选择同步目录	Select synced folder	同期先を選択
+验证更新码	Verify code	コードを確認
+无法连接此更新源	Could not connect to this source	配信元に接続できません
+确认连接更新源	Confirm update source	配信元を確認
+已验证作者签名	Publisher signature verified	作者の署名を確認済み
+只检查管理器版本，不上传 MOD 列表、Steam 账号或本机路径。可随时在这里断开。	Version checks do not upload your mod list, Steam account or local paths. You can disconnect here at any time.	確認時にMOD一覧、Steamアカウント、ローカルパスは送信しません。ここからいつでも接続を解除できます。
+连接并检查	Connect and check	接続して確認
+自动检查，提醒我	Check and notify	自動で確認して通知
+自动下载，下次启动安装	Download now, install on next launch	自動取得して次回起動時に適用
+仅手动检查	Manual checks only	手動でのみ確認
+启动时检查，有新版时提醒你，何时安装由你决定。	Check on launch and notify you when an update is available. You decide when to install.	起動時に更新を確認し、新版があれば通知します。インストールのタイミングは選べます。
+启动时自动下载并校验。下次打开时安装，工作期间不会强制重启。	Download and verify in the background on launch. Install the next time you open the manager, without interrupting your session.	起動時にバックグラウンドで取得・検証し、次の起動時に適用します。作業中の強制再起動はありません。
+仅在你点击“检查更新”时连接更新源。	Connect only when you select Check for updates.	「更新を確認」を押したときだけ配信元に接続します。
+下次启动时自动安装	Installs on next launch	次回起動時に適用
+更新已就绪	Ready to install	インストール可能
+已跳过此版	Version skipped	スキップ済み
+发现新版本	Update available	新版があります
+尚未连接更新源	No source connected	配信元未設定
+当前已是最新版	Up to date	最新版です
+等待检查	Ready to check	確認待ち
+上次安装未完成。已暂停此版的自动重试，可手动再试。	The last install did not finish. Automatic retries for this version are paused. You can try again manually.	前回の適用が完了しなかったため、この版の自動再試行を停止しました。手動で再試行できます。
+新版文件已校验	New application verified	新版を検証済み
+增量下载 {0}，节省 {1}%	Delta {0}, saving {1}%	差分 {0}、{1}% 削減
+完整更新 {0}	Full update {0}	全体更新 {0}
+更新内容	Release notes	更新内容
+保留播放集、收藏和设置	Playsets, favorites and settings are retained	プレイセット・お気に入り・設定を保持
+在这里更新你的管理器	Update your manager here	ここから管理ツールを更新
+首次连接作者的发布地址或同步目录后，就能在当前程序中获取新版。无需重新寻找下载链接。	Connect a release source or synced folder once. Future updates will be available inside this app.	作者の配信元または同期フォルダーを一度設定すると、以降はアプリ内で更新できます。
+本版更新内容	What’s new in this version	この版の更新内容
+更新方式	Update mode	更新方法
+签名公钥	Signing key ID	署名鍵ID
+上次检查	Last checked	前回の確認
+更新源	Update source	配信元
+更换更新源	Switch source	配信元を変更
+断开连接	Disconnect	接続を解除
+请先保存加载顺序	Save your load order first	先に読み込み順を保存
+当前列表还有未保存的调整。另存一份播放集后可以继续更新，游戏配置保持原样。	You have unsaved changes. Save a separate playset to continue. Your game settings will stay unchanged.	未保存の変更があります。別のプレイセットに保存して続行します。ゲーム設定は変更しません。
+稍后再说	Later	後で
+取消预约	Cancel install	予約を解除
+恢复提醒	Resume alerts	通知を再開
+跳过此版	Skip version	この版をスキップ
+检查更新	Check for updates	更新を確認
+下次启动安装	Install next time	次回適用
+重启并安装	Restart and install	再起動して適用
+立即更新	Update now	今すぐ更新
+开启自动安装？	Enable automatic installation?	自動インストールを有効にしますか？
+每次启动检查，后台下载并验证新版。下次打开时在原位置安装，失败时尝试恢复旧版。	Check, download and verify updates in the background. Install in place on the next launch and attempt to restore the previous version if startup fails.	起動時に更新を確認し、バックグラウンドで取得・検証します。次回起動時に同じ場所に適用し、起動できない場合は旧版への復元を試みます。
+开启自动安装	Enable auto-install	自動適用を有効化
+断开更新源？	Disconnect this source?	配信元との接続を解除しますか？
+会取消待安装更新，保留当前程序和播放集。	This cancels pending updates. Your installed app and playsets are kept.	インストールの予約を取り消します。現在のアプリとプレイセットは残ります。
+更新到 v{0}？	Update to v{0}?	v{0} に更新しますか？
+验证成功后，管理器将关闭并在原位置重新打开。不会启动游戏或改动 MOD。	After verification the manager will close and reopen in the same location. Your game and mods are left alone.	検証後、管理ツールを閉じて同じ場所から再起動します。ゲームの起動やMODの変更は行いません。
+确认更新并重启	Update and restart	更新して再起動
+正在准备重启管理器…	Preparing to restart the manager…	管理ツールの再起動を準備中…
+已取消本次更新。	Update canceled.	更新をキャンセルしました。
+本次操作未完成	Operation not completed	操作を完了できませんでした
+请选择发版文件所在的本地或同步盘目录。	Select a local or synced folder containing release files.	配信ファイルのあるローカルまたは同期フォルダーを選んでください。
+无法载入更新设置，请重新连接更新源。	Unable to load update settings. Reconnect the update source.	更新設定を読み込めません。配信元に再接続してください。
+已下载的更新未通过复核，请重新下载。	The cached update failed verification. Download it again.	保存された更新の検証に失敗しました。再取得してください。
+目录不可写，请将管理器放在有写入权限的普通文件夹。	This folder is read-only. Move the manager to a writable local folder.	フォルダーに書き込めません。書き込み可能な通常のフォルダーに管理ツールを移動してください。
+请重新核对更新源。	Please confirm the update source again.	配信元をもう一度確認してください。
+请选择有效的更新方式。	Select a valid update mode.	有効な更新方法を選んでください。
+更新源返回了旧版或同版本的不同程序，已停止。	The source returned an older build or different files for the same version. Update stopped.	古い版、または同じ版で異なる内容が返されたため停止しました。
+两个更新源的同一版本内容不同，已停止。	The sources disagree on the contents of this release. Update stopped.	二つの配信元で同じ版の内容が異なるため停止しました。
+当前版本号对应不同的构建，已拒绝覆盖。	Another build has the same version number. Your copy was not replaced.	同じバージョン番号に別のビルドがあります。上書きは行いません。
+本机版本高于更新源，已保留本机版本。	Your version is newer than the source. Your local copy was kept.	手元のバージョンのほうが新しいため、現在の版を保持しました。
+更新源暂时无法访问，请稍后再试。	Update source unavailable. Try again later.	配信元に接続できません。時間をおいて再試行してください。
+更新下载中断，原版本已保留。	Download interrupted. The original version was kept.	取得を中断しました。元のバージョンは保持されています。
+正在下载增量包…	Downloading delta…	差分をダウンロード中…
+正在下载完整更新包…	Downloading full update…	完全版をダウンロード中…
+正在验证签名与程序文件…	Verifying signature and files…	署名とファイルを検証中…
+请先检查管理器更新。	Check for manager updates first.	先に管理ツールの更新を確認してください。
+增量包不匹配，正在改用完整更新包。	Delta mismatch. Switching to the full package.	差分が一致しません。完全版に切り替えます。
+新版程序校验失败，原版本已保留。	The new app failed verification. The previous version is intact.	新版の検証に失敗しました。元のバージョンを保持しています。
+不支持的管理器更新操作。	Unsupported manager update action.	未対応の更新操作です。
+阿九的更新签名未通过验证，已停止。	Update signature verification failed. Installation stopped.	阿九の更新署名を検証できません。処理を中止しました。
+管理器更新清单不完整或不适用于此版本。	This update manifest is incomplete or incompatible.	更新情報が不完全、またはこの版に対応していません。
+请使用公开 HTTPS 地址，不要含账号、令牌或查询参数。	Use a public HTTPS address without credentials, tokens or query parameters.	アカウント、トークン、クエリを含まない公開HTTPSアドレスを使用してください。
+请填写 GitHub 或 Gitee 的公开仓库主页。	Enter the public GitHub or Gitee repository URL.	GitHub または Gitee の公開リポジトリのURLを入力してください。
+无效的管理器更新码。	Invalid manager update code.	管理ツールの更新コードが無効です。
+请粘贴由作者提供的完整 SMD1- 更新码。	Paste the complete SMD1- update code from the publisher.	作者の SMD1- から始まる更新コード全体を貼り付けてください。
+更新目录中有链接，请改用普通文件夹。	The update folder contains a link. Choose a regular folder.	更新フォルダーにリンクが含まれます。通常のフォルダーを選んでください。
+找不到更新文件或大小不正确。	Update file missing or size invalid.	更新ファイルが見つからないか、サイズが無効です。
+更新文件正在变化，请稍后重试。	Update files are changing. Try again shortly.	更新ファイルが変更中です。しばらくしてから再試行してください。
+请选择阿九的尖塔Mod管理器的正式 x64 程序。	Choose the official x64 build of 阿九的尖塔Mod管理器.	阿九的尖塔Mod管理器の正式な x64 版を選んでください。
+完整更新包校验失败，请稍后重试。	Full package verification failed. Try again later.	完全版の検証に失敗しました。時間をおいて再試行してください。
+发行标签不是有效的管理器版本。	The release tag is not a valid manager version.	リリースタグが管理ツールの有効なバージョンではありません。
+更新地址或跳转地址不受支持。	Unsupported update URL or redirect.	配信元または転送先のURLには対応していません。
+更新源还没有公开发行文件。	This source has no public release files yet.	配信元に公開されたファイルがありません。
+请确认发版目录已同步完成，并且有更新清单和对应版本的文件。	Check that the release folder has synced the manifest and all matching files.	配信フォルダーに更新情報と対応するファイルが同期されたことを確認してください。
+发行标签与签名清单的版本不一致。	The release tag and signed version differ.	リリースタグと署名済みのバージョンが一致しません。
+请从需要更新的管理器中开始安装。	Start installation from the manager you want to update.	更新する管理ツールからインストールを開始してください。
+本机管理器已发生变化，请重新打开。	Your local manager has changed. Reopen it.	手元の管理ツールが変更されました。開き直してください。
+无法启动更新助手，已保留当前版本。	The update helper could not start. Your original version was kept.	更新ヘルパーを起動できません。元のバージョンを保持しました。
+管理器更新正在进行，请稍候。	A manager update is in progress. Please wait.	管理ツールの更新中です。お待ちください。
+请先保存加载顺序，再重启更新。	Save the load order before restarting to update.	更新する前に読み込み順を保存してください。
+请在更新页确认安装。	Confirm installation on the update screen.	更新画面でインストールを確認してください。
+自动检查并更新	Check and update automatically	自動で確認して更新
+仅检查，提醒我	Check and notify	確認と通知のみ
+请核对变动	Review changes	変更を確認
+刷新中	Refreshing	再読み込み中
+游戏中暂缓	Game running	プレイ中は保留
+等待 Steam	Waiting for Steam	Steam の接続待ち
+未找到游戏	Game not found	ゲームが見つかりません
+检查未完成	Check incomplete	確認未完了
+稍后重试	Trying again soon	後で再試行
+下载中 · {0}	Downloading · {0}	取得中 · {0}
+检查中…	Checking…	確認中…
+待更新 · {0}	Pending · {0}	更新待ち · {0}
+等待刷新	Refresh pending	再読み込み待ち
+已更新 · {0}	Updated · {0}	更新済み · {0}
+已是最新	Up to date	最新
+暂无订阅	No subscriptions	登録なし
+手动	Manual	手動
+自动更新	Automatic	自動更新
+自动检查	Auto-check	自動確認
+工坊 MOD 更新	Workshop updates	MOD の更新
+订阅更新	Mod updates	MOD を更新
+已安装更新	Updated	更新済み
+正在下载	Downloading	ダウンロード中
+已排队	Queued	待機中
+等待重试	Retry pending	再試行待ち
+下载未完成	Download incomplete	ダウンロード未完了
+等待安装	Awaiting install	インストール待ち
+部分工坊下载未完成，稍后自动重试。	Some Workshop downloads are incomplete. The manager will retry later.	一部のダウンロードが完了していません。後で自動的に再試行します。
+有 {0} 个工坊项目待更新。	Workshop items with updates available · {0}	更新できるワークショップアイテムが {0} 件あります。
+正在刷新已更新的工坊 MOD…	Refreshing updated Workshop mods…	更新した MOD を再読み込み中…
+有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。	A mod ID changed or a mod was removed. Your list is intact. Save it and press F5 to review.	MOD の ID が変わったか、削除されました。現在のリストは保持されています。保存してから F5 で確認してください。
+Steam 已更新 {0} 个项目，已保留加载顺序。	Steam updated {0} item(s). Your load order is intact.	Steam が {0} 件更新しました。読み込み順は維持されています。
+已刷新工坊文件，加载顺序已保留。	Workshop files refreshed. Your load order is intact.	ワークショップのファイルを再読み込みしました。読み込み順は維持されています。
+自动刷新未完成，请保存当前列表后按 F5。	Refresh incomplete. Save your list and press F5.	再読み込みが未完了です。リストを保存してから F5 を押してください。
+检查工坊更新	Check Workshop updates	ワークショップの更新を確認
+建议等 Steam 完成下载并刷新列表后再进游戏，尤其是准备联机时。	Wait for Steam to finish downloading and for the list to refresh before you play, especially in co-op.	特にマルチプレイの前には、Steam のダウンロードとリストの再読み込みが終わるまでお待ちください。
+仍然启动	Launch anyway	そのまま起動
+查看更新	View updates	更新を表示
+工坊项目 {0}	Workshop item {0}	ワークショップアイテム {0}
+请保持 Steam 登录并联网。离线时仍能管理本地列表。	Sign in to Steam and stay online. You can still manage your local list offline.	Steam にログインしてオンラインにしてください。オフラインでもローカルのリストを管理できます。
+游戏运行期间不发起下载请求。退出游戏后将继续自动检查。	Downloads are paused here during gameplay. Automatic checks resume when the game closes.	ゲーム中はダウンロードを要求しません。ゲーム終了後に自動確認を再開します。
+暂时无法读取工坊下载状态。	Workshop download status is temporarily unavailable.	現在、ワークショップのダウンロード状況を取得できません。
+已检测到文件变动。关闭此窗口后自动刷新，保留加载顺序。	Files changed. Close this window to refresh the list and keep your load order.	ファイルの変更を検出しました。この画面を閉じると読み込み順を保ったまま再読み込みします。
+下载由 Steam 安排。可关闭此窗口，安装完成后列表会自动刷新。	Steam manages the download queue. You can close this window. The list will refresh after installation.	ダウンロード順は Steam が管理します。この画面を閉じても、インストール完了後にリストが更新されます。
+正在使用 Steam 的其他功能，稍后再查。	Steam is busy with another task. Check again shortly.	Steam が別の処理を実行中です。しばらくしてから確認してください。
+正在读取 Steam 订阅和下载状态…	Checking Steam subscriptions and downloads…	Steam の登録とダウンロード状況を確認中…
+可在 Steam 下载页核对排队状态。	Open Steam Downloads to check the queue.	Steam のダウンロード画面で待機状況を確認できます。
+管理器只在你点击检查时连接。Steam 自带的更新仍然有效。	The manager connects only when you check. Steam can still update your mods on its own.	管理ツールは確認ボタンを押したときだけ接続します。Steam 自体の更新機能は有効です。
+已订阅的项目有更新时，自动交给 Steam 下载并刷新列表。	Steam downloads updates for your subscriptions automatically. The list refreshes when installation finishes.	登録済みの MOD に更新があると Steam にダウンロードを依頼し、完了後にリストを更新します。
+自动检查已有订阅。下载由你或 Steam 发起。	The manager checks your subscriptions automatically. You or Steam can start the downloads.	登録済みアイテムを自動確認します。ダウンロードは手動または Steam から開始できます。
+已订阅	Subscribed	登録済み
+已就绪	Ready	準備完了
+下载 / 排队	Downloading / queued	取得中 / 待機中
+待处理	Pending	要確認
+Steam 创意工坊	Steam Workshop	Steam ワークショップ
+检查并更新	Check and update	確認して更新
+搜索订阅	Search subscriptions	登録済み MOD を検索
+搜索名称或工坊编号	Search by name or Workshop ID	名前またはワークショップ ID を検索
+只处理当前账号已订阅的尖塔 2 项目，不改订阅、播放集或本地 MOD。查询时 Steam 可能短暂显示游戏运行中。	Checks only this account’s Slay the Spire 2 subscriptions. Subscriptions, playsets and local mods stay intact. Steam may briefly show you as playing.	現在のアカウントで登録した Slay the Spire 2 のアイテムのみ確認します。登録状況、プレイセット、ローカル MOD は変わりません。Steam で一時的にプレイ中と表示されることがあります。
+更新记录	Update history	更新履歴
+Steam 下载	Steam Downloads	Steam ダウンロード
+更新已订阅的工坊 MOD？	Update subscribed mods?	登録済みの MOD を更新しますか？
+仅请求 Steam 下载本游戏中需要更新的订阅。不改变自动更新设置。	Request only available updates for this game’s subscriptions. Your automatic update setting will stay the same.	このゲームで更新が必要な登録済みアイテムのみ Steam にダウンロードを依頼します。自動更新設定は変わりません。
+Steam 返回的订阅数量异常。	Steam returned an invalid subscription count.	Steam が返した登録件数が無効です。
+无法连接 Steam 下载队列。	Could not connect to the Steam download queue.	Steam のダウンロードキューに接続できません。
+请先确认下载请求。	Confirm the download request first.	先にダウンロードを確認してください。
+工坊更新尚未完成	Workshop updates are pending	ワークショップの更新が未完了です
+请等 Steam 安装并刷新列表，再和好友核对版本。	Let Steam finish the installation and refresh the list before comparing versions with friends.	Steam でのインストールとリストの更新が完了してから、フレンドとバージョンを確認してください。
+已退订	Unsubscribed	登録解除済み
+已退订，文件仍在	Unsubscribed · files still present	登録解除済み・ファイルあり
+已退订，文件仍在。Steam 清理后会自动移出列表。	Unsubscribed. This row will disappear once Steam removes the files.	登録を解除しました。Steam がファイルを削除するとリストから自動的に消えます。
+这份文件不再参与自动更新。Steam 清理后会自动移出列表，播放集记录保留。	This copy no longer receives updates. The row disappears when Steam removes the files. Your saved playsets keep the entry.	このファイルは自動更新の対象外です。Steam が削除するとリストから消えますが、プレイセットの記録は残ります。
+重新订阅…	Resubscribe…	再登録…
+Steam 已清理退订文件，其他 MOD 的顺序已保留。	Steam removed the unsubscribed files. Your other mods are still in order.	Steam が登録解除済みのファイルを削除しました。他の MOD の順序は変わりません。
+已启用列表中有已退订的工坊项目，文件可能随时被 Steam 移除。	An enabled item is no longer subscribed. Steam may remove its files at any time.	登録解除済みのアイテムが有効になっています。Steam がファイルを削除する可能性があります。
+{0} 已订阅 · {1} 已退订	{0} active · {1} removed	登録 {0} · 解除 {1}
+已退订，文件仍在 · {0}	Unsubscribed with files remaining · {0}	登録解除済み・ファイルあり · {0}
+退订成功。Steam 清理文件后会自动移出列表。	Unsubscribed. This row will disappear when Steam removes the files.	登録を解除しました。Steam がファイルを削除すると一覧から自動的に消えます。
+Steam 清理文件后会自动移出列表。	 The list will refresh when Steam removes the files.	Steam がファイルを削除すると一覧から消えます。
+Steam 下载完成后将自动刷新列表。	 The list will refresh when Steam finishes downloading.	Steam のダウンロード完了後にリストを更新します。
+将核对工坊项目属于本游戏。Steam 在后台下载，完成后自动刷新列表。不会自动应用配置。	Items are checked against this game. Steam downloads them in the background and the list refreshes when complete. Game settings stay unchanged.	このゲームのアイテムか確認し、Steam でバックグラウンド取得します。完了後にリストを更新し、ゲーム設定は変更しません。
+原数据目录不可写，已使用备用数据目录。原目录中的资料保持原样。	The original data folder is read-only. An alternate folder is in use. Existing files are untouched.	元のデータフォルダーに書き込めないため別のフォルダーを使用します。元のファイルはそのままです。
+已自动切换界面缓存目录，管理器资料仍在原处。	The interface cache moved to a writable folder. Manager data is in its original location.	画面用キャッシュの保存先を変更しました。管理データは元の場所にあります。
+无法在当前 Windows 用户的本地或漫游应用数据目录创建管理器文件。请检查剩余空间及当前用户的写入权限。	Cannot create files in your Windows application data folders. Check free space and your write permissions.	Windows のアプリデータフォルダーにファイルを作成できません。空き容量と書き込み権限をご確認ください。
+无法准备 WebView2 组件。已尝试当前用户的多个缓存目录，请检查可用空间、文件夹权限及系统的应用控制提示。	Unable to prepare WebView2 in your user cache folders. Check free space, folder permissions and Windows application control notifications.	WebView2 をユーザーのキャッシュに展開できません。空き容量、権限、Windows のアプリ制御通知をご確認ください。
+无法创建可用的 WebView2 用户缓存。请检查当前用户的应用数据目录和剩余空间。	Unable to create a WebView2 profile. Check your Windows application data folders and free space.	WebView2 のユーザーキャッシュを作成できません。アプリデータフォルダーと空き容量をご確認ください。
+找不到 Microsoft Edge WebView2 运行时，请安装微软官方的常青版运行时。	Microsoft Edge WebView2 Runtime was not found. Install the official Evergreen Runtime from Microsoft.	Microsoft Edge WebView2 ランタイムが見つかりません。Microsoft 公式の常緑ランタイムをインストールしてください。
+请先打开 Steam 并登录。客户端就绪后再检查，仍可管理本地 MOD。	Open Steam and sign in, then try again. You can still manage local mods.	Steam にログインし、起動が完了してから再確認してください。ローカル MOD は引き続き管理できます。
+Steam 的用户注册表权限受限。已暂停连接，请单独打开 Steam 检查提示。管理器不会更改注册表。	Steam lacks access to its user registry keys. Open Steam separately to check its message. The manager leaves your registry unchanged.	Steam のユーザー用レジストリへのアクセスが制限されています。Steam を単独で開いて案内を確認してください。管理ツールはレジストリを変更しません。
+管理器与 Steam 的运行权限不一致。请用同一个 Windows 账号正常启动两个程序。	Steam and the manager have different permissions. Start both normally under the same Windows account.	Steam と管理ツールの実行権限が異なります。同じ Windows アカウントで両方を通常起動してください。
+跟随 Steam 自动更新	Auto-update with Steam	Steam の自動更新に追従
+主动请求更新	Request updates automatically	自動で更新をリクエスト
+连接已暂停	Connection paused	接続を一時停止
+等待本机记录	Waiting for local data	ローカル情報を待機中
+已同步本机记录	Local data synced	ローカル情報を反映済み
+本机已安装	Installed locally	インストール済み
+本机记录	Local data	ローカル情報
+暂时无法确认本机订阅。请确认 Steam 已登录，也可点下方按钮实时检查。	Local subscriptions could not be verified. Sign in to Steam or use the button below for a live check.	ローカル情報から登録状況を確認できません。Steam へのログインを確認するか、下のボタンで直接確認してください。
+根据本机记录提醒更新。点击检查可连接 Steam 核对订阅。	Update alerts use local data. Click Check to verify subscriptions with Steam.	ローカル情報に基づき更新をお知らせします。確認ボタンで Steam に接続して登録状況を照合できます。
+Steam 负责自动下载，管理器跟踪本机记录并刷新列表。点击检查可连接客户端核对更新。	Steam downloads updates automatically. The list follows local changes. Use the check button to query Steam directly.	Steam が自動でダウンロードし、リストに変更が反映されます。下のボタンで Steam に接続して直接確認できます。
+允许后台连接 Steam？	Allow Steam access in the background?	バックグラウンドで Steam に接続しますか？
+开启后，每次打开管理器都会连接 Steam 检查并请求下载。若 Steam 曾出现注册表权限提示，请保留默认的跟随更新方式。	Each launch will check for updates and request downloads from Steam. If Steam has shown a registry warning, keep the default mode.	起動時に Steam に接続して更新を確認し、ダウンロードをリクエストします。Steam でレジストリ権限の警告が出た場合は、既定の設定をお使いください。
+开启主动更新	Enable automatic requests	自動リクエストを有効化
+连接 Steam 后自动补全缺图	Fill in missing covers after connecting to Steam	Steam 接続後に不足した画像を補完
+先用公开资料和缓存。连接客户端后再查询缺图，Steam 可能短暂显示游戏运行中。	Uses public data and cached covers first. Once connected, Steam can fill in missing covers and may briefly show the game as running.	公開情報とキャッシュを優先し、接続後に不足分を取得します。Steam で一時的にプレイ中と表示される場合があります。
+本机无订阅记录	No local subscriptions	登録記録なし
+本地模式	Local mode	ローカルモード
+标准模式	Standard mode	標準モード
+启动诊断	Startup diagnostics	起動診断
+Steam 启动排查	Steam startup issues	Steam 起動時の問題
+查看弹窗来源和本次启动记录	Check the source of an error window and this session’s activity	エラーの発生元と今回の起動記録を確認
+已暂停客户端连接和联网功能，仍可管理列表及分享联机码。	Online features and the Steam connection are paused. You can manage and share playsets.	通信と Steam への接続を停止中です。プレイセットの管理と共有は利用できます。
+本地模式已暂停联网和 Steam 操作。需要这些功能时，请关闭本地版并打开标准版。	Online and Steam actions are paused in local mode. Close this edition and open the standard edition to use them.	ローカルモードでは通信と Steam 操作を停止しています。利用するにはこの画面を閉じて標準版を開いてください。
+尚未观察到 Steam 错误窗口	No Steam error window observed	Steam のエラーは未検出
+管理器进程	Manager process	管理ツール
+其他进程	Other process	その他のプロセス
+无法确认	Unknown	未確認
+管理器版本	Manager version	管理ツールのバージョン
+弹窗所属进程	Window owner	ウィンドウの所有プロセス
+第一次观察到	First observed	最初の検出
+打开主界面前已存在	Already open at startup	起動時から表示
+启动后约 {0} 秒	About {0} s after startup	起動後約 {0} 秒
+读取 Steam 注册表	Steam registry reads	Steam レジストリの参照
+加载客户端组件	Client library loads	クライアントの読み込み
+打开 Steam 链接	Steam links opened	Steam リンクの起動
+查询公开封面	Public cover queries	公開画像の照会
+可用	Available	利用可能
+访问受限	Access denied	アクセス制限
+不一致	Different	不一致
+运行账号与权限	User and privileges	実行ユーザーと権限
+发现窗口时管理器已执行的操作	Manager activity when the window appeared	検出時までの操作
+本次启动至今的操作	Manager activity since startup	起動後の操作
+本次运行	This session	今回の起動
+只识别“Steam 错误”窗口及其所属进程。计数只反映管理器自己的请求，无法据此断定故障原因。	Only Steam error windows and their owning process are checked. The counters show this manager’s requests. They cannot establish the cause.	Steam エラーのウィンドウとその所有プロセスのみを確認します。数値は管理ツールの処理回数で、原因を特定するものではありません。
+当前用户的 Steam 权限	Steam access for the current user	現在のユーザーの Steam 権限
+未找到的项可能尚未创建。本次检查没有写入注册表，结果不代表所有 Steam 路径。	Some keys may not exist yet. This read-only check covers a few common Steam keys.	未作成のキーもあります。レジストリには書き込まず、一般的な Steam キーだけを確認します。
+摘要不含账号、个人路径、存档或 MOD 名单。仅在你点击复制时写入剪贴板。	The summary omits accounts, paths, saves and mod lists. It is copied only when you choose Copy.	アカウント、パス、セーブデータ、MOD 一覧は含みません。コピーを選んだ時だけクリップボードを使用します。
+检查权限	Check access	権限を確認
+复制诊断摘要	Copy summary	診断結果をコピー
+检查 Steam 权限？	Check Steam access?	Steam の権限を確認しますか？
+检查当前用户能否访问几个常用注册表位置及运行权限是否一致。不会修改权限、打开客户端或重启 Steam。	Check access to common registry keys and compare process privileges. This leaves permissions unchanged and does not open or restart Steam.	よく使われるキーへのアクセスと実行権限を確認します。権限の変更や Steam の起動、再起動は行いません。
+已复制诊断摘要	Diagnostic summary copied	診断結果をコピーしました
+本机项目	Local records	ローカル記録
+本机记录按所选游戏配置显示，未选账号时仅列出安装记录。实时检查会连接已登录的 Steam。	Local records follow the selected game profile. Without a profile, only installed items are shown. A live check uses the signed-in Steam account.	選択したゲーム設定の記録を表示します。未選択時はインストール記録のみです。直接確認では Steam にログイン中のアカウントを使用します。
+已复制完整 ST2- 联机码 · {0} 个 MOD · {1} 个字符。请直接粘贴发给好友。	Full ST2- code copied · {0} mods · {1} characters. Paste it into your chat.	ST2- 共有コードをすべてコピーしました。MOD {0} 件、{1} 文字です。そのままチャットに貼り付けてください。
+校验码 · 仅供比对	Checksum · compare only	照合用コード・比較専用
+完整联机码	Full co-op code	共有コード全文
+已校验 · {0} 个字符	Verified · {0} characters	照合済み · {0} 文字
+点击全选，按 Ctrl+C 复制	Click to select all, then press Ctrl+C	クリックで全選択し、Ctrl+C でコピー
+发给好友时请复制上方完整的 ST2- 联机码。短校验码仅用于核对双方的列表。联机码不含账号、私人备注、路径或存档。	Send the full ST2- code above. The short checksum is for comparing lists. The code omits accounts, private notes, paths and saves.	上の ST2- 共有コードを全文送ってください。短いコードはリストの照合専用です。アカウント、個人メモ、パス、セーブデータは含まれません。
+联机码自检未通过，请改用 JSON 文件。	The co-op code failed its self-check. Use a JSON file instead.	共有コードの検証に失敗しました。JSON ファイルをご利用ください。
+这是列表校验码，只能用于比对。请让好友点击“复制联机码”，粘贴完整的 ST2- 联机码。	This checksum is for comparison only. Ask your friend to click Copy co-op code and paste the entire ST2- code.	この短いコードは照合専用です。フレンドに「共有コードをコピー」を押してもらい、ST2- から始まる全文を貼り付けてください。
+联机码未能完整写入剪贴板。请在“导入 / 导出”中选中完整联机码复制，或导出 JSON。	Couldn’t verify the clipboard. Select the full code under Import / Export and copy it, or export JSON.	クリップボードを確認できませんでした。「インポート / エクスポート」で全文を選択してコピーするか、JSON を書き出してください。
+本地模式仅显示已有缓存和随包预览。点击查看大图和来源。	Local mode shows cached covers and bundled previews. Select one to see its full image and source.	ローカルモードではキャッシュ済みの画像と同梱のプレビューのみ表示します。選択すると拡大画像と出典を確認できます。
+Steam 客户端不可用，已改用默认浏览器。	Steam is unavailable. Opened in your default browser.	Steam クライアントを利用できないため、既定のブラウザーで開きました。
+未能打开默认浏览器	Could not open your browser	既定のブラウザーを開けませんでした
+请复制网址，在浏览器中打开。管理器不会自动启动 Steam。	Copy the link and open it in a browser. The manager will not start Steam automatically.	リンクをコピーしてブラウザーで開いてください。管理ツールが自動的に Steam を起動することはありません。
+在浏览器中打开此 MOD 的工坊页面	Open this mod’s Workshop page in your browser	この MOD のワークショップページをブラウザーで開く
+在浏览器中打开工坊页面（Shift + W）	Open Workshop page in your browser (Shift + W)	ワークショップページをブラウザーで開く（Shift + W）
+在 Steam 客户端打开	Open in Steam client	Steam クライアントで開く
+调用 Steam 协议	Steam protocol calls	Steam プロトコル呼び出し
+通过浏览器打开工坊	Workshop browser requests	ブラウザーでのワークショップ表示要求
+请使用已创建的工坊编号继续上传。	Continue uploading to the existing Workshop ID.	作成済みのワークショップ ID でアップロードを続けてください。
+Steam 未接受创建请求	Steam declined the creation request	Steam が新規作成を拒否しました
+未收到新作品编号	New item ID not received	新しい作品 ID を取得できませんでした
+已创建作品，尚未提交内容	Item created, content not submitted	作品は作成済みで、内容は未送信です
+Steam 未接受提交	Steam declined the submission	Steam が投稿を拒否しました
+Steam 已接收作品	Steam accepted the submission	Steam が投稿を受け付けました
+本次没有向工坊提交更新。	No update was submitted to the Workshop.	今回の更新はワークショップに送信されていません。
+本次没有创建工坊项目，也没有上传文件。	No Workshop item was created and no files were uploaded.	今回、ワークショップ作品の作成もファイルのアップロードも行っていません。
+本次没有上传文件。请检查上述原因后再试。	No files were uploaded. Check the issue above before trying again.	ファイルは未送信です。上記の原因を確認してから再試行してください。
+Steam 可能已创建作品，尚未上传文件。请先在“更新我的 MOD”里核对，避免重复创建。	Steam may have created an item. No files were uploaded. Check “Update my mods” first to avoid creating a duplicate.	Steam が作品を作成した可能性があります。ファイルは未送信です。重複を避けるため、先に「自作 MOD の更新」で確認してください。
+请沿用这个编号继续上传，管理器会重新核对作者。	Continue with this ID. The manager will verify ownership again.	この ID でアップロードを続けてください。作者をもう一度確認します。
+请检查上述原因，再使用原编号提交。	Check the issue above before submitting again with the same ID.	上記の原因を確認してから同じ ID で再送信してください。
+提交请求已发送，尚未取得有效回执。请先查看工坊页面和更新记录，避免重复提交。	The request was sent but no valid receipt was received. Check the Workshop page and change history before submitting again.	送信しましたが有効な応答がありません。重複投稿を避けるため、先にワークショップページと更新履歴を確認してください。
+请在工坊页面核对作品，无需再次提交。	Check the Workshop page. You do not need to resubmit.	ワークショップページで作品を確認してください。再送信は不要です。
+读取工坊资料时未收到有效回执。	No valid response was received while reading Workshop details.	ワークショップ情報の取得中に有効な応答を受け取れませんでした。
+草稿已保存在本机。重新打开时请核对主封面。	Draft saved locally. Check the cover when reopening it.	下書きをこの PC に保存しました。開き直すときは表紙を確認してください。
+未能保存本机草稿。返回编辑可保留当前输入。	Could not save the draft. Return to the editor to keep your current entries.	下書きを保存できませんでした。編集に戻ると現在の入力内容を保持できます。
+上次提交回执不完整。请先在工坊核对最新版本，再决定是否继续更新。	The previous submission was not confirmed. Check the latest Workshop version before updating again.	前回の投稿を確認できませんでした。更新を続ける前にワークショップで最新版を確認してください。
+上次没有取得新编号。请先检查已发布作品。如已有新条目，请返回并选择“改为更新作品”。	The previous attempt returned no ID. Check your published items. If one was created, go back and choose to update an existing item.	前回は新しい ID を取得できませんでした。公開済みの作品を確認し、作成済みなら戻って既存作品の更新を選んでください。
+请先核对工坊记录	Check the Workshop first	先にワークショップを確認してください
+已核对，继续更新	Checked, continue update	確認済み、更新を続ける
+已确认没有新条目	No new item found	新規作品がないことを確認済み
+检测到 Steam 正在运行，但无法核实当前登录会话。请等 Steam 完成登录。若客户端提示注册表不可写，请先在 Steam 中处理。	Steam is running, but its session could not be verified. Wait for sign-in to finish. If Steam reports a registry error, resolve it in Steam first.	Steam は起動中ですがログイン状態を確認できません。ログイン完了をお待ちください。レジストリのエラーが出る場合は先に Steam で対処してください。
+Steam 登录账号已变化，连接已停止。请核对当前账号后重试。	The Steam account changed. The connection was stopped. Check your account and try again.	Steam アカウントが切り替わったため接続を停止しました。アカウントを確認して再試行してください。
+未检测到 Steam	Steam not detected	Steam が見つかりません
+已识别本机会话	Local session identified	ローカルセッションを確認済み
+正在运行，登录状态待核实	Running, sign-in unverified	起動中、ログインは未確認
+运行会话不同	Different Windows session	Windows セッションが異なります
+Steam 登录记录	Steam sign-in record	Steam ログイン記録
+检测到低完整性。已停止调用 Steam，请退出管理器，把原 ZIP 解压到普通文件夹后再打开。	Low integrity detected. Steam calls are blocked. Close the manager and extract the original ZIP to a regular folder.	低整合性を検出したため Steam の呼び出しを停止しました。管理ツールを閉じ、元の ZIP を通常のフォルダーに展開してください。
+无法核实管理器的运行权限，已暂停调用 Steam。请从普通文件夹重新打开。	Unable to verify the manager’s permissions. Steam calls are paused. Open the manager from a regular folder.	管理ツールの実行権限を確認できないため、Steam の呼び出しを停止しました。通常のフォルダーから開き直してください。
+检测到 Steam 以低完整性运行。已暂停连接，请正常退出 Steam，再从原安装位置打开。	Steam is running at low integrity. Connection paused. Exit Steam normally and reopen it from its installation folder.	Steam が低整合性で動作しています。接続を停止しました。Steam を通常の手順で終了し、インストール先から再起動してください。
+不受信任	Untrusted	信頼なし
+低完整性	Low	低
+中等完整性	Medium	中
+高完整性	High	高
+系统完整性	System	システム
+默认标签	Default	既定
+运行位置	Run location	実行場所
+请换个文件夹再打开管理器	Reopen the manager in a different folder	別のフォルダーから開き直してください
+选择管理器的存放位置	Choose a folder for the manager	管理ツールの保存先を選択
+进程	Process	プロセス
+程序文件	EXE	実行ファイル
+所在目录	Folder	フォルダー
+Windows 标记了低完整性。为避免 Steam 反复报错，本次启动已停止，未调用 Steam。	Windows reported low integrity. The manager stopped before calling Steam to prevent repeated errors.	Windows の整合性レベルが低いため、エラーの繰り返しを防ぐために Steam を呼び出す前に起動を停止しました。
+建议把管理器放在自己的普通文件夹，避免从下载目录、临时目录或压缩包中直接运行。	Use a regular folder of your own. Avoid starting the manager in Downloads, a temporary folder or an archive.	通常のフォルダーに保存してください。ダウンロード、一時フォルダー、圧縮ファイルからの直接起動は避けてください。
+关闭窗口后，在“文档”中新建一个文件夹，把原 ZIP 重新解压到那里，再双击新目录中的 EXE。请勿复制到游戏的 Mods 目录。	Close this window. Create a folder in Documents, extract the original ZIP there, and run the new EXE. Keep it outside the game’s Mods folder.	画面を閉じて「ドキュメント」に新しいフォルダーを作成し、元の ZIP を展開してから EXE を開いてください。ゲームの Mods フォルダーには置かないでください。
+也可选择普通目录复制程序。保留原文件，不覆盖同名文件，不会自动运行。	You can copy the program to another folder. This keeps the original, avoids overwrites and leaves the copy closed.	別のフォルダーにコピーできます。元のファイルを保持し、同名のファイルを上書きせず、自動起動もしません。
+当前权限可能无法写入普通目录。请在文件资源管理器中重新解压，无需管理员权限。	This process may be unable to write to a regular folder. Extract the ZIP in File Explorer with your normal permissions.	現在の権限で通常のフォルダーに書き込めない可能性があります。エクスプローラーで展開し直してください。管理者権限は不要です。
+复制文件位置	Copy file path	パスをコピー
+已复制当前程序的完整路径。	Copied the current program’s full path.	実行中のプログラムのフルパスをコピーしました。
+无法写入剪贴板，请按上面的步骤重新解压。	The clipboard is unavailable. Follow the steps above to extract the original ZIP.	クリップボードを使用できません。上記の手順で ZIP を展開し直してください。
+选择目录并复制	Choose folder and copy	フォルダーを選んでコピー
+请选择下载目录以外的普通空文件夹。	Choose an empty folder outside Downloads.	ダウンロード以外の空のフォルダーを選択してください。
+已复制并核对程序。关闭此窗口后，从刚才选择的文件夹打开新副本。	Copy verified. Close this window and run the copy from the folder you selected.	コピーと検証が完了しました。この画面を閉じてコピー先から起動してください。
+副本仍有权限风险，请勿打开。请将原 ZIP 重新解压到其他普通文件夹。	The copy may still be restricted. Leave it closed and extract the original ZIP to another folder.	コピー先にも制限がある可能性があります。開かずに元の ZIP を別のフォルダーに展開してください。
+未能确认复制成功。请选择本地 NTFS 普通目录，避开同名文件，或直接重新解压原 ZIP。	Copy could not be verified. Choose a local NTFS folder without a file of that name, or extract the original ZIP again.	コピーを確認できません。同名ファイルのないローカル NTFS フォルダーを選択するか、元の ZIP を展開してください。
+下载目录	Downloads	ダウンロードフォルダー
+临时目录	a temporary folder	一時フォルダー
+其他目录	Other folder	その他のフォルダー
+管理器位于{0}，建议将原 ZIP 解压到“文档”中的独立文件夹。	Running from {0}. Extract the original ZIP into its own folder in Documents.	{0} から実行中です。元の ZIP を「ドキュメント」内の専用フォルダーに展開してください。
+更换目录	Change folder	保存先を変更
+拦截外部跳转	External launches blocked	外部への移動をブロック
+当前窗口与进程	Visible errors and owners	表示中のエラーとプロセス
+{0} 个窗口 · {1} 个进程	Windows {0} · Processes {1}	ウィンドウ {0} 件 · プロセス {1} 件
+当前所属进程	Current owners	現在の表示元
+最多同时出现的窗口	Peak visible errors	同時表示の最大数
+当前 Steam 协议与组件调用	Steam links / component loads so far	現時点の Steam リンク / コンポーネント
+进程完整性	Process integrity	プロセスの整合性
+程序文件与所在目录	Executable / folder labels	実行ファイル / フォルダー
+当前运行环境	Current environment	現在の実行環境
+正式版	Stable	正式版
+测试版	Beta	テスト版
+双分支	Both	両対応
+分支未知	Unknown branch	ブランチ不明
+Steam 已安装分支	Installed Steam branch	インストール済みの Steam ブランチ
+Steam 已选分支	Selected Steam branch	選択中の Steam ブランチ
+游戏发行信息	Game release info	ゲームのリリース情報
+正在切换至 {0}，按已安装分支检查	Switching to {0}. Checking the installed branch.	{0} に切り替え中。現在インストールされているブランチで確認します。
+MOD 清单	MOD manifest	MOD マニフェスト
+Steam 已安装文件记录	Steam’s record for the installed file	Steam のインストール済みファイルの記録
+作者说明，仅作参考	Author’s description (estimate)	作者の説明（参考）
+分支声明有出入	Conflicting branch information	ブランチ情報に相違があります
+已过期	Outdated	対応上限超過
+游戏版本低	Game too old	本体が旧版
+分支不符	Branch mismatch	ブランチ不一致
+建议核对	Check details	要確認
+目标版本不同	Target differs	対象版に差異
+工坊待更新	Update pending	更新待ち
+未声明	Unspecified	記載なし
+符合声明	Within declared limits	記載範囲内
+清单中的游戏版本范围无法核实。	Could not verify the game version range in the manifest.	マニフェストにあるゲームの対応範囲を確認できません。
+最高支持 {0}，当前游戏为 {1}。	Supports up to {0}. Your game is {1}.	対応上限は {0} です。現在のゲームは {1} です。
+最低需要 {0}，当前游戏为 {1}。	Requires at least {0}. Your game is {1}.	最低でも {0} が必要です。現在のゲームは {1} です。
+这份 MOD 适用于{0}，当前游戏为{1}。	This MOD is for {0}. Your game is on {1}.	この MOD は{0}向けです。現在のゲームは{1}です。
+作者说明指向{0}，当前为{1}，请核对。	The author mentions {0}. Check compatibility with {1}.	作者の説明は{0}向けです。現在の{1}に対応するか確認してください。
+分支信息不一致，请核对清单与工坊说明。	Branch information conflicts. Check the manifest and Workshop description.	ブランチ情報が一致しません。マニフェストとワークショップの説明を確認してください。
+目标游戏版本为 {0}，未声明兼容上限。	Targets game version {0}. No upper limit is specified.	対象のゲームバージョンは {0} です。対応上限は未記載です。
+Steam 选中的文件与本机安装的不同，请查看工坊更新。	Steam selected a different file from the installed copy. Check Workshop updates.	Steam が選んだファイルとインストール済みのファイルが異なります。更新を確認してください。
+版本提示	Version alerts	バージョン警告
+未声明适用分支	No branch specified	対応ブランチの記載なし
+需{0}	Needs {0}	{0}専用
+当前游戏	Your game	現在のゲーム
+适用分支	Supported branch	対応ブランチ
+游戏版本要求	Game requirement	必要な本体バージョン
+游戏兼容性	Game compatibility	ゲームとの互換性
+全部 MOD 中有 {0} 项版本提示，已启用中有 {1} 项明确不符。	{0} MODs have version alerts. {1} enabled MODs are outside their declared limits.	全体で {0} 件のバージョン警告があります。有効な MOD のうち {1} 件が対応範囲外です。
+红色表示超出清单范围或分支不符。金色表示建议核对。星号来自作者说明。未声明的项目不能确定兼容性。	Red marks a version or branch outside the declared limits. Gold means you should check. An asterisk marks a branch inferred from the author’s description. Missing information leaves compatibility unknown.	赤は対応範囲外またはブランチ不一致、金は要確認です。星印は作者の説明からの推定です。記載のない項目は互換性を判定できません。
+游戏版本与分支	Game version & branch	ゲームの版とブランチ
+在列表中筛选	Filter both lists	両方のリストで絞り込む
+已启用的 MOD 有版本冲突	Enabled MODs have version conflicts	有効な MOD にバージョンの競合があります
+打开此 MOD 的创意工坊页面	Open this MOD’s Workshop page	この MOD のワークショップページを開く
+打开创意工坊	Open Workshop	ワークショップを開く
+在浏览器中打开此 MOD 的创意工坊页面（Shift + W）	Open this MOD’s Workshop page in your browser (Shift + W)	この MOD のページをブラウザーで開く（Shift + W）
+拖动排序，Ctrl 多选，Shift 连选，右键更多操作	Drag to reorder. Ctrl selects multiple rows, Shift selects a range. Right-click for more.	ドラッグで並べ替え、Ctrl で複数選択、Shift で範囲選択。右クリックでメニューを表示します。
+项依赖、版本或文件提示，请先检查。	dependency, version or file alerts. Review them first.	件の依存関係、バージョン、ファイルに関する警告を先に確認してください。
+请与好友核对游戏分支和 MOD 适用版本。	Check the game branch and supported MOD versions with your friends.	ゲームのブランチと MOD の対応バージョンをフレンドと確認してください。
+无法打开 Steam 客户端。请复制工坊链接后手动打开。	Steam could not open. Copy the Workshop link and open it manually.	Steam を開けませんでした。ワークショップのリンクをコピーして手動で開いてください。
+Steam 正在显示错误窗口。已暂停新的客户端请求，请先处理 Steam 的错误提示。	Steam is showing an error. New client requests are paused until you resolve it.	Steam にエラーが表示されています。新たな接続を一時停止しました。先に Steam のエラーを解消してください。
+游戏分支或版本已变化，已重新核对当前列表。	Game branch or version changed. The current list has been checked again.	ゲームのブランチまたはバージョンが変わったため、リストを再確認しました。
+原位置	Original position	元の位置
+只整理未启用列表	Reorder disabled MODs only	無効リスト内のみ移動
+已切回加载顺序	Showing load order again	読み込み順の表示に戻しました
+切回加载顺序	Switch to load order	読み込み順に戻す
+已整理未启用列表，游戏加载顺序保持不变。	Disabled list reordered. The game’s load order is unchanged.	無効リストを並べ替えました。ゲームの読み込み順は変わりません。
+已移动 {0} 项，起始位置为第 {1} 位	Moved {0} MODs starting at #{1}	{0} 件を {1} 番目から配置しました
+拖动整理，拖到右栏启用	Drag to reorder or drop on the right to enable	ドラッグで移動、右の列にドロップで有効化
+按住整行拖动，调整加载顺序	Drag the row to change the load order	行をドラッグして読み込み順を変更
+松开以停用	Release to disable	離して無効化
+移动 {0} 个 MOD	Moving {0} MODs	{0} 件の MOD を移動中
+移至列表中松开	Drop inside a list	リスト上で離してください
+插入第 {0} 位	Insert at #{0}	{0} 番目に挿入
+Ctrl+Z 撤销	Ctrl+Z to undo	Ctrl+Z で元に戻す
+阿九的尖塔Mod管理器 v	阿九的尖塔Mod管理器 v	阿九的尖塔Mod管理器 v
+作者说明中列出的{0}版本为 {1}，当前为 {2}。请核对是否仍可使用。	The author lists {0} version {1}. You have {2}. Check that this MOD still works.	作者の説明にある{0}のバージョンは {1} です。現在の {2} でも動作するか確認してください。
+作者标注的{0}目标版本为 {1}	The author lists {0} {1} as a target.	作者が記載した{0}の対象バージョンは {1} です。
+游戏分支不同。目标为{0}，本机为{1}。请先在 Steam 中确认分支。	Different game branches. The list uses {0}. Your game uses {1}. Check your branch in Steam.	ゲームのブランチが異なります。リストは{0}、この PC は{1}です。Steam でブランチを確認してください。
+一方未提供游戏分支，联机前请确认双方都是正式版或都是测试版。	One list has no branch information. Before playing together, check that both players use Stable or both use Beta.	片方にブランチの記載がありません。プレイする前に、お互いが正式版またはテスト版に揃っているか確認してください。
+已排在前置 MOD 后	Placed after required MODs	前提 MOD の後に配置しました

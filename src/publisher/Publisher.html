@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>阿九 · 管理器发版助手</title><style>@css</style></head>
+<body>
+<header><img alt="" src="data:image/png;base64,@logo.png"><div><div class="kicker">阿九大魔王　✦　Mod Manager</div><h1>管理器发版助手</h1></div><span class="bar"></span><span class="muted headTip">只发布桌面管理器</span><button class="link" id="help"><i data-svg="info"></i>发版指南</button><button id="key"><i data-svg="key"></i>发布密钥</button></header>
+<main>
+<article>
+<div class="form" id="form">
+<section class="step">
+<h2><em>01</em>选择程序<span class="right" id="version"></span></h2>
+<div class="field"><button id="program"><i data-svg="folder"></i>本次新版</button><div class="value" id="currentText">选择阿九的尖塔Mod管理器.exe</div></div>
+<div class="signatureRow"><span id="windowsSigner"></span><button id="signatureHelp" class="link">签名说明</button></div>
+<div class="field"><button id="prior"><i data-svg="history"></i>对比旧版</button><div class="value" id="oldText">可选，默认从上次发版目录自动读取</div><button class="link" id="clearOld" hidden>清除</button></div>
+<div class="field"><button id="folder"><i data-svg="folder"></i>发版目录</button><div class="value" id="outText">请选择专用空目录，或上次使用的发版目录</div></div>
+</section>
+<section class="step">
+<h2><em>02</em>设置更新源<button id="makeCode" class="link right"><i data-svg="copy"></i>签发更新码</button></h2>
+<div class="split" role="group" aria-label="分发方式"><button id="local" aria-pressed="true">先生成本地文件</button><button id="online" aria-pressed="false">在线发布</button></div>
+<div id="localInfo" class="hint">还没有仓库时可以先打包，在同步目录里试用。以后填入正式地址，就能为已有玩家签发更新码。</div>
+<div id="onlineInfo" hidden>
+<label>主更新源<input id="source" maxlength="480" type="url" spellcheck="false" placeholder="GitHub / Gitee 公开仓库主页或 HTTPS 目录"></label>
+<label>备用更新源 <small>可选</small><input id="mirror" type="url" maxlength="480" spellcheck="false" placeholder="建议另选一个平台，同步上传相同的发行附件"></label>
+<p class="hint">只填自己的公开地址。不要填写密码、令牌或带参数的临时下载链接。</p>
+</div>
+</section>
+<section class="step">
+<h2><em>03</em>写给玩家的更新说明<small class="right" id="chars"></small></h2>
+<textarea id="notes" rows="4" maxlength="4000" placeholder="例如：本次改进了联机加载顺序同步，修复了部分工坊封面不显示的问题。"></textarea>
+</section>
+</div>
+<div id="done" hidden></div>
+</article>
+<aside>
+<div class="art" role="img" aria-label="阿九在书房读书"></div>
+<div class="information">
+<div class="keyStatus" id="keyState">正在检查本机发布密钥…</div>
+<h3 id="summary">本次将生成</h3>
+<div id="plan"></div>
+<div id="divider"></div>
+<p id="instruction" class="muted"></p>
+<div class="muted keyText">发布公钥指纹 <code id="fingerprint"></code></div>
+</div>
+</aside>
+</main>
+<footer><button class="link" id="license">第三方许可</button><span id="status">不修改游戏文件和 Steam 工坊条目</span><button class="action" id="build" disabled><i data-svg="layers"></i>核对并生成</button></footer>
+<dialog id="dialog"></dialog><div id="wait" hidden><img src="data:image/png;base64,@plush.png" alt=""><strong id="runText"></strong></div><div id="toast" role="status" hidden></div>
+<script>@app</script></body></html>

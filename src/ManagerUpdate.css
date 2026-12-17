@@ -1,0 +1,51 @@
+header [data-do=settings].managerDot{position:relative;border-color:#af7358;color:#ffdc94}
+header [data-do=settings].managerDot:after{content:'';position:absolute;width:8px;height:8px;border:2px solid #3f232c;border-radius:50%;background:#ffc56f;right:-3px;top:-4px;box-shadow:0 0 9px #ff975a8c}
+header #updateFlag{position:absolute;right:24px;top:88px;z-index:6;background:linear-gradient(115deg,#753c37,#4f2b32);border:1px solid #bb835b;box-shadow:0 3px 7px #190c0e70;color:#ffdb9a;font-size:12px;min-height:0;height:28px;padding:0 10px}
+#updateFlag[hidden]{display:none!important}
+@media(max-width:1200px){header #updateFlag{display:none}}
+@media(min-width:1201px){header #updateFlag{position:static}header #updateFlag:not([hidden])+#metrics{display:none}}
+@media(max-width:1470px){html:not([lang=zh-CN]) header #updateFlag{display:none}}
+dialog.releaseDialog{width:min(680px,94vw);max-height:94vh}
+.releaseDialog .modalBody{padding:19px 23px 15px}
+.releaseDialog .modalFoot{gap:7px;flex-wrap:wrap}
+.releaseDialog .modalFoot button{padding:6px 11px;min-height:33px;height:auto;white-space:normal}
+.releaseSetting{margin-top:9px}
+.releaseSetting h3{color:#ffdaac;margin:0 0 2px}
+.releasePage{display:flex;flex-direction:column;gap:13px;min-width:0}
+.releaseHero{display:flex;align-items:center;gap:14px;padding:12px 18px;border-radius:9px;border:1px solid #845144;background:radial-gradient(ellipse at 9% 38%,#7e373cd1,transparent 66%),repeating-linear-gradient(45deg,#e0a64807 0 1px,transparent 1px 18px),linear-gradient(120deg,#3c2228,#2d1b23)}
+.releaseHero .hubCat{width:68px;transform:rotate(-5deg)}
+.releaseHero .smallKicker{color:#ffd59b;letter-spacing:1.3px;font:600 11px/1.7 Georgia,"Microsoft YaHei UI"}
+.releaseHero strong{font:700 25px/1.4 Georgia,serif;color:#fff4e8;letter-spacing:.6px}
+.releaseHero i{color:#daab91;font:normal 17px 'Segoe UI'}
+.releaseHero strong b{color:#ffd790}
+.releaseState,.releaseMinor,.updateTrust,.releaseError,.channelOrigin span,.updateModes,.releaseLine,.releaseNotes>div,.releaseOrigin summary{display:flex;align-items:center;gap:7px}
+.releaseState{color:#e9caca;background:#29171fbd;border:1px solid #f6c29b38;padding:5px 9px;border-radius:6px;font-size:12px}
+.releaseState.hot{color:#ffd785}
+.releaseIntro,.releaseNotes{background:#241b21;border:1px solid #583640;border-radius:8px;padding:14px 16px}
+.releaseNotes b,.releaseIntro b{font-size:15px;font-weight:650;color:#ffe1be}
+.releaseNotes small{color:#c6aeb2;margin-left:5px}
+.releaseNotes span{color:#9ee0c9;margin-left:auto;font-size:12px}
+.releaseNotes p,.releaseIntro p{font-size:14px;line-height:1.72;white-space:pre-wrap;overflow-wrap:anywhere;margin:7px 0 0;color:#dfcdd1;max-height:148px;overflow:auto}
+.releaseNotes summary,.releaseOrigin summary{cursor:pointer;color:#f3ca9f;font-size:13px;list-style:none}
+.releaseOrigin summary:after,.releaseNotes summary:after{content:'⌄';display:inline-block;margin-left:auto;color:#e1b989;float:right}
+.releaseOrigin[open] summary:after,.releaseNotes[open] summary:after{transform:rotate(180deg)}
+.releaseMinor,.updateTrust{color:#97ddc2;font-size:12px}
+.releaseMinor{padding-top:11px;border-top:1px solid #4b323b;margin-top:10px}
+.releaseError{color:#ffacac;background:#50253077;border:1px solid #7d3645;border-radius:6px;padding:9px 12px;line-height:1.55}
+.releaseError svg{flex:none}
+.updateModes,.releaseLine{justify-content:space-between}
+.updateModes label{margin:0;font-size:14px;color:#eedad3;font-weight:600}
+.updateModes select{width:auto;max-width:76%;min-width:207px}
+.releasePage #releaseMethod{margin:-7px 0 0;line-height:1.6;font-size:12.5px}
+.releaseOrigin{border-top:1px solid #4c3540;padding:12px 0 0}
+.releaseLine{font-size:11.5px;color:#bc9da4;flex-wrap:wrap;padding-top:2px}
+.releaseOrigin small{font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:62%;color:#c7a8ab}
+.channelOrigin{display:grid;align-items:baseline;grid-template-columns:auto 1fr;gap:10px 15px;margin:12px 0}
+.channelOrigin code{font:12.5px/1.6 Consolas,"Microsoft YaHei UI",sans-serif;overflow-wrap:anywhere;color:#eedbd4;user-select:text}
+.channelOrigin span{color:#dcad86;font-size:13px}
+.releaseLink #releaseCode{width:100%;display:block;resize:vertical;height:92px;min-height:68px;max-height:180px;border-radius:7px;font:13px/1.55 Consolas,monospace;padding:10px;margin:7px 0 10px;overflow-wrap:anywhere}
+.releaseLink p{line-height:1.75}
+#releaseRun{display:flex;flex-direction:column;gap:13px;align-items:center;padding:15px;text-align:center}
+#releaseRun .hubCat{width:74px}#releaseRun progress{width:95%;height:10px;accent-color:#ebae69}
+#releaseRun small{font-size:13px;color:#dab9b1}
+@media(max-height:700px){.releaseDialog .modalBody{padding:13px 19px}.releasePage{gap:10px}.releaseHero{padding-block:7px}.releaseHero .hubCat{width:56px}.releaseNotes p{max-height:80px}.releaseDialog .modalFoot{padding-block:10px}}
