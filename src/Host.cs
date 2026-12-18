@@ -75,6 +75,7 @@ static class Entry {
         UpdateSource.UseModernTls();
         try{
             Home=StartupStorage.ChooseHome(Home);
+            SteamAppIdGuard.Prepare(Home);
             int exitCode;
             if(!StartupAudit.LocalOnly&&UpdateSwap.HandleArgs(args,out exitCode)){Environment.ExitCode=exitCode;return;}
             bool owns;

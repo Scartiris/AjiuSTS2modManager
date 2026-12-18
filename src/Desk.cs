@@ -174,6 +174,7 @@ sealed partial class Desk
         revision="";studio.Clear();packages.Clear();chosenZip="";
         var warnings=new List<string>();
         Discover(TryRead(Paths,warnings),warnings);
+        if(SteamAppIdGuard.Warning!="")warnings.Add(SteamAppIdGuard.Warning);
         var release=InstalledRelease(warnings);
         var cfg=new Map {{"revision",""},{"enabled",false},{"items",new object[0]},
             {"hasPlan",false},{"planDiff",false},{"planItems",new object[0]}};

@@ -1,4 +1,4 @@
-# 阿九的尖塔Mod管理器 v1.0.11
+# 阿九的尖塔Mod管理器 v1.0.12
 
 面向 Windows 10 / 11 x64 的《杀戮尖塔 2》Steam 版 MOD 管理器。桌面窗口使用 WinForms 和 WebView2，完整版使用自包含的 .NET 10，兼容版使用 .NET Framework 4.8。游戏读取目标为 v0.115.0，支持 Mod Launch Manager 的 v1 启动方案。角色、配色与书房封面按阿九提供的美术素材设计。
 
@@ -19,7 +19,7 @@
 
 ### 自包含完整版
 
-安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)。v1.0.11 正式版使用 10.0.405 构建，运行时版本为 10.0.16。首次还原需要 NuGet 访问，已有离线包时可传 `-PackageSource`。脚本验证 WebView2 组件及三语图解资源，生成 win-x64 单文件程序。
+安装 [.NET 10 SDK](https://dotnet.microsoft.com/download/dotnet/10.0)。v1.0.12 正式版使用 10.0.405 构建，运行时版本为 10.0.16。首次还原需要 NuGet 访问，已有离线包时可传 `-PackageSource`。脚本验证 WebView2 组件及三语图解资源，生成 win-x64 单文件程序。
 
 ```powershell
 & .\Build-Desktop.ps1 -OutDir .\bin\Desktop
@@ -107,3 +107,4 @@ SteamBridge.Publish 追踪 CreateItem 和 SubmitItemUpdate 的调用及回执。
 对真实配置进行写入测试时，请使用单独的游戏与配置副本。发布、订阅、取消订阅和下载请求均有真实外部效果。不要把测试作品提交到其他人的账号。源码包不附带作者的订阅清单、个人账号、游戏配置、备份或存档。
 
 第三方组件的许可见 THIRD-PARTY.txt、lib/WV 及 lib/DotNet 目录。角色图与书房原画由阿九提供，图中题字已栅格化。源码包未包含字体文件或他人工坊封面。
+
