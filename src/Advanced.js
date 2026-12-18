@@ -92,7 +92,7 @@ function selectionMenu(el,e=null){
    null,cmd(uiT('选择本栏筛选结果'),'check',()=>selectVisible(selectionSide)),cmd(uiT('取消选择'),'close',clearFocus)],e)
 }
 document.addEventListener('keydown',e=>{
- if(!state||working||modal.open||e.target.closest('input,textarea,select,[contenteditable]'))return;
+ if(!state||working||modal.open||!(e.target instanceof Element)||e.target.closest('input,textarea,select,[contenteditable]'))return;
  if(e.ctrlKey&&e.key.toLowerCase()==='a'){
   let deck=e.target.closest('.deck');if(!deck&&selected<0)return;
   e.preventDefault();selectVisible(deck?.id||(order.includes(selected)?'on':'off'))

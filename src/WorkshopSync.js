@@ -1,12 +1,13 @@
 // Active Steam subscriptions have a separate life cycle from manager releases.
 let workshopReport=null,workshopRun=null,workshopTimer=0,workshopNext=0,workshopRefresh=false,workshopReview=false,workshopReading=false;
-let workshopDetached=new Set(),workshopLocalUntil=0;
+let workshopDetached=new Set(),workshopLocalUntil=0,workshopReviewDisk='';
 const isUnsubscribed=m=>!!m?.workshop&&workshopDetached.has(m.workshop);
 let workshopNotice='',workshopRows=new Map(),workshopSession='',workshopEpoch=0,workshopLast=0,workshopPausedUntil=0;
 const workshopMode=()=>['check','off','direct'].includes(prefs.workshopMode)?prefs.workshopMode:'auto';
 const autoRequest=()=>['auto','direct'].includes(workshopMode());
 const workshopChoices=()=>({auto:uiT('跟随 Steam 自动更新'),direct:uiT('主动请求更新'),check:uiT('仅检查，提醒我'),off:uiT('仅手动检查')});
 const workshopInFlight=r=>['downloading','queued','finishing'].includes(r?.phase);
+const workshopBlocked=r=>r?.waiting&&!r?.partialRefresh;
 const workshopNeeds=r=>['available','retry','failed','waiting'].includes(r?.phase);
 function workshopFlag(m){
  if(!m?.workshop)return false;
@@ -137,7 +138,7 @@ function workshopDelay(ms){
  clearTimeout(workshopTimer);
  const follow=Date.now()<workshopLocalUntil;
  if(state&&!state.localOnly&&state.game&&(workshopMode()!=='off'||workshopDetached.size||workshopRefresh||follow))
-   workshopTimer=setTimeout(()=>watchWorkshop().catch(()=>workshopDelay(30000)),follow?Math.min(ms,1800):ms)
+   workshopTimer=setTimeout(()=>watchWorkshop().catch(()=>workshopDelay(30000)),Math.min(ms,follow?1500:workshopMode()==='off'||workshopReport?.status==='game'?20000:3200))
 }
 function workshopAfterScan(){
  const at=state.game+'\n'+state.settings;
@@ -147,7 +148,7 @@ function workshopAfterScan(){
  }
  workshopListChanged=false;
  workshopDetached=new Set(state.detached||[]);
- workshopEpoch++;workshopRefresh=false;workshopReview=false;
+ workshopEpoch++;workshopRefresh=false;workshopReview=false;workshopReviewDisk='';
  if(!workshopNext||Date.now()-workshopLast>30000||['suspended','busy'].includes(workshopReport?.status))workshopNext=0;
  workshopDelay(2200);paintWorkshop()
 }
@@ -158,14 +159,17 @@ function workshopIdle(allowPanel=false){
 async function watchWorkshop(){
  if(!state||state.localOnly||!state.game)return;
  if(workshopReading||workshopRun||!workshopIdle(true))return workshopDelay(4200);
- if(workshopRefresh&&!workshopReview&&workshopIdle()&&!coverTask&&!workshopReport?.waiting){
+ if(workshopRefresh&&!workshopReview&&workshopIdle()&&!workshopBlocked(workshopReport)){
    await refreshWorkshopFiles();
-   return workshopDelay(7500)
+   return workshopDelay(workshopRefresh||!workshopNext?1200:3200)
  }
  const epoch=workshopEpoch;
  const probe=await api('workshopDisk');
  if(epoch!==workshopEpoch)return;
  if(!probe||workshopRun)return workshopDelay(5000);
+ if(workshopReview&&probe.disk&&workshopReviewDisk&&probe.disk!==workshopReviewDisk){
+   workshopReview=false;workshopNext=0
+ }
  if(!probe.running&&probe.release?.stamp&&probe.release.stamp!==state.release?.stamp&&workshopIdle()&&!coverTask){
    if(probe.release.version||!state.version){
      state.release=probe.release;state.version=probe.release.version;
@@ -176,9 +180,9 @@ async function watchWorkshop(){
     connectedForArt=true;
     if(prefs.clientAuto===true&&prefs.autoCovers!==false&&coverStats().missing&&!modal.open)planCovers()
  }else if(!probe.connected)connectedForArt=false;
- if(!probe.running&&!workshopReview&&probe.cleaned&&!workshopReport?.waiting){
+ if(!probe.running&&!probe.settling&&!workshopReview&&probe.cleaned&&!workshopReport?.waiting){
    workshopRefresh=true;
-   if(workshopIdle()&&!coverTask)await refreshWorkshopFiles();
+   if(workshopIdle())await refreshWorkshopFiles();
    return workshopDelay(3200)
  }
  if(workshopMode()==='off'){
@@ -186,6 +190,9 @@ async function watchWorkshop(){
    return workshopDelay(22000)
  }
  state.running=probe.running;
+ if(!probe.running&&!probe.steam&&!probe.settling&&probe.disk&&probe.disk!==state.workshopDisk&&!workshopReview){
+   await checkWorkshop('background');return
+ }
  if(probe.running||!probe.steam){
     const status=probe.running?'game':'offline';
     if(workshopReport?.status!==status){workshopAccept({status});workshopNext=0}
@@ -220,9 +227,9 @@ async function checkWorkshop(reason='check'){
         connectedForArt=true;
         if(prefs.clientAuto===true&&prefs.autoCovers!==false&&coverStats().missing&&!modal.open)planCovers()
      }
-     if(!workshopReview&&!r.waiting&&(r.changed||r.disk&&r.disk!==state.workshopDisk||r.newFiles)){
+     if(!workshopReview&&!workshopBlocked(r)&&(r.changed||r.disk&&r.disk!==state.workshopDisk||r.newFiles)){
         workshopRefresh=true;
-        if(workshopIdle()&&!coverTask)await refreshWorkshopFiles();
+        if(workshopIdle()&&!r.settling)await refreshWorkshopFiles();
         else delay=1400
      }
      const pendingLabel=[...workshopRows.values()].filter(workshopNeeds).map(i=>i.id).sort().join(',');
@@ -282,17 +289,21 @@ function rebaseWorkshop(result){
 }
 async function refreshWorkshopFiles(){
  if(workshopReading||workshopRun||!workshopRefresh||workshopReview)return;
- if(!workshopIdle()||coverTask||requests.size||workshopReport?.waiting)return;
+ // Cover queries operate on a snapshot. Slow artwork requests must not block new subscriptions.
+ if(!workshopIdle()||[...requests.values()].some(r=>r.op!=='covers'&&r.op!=='managerCheck')||workshopBlocked(workshopReport))return;
  workshopReading=true;
  try{
    const result=await job(uiT('正在刷新已更新的工坊 MOD…'),'workshopRefresh');
    if(result.status==='later'||result.status==='game'){workshopNext=0;workshopRefresh=false;return}
    if(result.status!=='ready'){
-     workshopReview=true;notify(uiT('有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。'),true);return
+     workshopReview=true;workshopReviewDisk=result.disk||'';notify(uiT('有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。'),true);return
    }
-   rebaseWorkshop(result);workshopRefresh=false;
+   const priorIds=new Set(M.map(m=>m.workshop).filter(Boolean));
+   const added=new Set(result.mods.map(m=>m.workshop).filter(id=>id&&!priorIds.has(id))).size;
+   rebaseWorkshop(result);workshopRefresh=false;workshopReviewDisk='';
    const n=workshopStats().updated;
-   if(result.indexMap.includes(-1))notify(uiT('Steam 已清理退订文件，其他 MOD 的顺序已保留。'),false,4600);
+   if(added)notify(uiF('已发现 {0} 个新工坊项目。可在未启用列表查看。',added),false,5000);
+   else if(result.indexMap.includes(-1))notify(uiT('Steam 已移除工坊文件，其他 MOD 的顺序已保留。'),false,4600);
    else if(n||result.changes?.pending)notify(n?uiF('Steam 已更新 {0} 个项目，已保留加载顺序。',n):uiT('已刷新工坊文件，加载顺序已保留。'),false,5200)
  }catch(e){
    workshopReview=true;

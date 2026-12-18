@@ -11,7 +11,7 @@
 | 头像与应用图标 | `src/logo.png`、`src/app.ico` |
 | 角色插画和表情 | `src/fierce.png`、`src/shy.png`、`src/plush.png` |
 | 书房封面和发版助手配图 | `src/sky.jpg`、`src/publisher/shelf.jpg` |
-| 界面预览中的相关美术 | `docs/images/` 中展示上述作品的部分 |
+| 界面预览中的相关美术 | `docs/images/`、`src/lib/Guide/` 中展示上述作品的部分 |
 
 以上声明同样适用于程序内嵌和发行包内的相应美术资源。公开展示、随源码提供和随官方程序分发，均不代表授予单独提取使用、改编、再发布、用作其他项目标识或商业使用这些作品的许可。另有书面授权或法律另有规定的除外。
 

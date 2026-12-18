@@ -2027,3 +2027,61 @@ Ctrl+Z 撤销	Ctrl+Z to undo	Ctrl+Z で元に戻す
 游戏分支不同。目标为{0}，本机为{1}。请先在 Steam 中确认分支。	Different game branches. The list uses {0}. Your game uses {1}. Check your branch in Steam.	ゲームのブランチが異なります。リストは{0}、この PC は{1}です。Steam でブランチを確認してください。
 一方未提供游戏分支，联机前请确认双方都是正式版或都是测试版。	One list has no branch information. Before playing together, check that both players use Stable or both use Beta.	片方にブランチの記載がありません。プレイする前に、お互いが正式版またはテスト版に揃っているか確認してください。
 已排在前置 MOD 后	Placed after required MODs	前提 MOD の後に配置しました
+开始管理	Getting started	基本操作
+先保存当前搭配	Save your setup first	まず現在の構成を保存
+在设置里核对游戏路径和 Steam 账号对应的配置。点顶部「新建」，保存你现在的搭配。	Check the game folder and Steam profile in Settings. Use New at the top to save your current setup.	設定でゲームの場所と Steam アカウントの設定ファイルを確認し、上部の「新規」で今の構成を保存します。
+中栏显示未启用的 MOD，右栏按加载顺序排列。退出游戏，打开 MOD 总开关，再点「应用更改」。	Disabled mods appear in the middle. The right column shows load order. Close the game, turn on the master switch and click Apply.	中央は無効な MOD、右側は読み込み順です。ゲームを終了し、MOD 全体を有効にしてから変更を適用します。
+F5 重新扫描。已应用的配置可从「备份与还原」找回。	F5 rescans. Backups let you restore a previously applied configuration.	F5 で再スキャン。以前の設定はバックアップから復元できます。
+拖动排序	Load order	読み込み順
+让前置 MOD 先加载	Load dependencies first	前提 MOD を先に読み込む
+按住行内文字或六点把手，上下拖到金色插入线处松开。拖到另一栏可以启用或停用。	Drag a name or six-dot grip. Release at the gold line. Drag between columns to enable or disable a mod.	名前または 6 点のハンドルをドラッグし、金色の線で離します。列をまたぐと有効・無効を切り替えられます。
+按住 Ctrl 多选，Shift 连选。也可以点右栏的「依赖排序」，检查结果后再应用。	Use Ctrl to pick multiple rows or Shift for a range. You can also sort by dependencies and review the order before applying.	Ctrl で複数選択、Shift で範囲選択。依存関係で並べ替えた後は、順番を確認してから適用します。
+Ctrl+Z 撤销，Ctrl+Y 重做。右栏序号表示加载顺序。	Ctrl+Z undoes and Ctrl+Y redoes. The numbers on the right show load order.	Ctrl+Z で元に戻し、Ctrl+Y でやり直します。右の番号が読み込み順です。
+单人和联机各存一套	Keep solo and co-op separate	ソロとマルチを分けて保存
+点「播放集」搜索名称、备注或 MOD ID。可以置顶常用搭配，或先创建副本再试新 MOD。	Open Playsets to search by name, note or mod ID. Pin favorites or make a copy before testing new mods.	プレイセットで名前、メモ、MOD ID を検索できます。よく使うものを固定し、新しい MOD は複製で試せます。
+先「对比」再「载入」。确认后再应用到游戏。换电脑前可用「备份全部」导出。	Compare before loading. Review the result, then apply it to the game. Back up all playsets before switching PCs.	比較してから読み込み、確認後にゲームへ適用します。PC を移す前に一括バックアップしておきましょう。
+Ctrl+S 保存播放集。保存时不会改写游戏当前配置。	Ctrl+S saves the playset. Game settings stay unchanged until you apply.	Ctrl+S で保存。適用するまでゲーム設定は変わりません。
+好友联机	Co-op	マルチプレイ
+把完整联机码发给好友	Share the full co-op code	完全な共有コードを送る
+点右上「复制联机码」，把 ST2- 开头的整串内容发给好友。聊天软件截断长消息时，可改发导出的 JSON。	Copy the entire ST2- code using the top-right button. If chat shortens the message, export and send the JSON file.	右上から ST2- で始まるコード全体をコピーします。長文が切れる場合は JSON を書き出して渡します。
+好友在主界面按 Ctrl+V，核对缺失项、版本和顺序。两边再做「联机前体检」，确认游戏分支相同。	Your friend can press Ctrl+V to compare missing mods, versions and order. Run the co-op check on both PCs and match game branches.	相手はメイン画面で Ctrl+V を押し、不足分、版、順番を比較します。両方で事前チェックを行い、ブランチも合わせます。
+短校验码只用来比对。联机码不含 MOD 文件和存档。	The short checksum is for comparison only. The code contains no mod files or saves.	短い照合コードは比較専用です。MOD 本体やセーブデータは送られません。
+兼容性	Compatibility	互換性
+先看分支，再查冲突	Check the game branch	まずブランチを確認
+点底栏的游戏版本查看正式版或测试版。红色版本提示表示明确不匹配，金色表示目标版本不同，需要核对。	Click the game version at the bottom to see Stable or Beta. Red version alerts indicate a mismatch. Gold means the author targeted a different version.	下部のバージョンで正式版かテスト版かを確認します。赤は明確な不一致、金は作者の対象バージョンとの違いです。
+本地和工坊的同一 MOD ID 会标红。只启用一份，再点「冲突检查」查看缺失前置和资源覆盖。	A matching ID in both local and Workshop folders is flagged in red. Enable one copy and inspect missing dependencies and file overlaps.	同一 ID がローカルとワークショップにあれば赤く表示されます。一方のみ有効にし、前提の不足やリソースの重複を調べます。
+作者没写兼容范围时，仍需进游戏验证。	If the author gives no version range, test in game.	対応範囲が不明な場合はゲーム内でも確認します。
+工坊操作	Workshop	ワークショップ
+右键直达订阅作品	Open an item from its row	右クリックで作品を開く
+右键订阅的 MOD，选择「打开创意工坊」。选中后按 Shift+W 也能打开。单击切换封面，Esc 回到书房。	Right-click a subscribed mod and open its Workshop page, or select it and press Shift+W. Click a row for its cover. Esc restores the reading room.	購読中の MOD を右クリックして作品ページを開きます。選択して Shift+W でも開けます。クリックで表紙、Esc で書斎に戻ります。
+Steam 负责下载订阅更新，管理器读取状态并刷新列表。若 Windows 提示权限受限，先退出并将管理器移到普通目录。	Steam downloads updates and the manager refreshes the list. If Windows reports restricted permissions, close the manager and move it to a normal folder.	ダウンロードは Steam が行い、一覧は自動更新されます。権限の警告が出たら閉じて通常のフォルダーへ移してください。
+退订前先保存播放集。Steam 可能稍后才清理磁盘文件。	Save a playset before unsubscribing. Steam may remove files later.	購読解除前に構成を保存します。ファイルの削除には時間がかかる場合があります。
+作者上传	Publishing	作品の投稿
+新建作品或更新原条目	Publish or update your work	新規投稿と既存作品の更新
+点「上传 / 更新」。新作品默认仅自己可见。更新时选原作品并核对工坊编号，保留原订阅关系。	Open Upload / Update. New items start private. For an update, check the existing Workshop ID to keep subscribers on the same item.	新規投稿は初期設定で非公開です。更新時は既存の作品と ID を確認すると、購読を維持できます。
+选择自己的分发目录或 ZIP。展开清单，检查封面、可见性和更新说明。不要放入桌面程序、快捷方式或私密文件。	Choose your distribution folder or ZIP. Review the file list, cover, visibility and notes. Leave out desktop programs, shortcuts and private files.	配布フォルダーか ZIP を選び、内容、表紙、公開範囲、更新内容を確認します。実行ファイルや個人情報は含めないでください。
+Steam 接收后，在「提交记录与审核」里查询游戏审核结果。	After Steam accepts the submission, check the game review in submission history.	Steam への送信後は、投稿履歴からゲーム側の審査結果を確認します。
+操作图解	Illustrated guide	操作ガイド
+上一页	Previous	前へ
+下一页	Next	次へ
+点击放大示例	Click to enlarge example	クリックで例を拡大
+由 Steam 创意工坊更新	Updated by Steam Workshop	Steam ワークショップが更新します
+工坊上传包已保护	Workshop package protected	投稿パッケージを保護中
+请在独立目录运行管理器后再更新。	Run the manager in a separate folder to update.	単独のフォルダーから起動して更新してください。
+此副本位于订阅目录，Steam 会在作者更新工坊作品后同步文件。要单独更新，请先将管理器复制到普通文件夹。	Steam manages this subscribed copy. To update independently, copy the manager to a normal folder first.	このコピーは Steam が管理しています。単独で更新するには通常のフォルダーにコピーしてください。
+此副本与工坊清单放在一起。为避免版本和上传文件不一致，请从游戏根目录或普通文件夹打开管理器进行本体更新。	This copy sits next to a Workshop manifest. To keep the submitted version consistent, run updates from a separate folder or the game root.	このコピーは投稿用ファイルと同じ場所にあります。版の不一致を防ぐため、ゲーム直下か通常のフォルダーから本体を更新してください。
+此电脑缺少 Microsoft Edge WebView2。现在运行微软安装助手吗？需要联网，安装完成后请重新打开管理器。	Microsoft Edge WebView2 is missing. Run the Microsoft installer now? Internet is required. Reopen the manager after installation.	Microsoft Edge WebView2 がありません。マイクロソフトのインストーラーを起動しますか？ネット接続が必要です。インストール後に管理ツールを再度開いてください。
+正在核对本机订阅文件…	Checking installed Workshop files…	購読ファイルを照合中…
+本机文件总大小与 Steam 记录不一致。可能有额外文件、缺失文件或未完成的下载。请先检查目录并等待同步。	The installed size differs from Steam’s record. Check for extra or missing files and wait for downloads to finish.	ローカルの合計サイズが Steam の記録と異なります。ファイルの過不足を確認し、同期が終わるまでお待ちください。
+未找到当前版本的 Steam 安装记录。请等待 Steam 完成下载后重新扫描。	No matching Steam installation record. Wait for downloads to finish and rescan.	Steam のインストール記録がありません。ダウンロード後に再スキャンしてください。
+目录包含链接、文件过多或体积过大，已停止核对。	Check stopped due to a link, too many files or excessive size.	リンク、ファイル数またはサイズの制限により照合を中止しました。
+查看上次提交的审核结果	Check previous submission	前回の投稿の審査結果
+本机订阅文件核对	Installed Workshop files	購読ファイルの照合
+本机	Local	ローカル
+本机文件与提交记录分开核对。此次未发送文件内容或路径。	Installed files and submission receipts are checked separately. No file contents or paths were sent.	インストール済みファイルと投稿記録は別々に照合します。ファイルの中身やパスは送信されていません。
+不会上传桌面程序	Desktop programs excluded	デスクトップアプリは除外されます
+分发目录里包含 EXE。Mega Crit 的工坊规则限制原生可执行程序，本次已排除。请核对实际文件清单，再决定是否提交其余内容。	This folder contains an EXE. Mega Crit restricts native executables on the Workshop, so it was excluded. Review the remaining files before continuing.	フォルダー内に EXE があります。Mega Crit の規則に従い、実行ファイルを除外しました。残りの内容を確認してください。
+核对其余文件	Review other files	残りのファイルを確認
+查询本版游戏审核	Check game review status	ゲーム側の審査結果
+已发现 {0} 个新工坊项目。可在未启用列表查看。	Found {0} new Workshop item(s). See the disabled list.	新しいワークショップアイテムが {0} 件見つかりました。無効リストをご確認ください。
+Steam 已移除工坊文件，其他 MOD 的顺序已保留。	Steam removed Workshop files. The order of the remaining mods was preserved.	Steam がワークショップのファイルを削除しました。ほかの MOD の順序は維持されています。

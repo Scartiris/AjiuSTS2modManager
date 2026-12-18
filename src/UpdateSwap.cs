@@ -18,7 +18,7 @@ static class UpdateSwap {
     static bool IsNonce(string value){return value!=null&&Regex.IsMatch(value,@"\A[0-9a-f]{32}\z");}
     static string StageRoot(string program){return Path.Combine(Path.GetDirectoryName(program),".SpireModDesk");}
     static string Stage(string program,string id){return Path.Combine(StageRoot(program),Prefix+id);}
-    static string CurrentPath(){return Path.GetFullPath(Assembly.GetExecutingAssembly().Location);}
+    static string CurrentPath(){return Path.GetFullPath(ExecutionSafety.ProgramPath);}
     static Process Run(string path,string args){
         return Process.Start(new ProcessStartInfo{FileName=path,Arguments=args,WorkingDirectory=Path.GetDirectoryName(path),UseShellExecute=false,CreateNoWindow=true});
     }

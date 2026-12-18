@@ -11,11 +11,20 @@ using Map=System.Collections.Generic.Dictionary<string,object>;
 
 sealed class UpdatePrefs {
     public string ticket="",folder="",mode="notify",lastCheck="",skip="",highest="",highestHash="",failed="";
+    public string highestProduct=UpdateFormat.Product;
     public bool disabled;
 }
 
 sealed class ManagerUpdate {
     internal readonly string Program,Current,Home;
+    internal readonly string ManagedBy;
+    internal static string OwnerOf(string program){
+        string dir=Path.GetDirectoryName(Path.GetFullPath(program)).TrimEnd('\\');
+        if(System.Text.RegularExpressions.Regex.IsMatch(dir,@"(?i)\\workshop\\content\\2868840\\[0-9]{1,20}(?:\\|$)"))return "steam";
+        if(System.Text.RegularExpressions.Regex.IsMatch(dir,@"(?i)\\mods\\SpireModDesk(?:\\|$)")||
+           File.Exists(Path.Combine(dir,"SpireModDesk.json")))return "author";
+        return "";
+    }
     readonly string prefsPath,cachePath,readyPath,queuePath,noticePath;
     UpdatePrefs prefs;
     UpdateTicket ticket;
@@ -28,11 +37,14 @@ sealed class ManagerUpdate {
     public Action<string,int,int> Progress=delegate{};
     internal ManagerUpdate(string program,string clientHome){
         Program=Path.GetFullPath(program);
+        ManagedBy=OwnerOf(Program);
         Current=Assembly.GetExecutingAssembly().GetName().Version.ToString(3);
         Home=Storage(Program,clientHome);
         prefsPath=Path.Combine(Home,"settings.json");cachePath=Path.Combine(Home,"download.bin");
         readyPath=Path.Combine(Home,"release.json");queuePath=Path.Combine(Home,"on-start.txt");noticePath=Path.Combine(Home,"notice.txt");
         prefs=new UpdatePrefs();
+        // Workshop installations and an author's prepared submission must remain immutable.
+        if(ManagedBy!=""){prefs.disabled=true;prefs.mode="manual";return;}
         try{
             UpdateFormat.CheckParents(Home);
             if(File.Exists(prefsPath))prefs=UpdateFormat.Json().Deserialize<UpdatePrefs>(UpdateFormat.Utf8.GetString(UpdateFormat.FileData(prefsPath,32768)))??new UpdatePrefs();
@@ -49,6 +61,13 @@ sealed class ManagerUpdate {
                     ticket=UpdateFormat.ReadTicket(bytes);
                     prefs.ticket=UpdateFormat.Code(bytes);Save();
                 }
+#if FULL_DESKTOP
+                else{
+                    var bytes=Entry.Resource("DefaultChannel.txt");
+                    ticket=UpdateFormat.ReadTicket(bytes);
+                    prefs.ticket=UpdateFormat.Code(bytes);Save();
+                }
+#endif
             }
         }catch(Exception e){
             prefs=new UpdatePrefs{disabled=true};ticket=null;
@@ -120,7 +139,8 @@ sealed class ManagerUpdate {
     internal void Acknowledge(){notice="";DeleteKnown(noticePath);}
     bool Allowed(UpdateRelease r){
         return !UpdateFormat.IsVersion(prefs.highest)||UpdateFormat.Newer(r.version,prefs.highest)||
-          (r.version==prefs.highest&&r.sha256==prefs.highestHash);
+          (r.version==prefs.highest&&(r.sha256==prefs.highestHash||
+             (prefs.highestProduct!=r.product&&r.product==UpdateFormat.ClientProduct&&r.version==Current&&r.sha256==CurrentHash())));
     }
     internal bool Available{get{return found!=null&&UpdateFormat.Newer(found.version,Current);}}
     internal bool DeltaAvailable{
@@ -128,7 +148,7 @@ sealed class ManagerUpdate {
     }
     internal object Status(){
         bool available=Available;
-        return new {current=Current,connected=Connected,mode=prefs.mode,source=ticket==null?prefs.folder:ticket.source,
+        return new {current=Current,managedBy=ManagedBy,connected=Connected,mode=prefs.mode,source=ticket==null?prefs.folder:ticket.source,
             mirror=ticket==null?"":ticket.mirror,local=ticket==null&&Connected,used=primary==null?"":primary.Address,
             last=prefs.lastCheck,error=error,notice=notice,available=available,ignored=available&&prefs.skip==found.version,
             version=found==null?"":found.version,notes=found==null?"":found.notes,date=found==null?"":found.date,
@@ -153,13 +173,13 @@ sealed class ManagerUpdate {
         if(String.IsNullOrEmpty(id)||id!=proposedId)throw new InvalidOperationException("请重新核对更新源。");
         var t=proposedTicket!=""?UpdateFormat.ReadTicket(UpdateFormat.TicketBytes(proposedTicket)):null;
         var previous=prefs;
-        prefs=new UpdatePrefs{folder=proposedFolder,ticket=proposedTicket,mode=previous.mode,highest=previous.highest,highestHash=previous.highestHash,failed=previous.failed};
+        prefs=new UpdatePrefs{folder=proposedFolder,ticket=proposedTicket,mode=previous.mode,highest=previous.highest,highestHash=previous.highestHash,highestProduct=previous.highestProduct,failed=previous.failed};
         try{Save();}catch{prefs=previous;throw;}
         proposedId="";ticket=t;ClearCache();ClearSearch();error="";return Status();
     }
     internal object Disconnect(){
         var previous=prefs;
-        prefs=new UpdatePrefs{disabled=true,mode=previous.mode,highest=previous.highest,highestHash=previous.highestHash,failed=previous.failed};
+        prefs=new UpdatePrefs{disabled=true,mode=previous.mode,highest=previous.highest,highestHash=previous.highestHash,highestProduct=previous.highestProduct,failed=previous.failed};
         try{Save();}catch{prefs=previous;throw;}
         proposedId="";ticket=null;ClearCache();ClearSearch();error="";return Status();
     }
@@ -211,7 +231,7 @@ sealed class ManagerUpdate {
             foundSources.AddRange(valid.Where(x=>x.Item2.version==modelBest.version&&x.Item2.fullSha256==modelBest.fullSha256).Select(x=>x.Item1));
             primary=best.Item1;found=modelBest;signed=best.Item3;
             error="";prefs.lastCheck=DateTime.Now.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture);
-            prefs.highest=found.version;prefs.highestHash=found.sha256;
+            prefs.highest=found.version;prefs.highestHash=found.sha256;prefs.highestProduct=found.product;
             if(prefs.skip!=found.version)prefs.skip="";
             if(prefs.failed!=found.version)prefs.failed="";
             Save();
@@ -278,6 +298,7 @@ sealed class ManagerUpdate {
         UpdateFormat.CheckNewFile(cachePath,r);return true;
     }
     internal void Install(){
+        if(ManagedBy!="")throw new InvalidOperationException("请在独立目录运行管理器后再更新。");
         if(!Ready())throw new InvalidDataException("已下载的更新未通过复核，请重新下载。");
         // Disarm before handoff. A failed new launch must never trigger a retry loop.
         ForgetQueue();prefs.failed=found.version;Save();
@@ -286,6 +307,7 @@ sealed class ManagerUpdate {
     internal void Fail(string reason){error=reason;ForgetQueue();}
     internal bool ShouldAutoStart(){return Scheduled&&prefs.failed!=found.version&&prefs.skip!=found.version;}
     internal object SyncAction(string op,Map a,CancellationToken ct){
+        if(ManagedBy!=""&&op!="managerStatus")throw new InvalidOperationException("请在独立目录运行管理器后再更新。");
         string value=a!=null&&a.ContainsKey("value")?a["value"] as string:"";
         switch(op){
           case "managerStatus":return Status();

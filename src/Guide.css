@@ -1,0 +1,26 @@
+#modal.folio{width:min(1130px,95vw);max-width:96vw;max-height:94vh}
+#modal.folio .modalBody{padding:16px 22px 22px}
+#modal .folioTabs{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:19px}
+#modal .folioTab{font-size:13px;height:34px;padding:0 12px;border-radius:8px;border:1px solid transparent;background:transparent;color:#d7c8bd;gap:6px}
+#modal .folioTab[aria-pressed=true],#modal .folioTab:hover{color:var(--gold);background:#57373177;border-color:#97634499}
+#modal .folioSpread{display:grid;grid-template-columns:minmax(0,1.78fr) minmax(265px,1fr);align-items:center;gap:25px}
+#modal .folioSpread article{padding-right:4px;line-height:1.74;font-size:14px;white-space:normal;overflow-wrap:anywhere;color:#e6dbd6}
+#modal .folioSpread small{color:var(--gold);font:bold 12px Georgia,serif;letter-spacing:1.8px}
+#modal .folioSpread h3{margin:4px 0 14px;line-height:1.35;color:#fff2de;font-size:22px;white-space:normal}
+#modal .folioHint{color:#e6be88;border-top:1px solid var(--edge);margin-top:16px;padding-top:12px;font-size:13px}
+#modal .folioImage{display:block;width:100%;height:auto;object-fit:contain}
+#modal .folioArt,#modal .folioZoom{display:block;position:relative;height:auto;width:100%;padding:0;cursor:zoom-in;overflow:hidden;border:1px solid #97634499;border-radius:12px;background:#151114}
+#modal .folioArt:hover{border-color:var(--gold)}
+#modal .folioArt span{display:flex;align-items:center;justify-content:center;gap:6px;padding:8px;font-size:12px;background:#302326;color:var(--gold)}
+#modal.folio.magnified{width:96vw;max-height:97vh}
+#modal.folio.magnified .modalBody{padding:4px}
+#modal .folioZoom{cursor:zoom-out;border:0;border-radius:5px}
+#modal .folioZoom img{max-height:calc(96vh - 146px)}
+@media(max-width:1050px),(max-height:700px){
+ #modal .folioSpread{grid-template-columns:1.38fr 1fr;gap:18px}
+ #modal .folioSpread article{font-size:13px;line-height:1.6}
+ #modal .folioSpread h3{font-size:18px;margin-bottom:6px}
+ #modal .folioTab{font-size:12px;padding:0 8px;height:29px}
+ #modal .folioTabs{margin-bottom:10px}
+ #modal.folio .modalBody{padding:12px 18px}
+}

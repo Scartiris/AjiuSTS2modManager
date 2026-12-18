@@ -91,7 +91,7 @@ sealed class UpdateSource {
             req.AutomaticDecompression=DecompressionMethods.None;
             req.CachePolicy=new System.Net.Cache.RequestCachePolicy(System.Net.Cache.RequestCacheLevel.NoCacheNoStore);
             using(var cancel=ct.Register(req.Abort))
-            using(var timer=new Timer(s=>req.Abort(),null,progress==null?12000:150000,Timeout.Infinite))
+            using(var timer=new Timer(s=>req.Abort(),null,progress==null?12000:Math.Min(1800000,150000+(limit/65536)*1000),Timeout.Infinite))
             try{
                 using(var res=(HttpWebResponse)req.GetResponse()){
                     int status=(int)res.StatusCode;

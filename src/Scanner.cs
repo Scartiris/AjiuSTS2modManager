@@ -54,7 +54,7 @@ internal static class Scanner
         "mod_image", "workshop_preview", "mod_preview", "preview", "thumbnail", "cover", "mod_icon", "icon"
     };
 
-    public static List<ModItem> Scan(string gameDir, List<string> workshops, List<string> warnings)
+    public static List<ModItem> Scan(string gameDir, List<string> workshops, List<string> warnings, ISet<string> pending=null)
     {
         var list = new List<ModItem>();
         var visited = new HashSet<string>(Names);
@@ -69,8 +69,10 @@ internal static class Scanner
             {
                 var dir = new DirectoryInfo(root);
                 if (!ReadableRoot(dir, warnings)) continue;
+                var incomplete=SteamWorkshopCache.PendingIds(root);
                 foreach (var item in dir.GetDirectories().OrderBy(x => x.Name, Names))
                 {
+                    if(incomplete.Contains(item.Name)||pending!=null&&pending.Contains(item.Name))continue;
                     ulong number;
                     if (UInt64.TryParse(item.Name, NumberStyles.None, CultureInfo.InvariantCulture, out number) && number > 0)
                         Walk(item, item.Name, 0, json, visited, list, warnings);

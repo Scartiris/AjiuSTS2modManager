@@ -8,7 +8,14 @@ using System.Threading.Tasks;
 // Optional integration with the official GitHub CLI. No credentials are requested or stored here.
 // The author approves the exact target and assets in a native dialog. It always creates a draft.
 static class GitDraft {
-    static string Binary {get{return Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"GitHub CLI","gh.exe");}}
+    static string Binary {
+        get{
+            var global=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles),"GitHub CLI");
+            var user=Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData),"Programs","GitHub CLI");
+            return new[]{Path.Combine(global,"gh.exe"),Path.Combine(global,"bin","gh.exe"),Path.Combine(user,"bin","gh.exe"),Path.Combine(user,"gh.exe")}
+                .FirstOrDefault(f=>Path.IsPathRooted(f)&&File.Exists(f))??"";
+        }
+    }
     internal static bool Available{get{return File.Exists(Binary);}}
     static string Quote(string arg){
         if(String.IsNullOrEmpty(arg)||arg.Any(Char.IsControl)||arg.Contains("\"")||arg.EndsWith("\\"))

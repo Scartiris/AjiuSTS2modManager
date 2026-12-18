@@ -25,7 +25,7 @@ static class Entry {
     static ManagerUpdate updates;
     internal static ManagerUpdate Updates{
         get{
-            if(updates==null)updates=new ManagerUpdate(Assembly.GetExecutingAssembly().Location,Home);
+            if(updates==null)updates=new ManagerUpdate(ExecutionSafety.ProgramPath,Home);
             return updates;
         }
     }
@@ -42,6 +42,7 @@ static class Entry {
         using(var data=new MemoryStream()){stream.CopyTo(data);return data.ToArray();}
     }
     public static string Asset(string name){return System.Text.Encoding.UTF8.GetString(Resource(name));}
+#if !FULL_DESKTOP
     static readonly Dictionary<string,Assembly> WebComponents=new Dictionary<string,Assembly>(StringComparer.OrdinalIgnoreCase);
     static Assembly Resolve(object sender, ResolveEventArgs e){
         string n=new AssemblyName(e.Name).Name;
@@ -56,12 +57,20 @@ static class Entry {
         }
         return null;
     }
+#endif
     static string activeLoader;
     public static string Lib {get{return activeLoader??Path.Combine(Home,"Runtime",StartupStorage.WebVersion);}}
     [STAThread]
     public static void Main(string[] args){
+#if FULL_DESKTOP
+        Application.SetHighDpiMode(HighDpiMode.PerMonitorV2);
+#endif
         if(LocationDialog.StopIfBlocked(args))return;
+#if !FULL_DESKTOP
         AppDomain.CurrentDomain.AssemblyResolve+=Resolve;
+#else
+        System.Text.Encoding.RegisterProvider(System.Text.CodePagesEncodingProvider.Instance);
+#endif
         StartupAudit.Begin(args);
         UpdateSource.UseModernTls();
         try{
@@ -138,6 +147,9 @@ partial class DeskWindow:Form {
         if(op=="managerCancel"){if(updateCancel!=null)updateCancel.Cancel();Reply(id,true,null);return;}
         if(updateBusy){Reply(id,null,"管理器更新正在进行，请稍候。");return;}
         var updates=Entry.Updates;
+        if(updates.ManagedBy!=""&&op!="managerStatus"&&op!="managerNoted"){
+            Reply(id,null,"请在独立目录运行管理器后再更新。");return;
+        }
         if(op=="managerFolder"){
             using(var picker=new FolderBrowserDialog{Description=UiLanguage.T("请选择发版文件所在的本地或同步盘目录。"),ShowNewFolderButton=false}){
                 if(picker.ShowDialog(this)!=DialogResult.OK){Reply(id,null,null);return;}
@@ -199,7 +211,7 @@ partial class DeskWindow:Form {
             if(IsDisposed||!IsHandleCreated)return;
             BeginInvoke(new Action(()=>Reply("progress",s,null)));
         };
-        FormClosed+=delegate{if(endSubscriptionWatch!=null)endSubscriptionWatch.Cancel();if(updateCancel!=null)updateCancel.Cancel();desk.CloseStudio();};
+        FormClosed+=delegate{if(endSubscriptionWatch!=null)endSubscriptionWatch.Cancel();if(updateCancel!=null)updateCancel.Cancel();desk.CloseWorkshop();desk.CloseStudio();};
         FormClosing+=delegate(object s,FormClosingEventArgs e){
             if(handoff||e.CloseReason!=CloseReason.UserClosing)return;
             if(busy){e.Cancel=true;return;}
@@ -225,8 +237,8 @@ partial class DeskWindow:Form {
             bool initial=true;
             core.NavigationStarting+=(s,e)=>{e.Cancel=!initial;initial=false;};
             core.WebMessageReceived+=Message;
-            var html=Entry.Asset("ui.html").Replace("Mod Manager v1.0","Mod Manager "+Entry.DisplayVersion).Replace("@css",Entry.Asset("style.css")+"\n"+Entry.Asset("Theme.css")+"\n"+Entry.Asset("ManagerUpdate.css")+"\n"+Entry.Asset("WorkshopSync.css")+"\n"+Entry.Asset("ModDesk.css"))
-                .Replace("@script","'use strict';\nconst DESK_LOCALE='"+UiLanguage.Current+"', MANAGER_VERSION='"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3)+"', DESK_WORDS="+Json().Serialize(Entry.Asset("locales.tsv"))+";\n"+Entry.Asset("Language.js")+"\n"+Entry.Asset("app.js")+"\n"+Entry.Asset("Profiles.js")+"\n"+Entry.Asset("Tools.js")+"\n"+Entry.Asset("Workspace.js")+"\n"+Entry.Asset("Creator.js")+"\n"+Entry.Asset("Advanced.js")+"\n"+Entry.Asset("Gallery.js")+"\n"+Entry.Asset("Coop.js")+"\n"+Entry.Asset("Duplicates.js")+"\n"+Entry.Asset("ManagerUpdate.js")+"\n"+Entry.Asset("StartupAudit.js")+"\n"+Entry.Asset("WorkshopSync.js")+"\n"+Entry.Asset("Compatibility.js")+"\n"+Entry.Asset("ModDrag.js")+"\nboot();");
+            var html=Entry.Asset("ui.html").Replace("Mod Manager v1.0","Mod Manager "+Entry.DisplayVersion).Replace("@css",Entry.Asset("style.css")+"\n"+Entry.Asset("Theme.css")+"\n"+Entry.Asset("ManagerUpdate.css")+"\n"+Entry.Asset("WorkshopSync.css")+"\n"+Entry.Asset("ModDesk.css")+"\n"+Entry.Asset("Guide.css"))
+                .Replace("@script","'use strict';\nconst DESK_LOCALE='"+UiLanguage.Current+"', MANAGER_VERSION='"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3)+"', DESK_WORDS="+Json().Serialize(Entry.Asset("locales.tsv"))+";\n"+Entry.Asset("Language.js")+"\n"+Entry.Asset("app.js")+"\n"+Entry.Asset("Profiles.js")+"\n"+Entry.Asset("Tools.js")+"\n"+Entry.Asset("Workspace.js")+"\n"+Entry.Asset("Creator.js")+"\n"+Entry.Asset("Advanced.js")+"\n"+Entry.Asset("Gallery.js")+"\n"+Entry.Asset("Coop.js")+"\n"+Entry.Asset("Duplicates.js")+"\n"+Entry.Asset("ManagerUpdate.js")+"\n"+Entry.Asset("StartupAudit.js")+"\n"+Entry.Asset("WorkshopSync.js")+"\n"+Entry.Asset("Compatibility.js")+"\n"+Entry.Asset("ModDrag.js")+"\n"+Entry.Asset("Guide.js")+"\nboot();");
             const string local="https://assets.spire.invalid/";
             var images=new Dictionary<string,byte[]>(StringComparer.Ordinal);
             foreach(var res in new[]{"sky.jpg","logo.png","plush.png","shy.png","fierce.png"}){
@@ -234,10 +246,17 @@ partial class DeskWindow:Form {
                 string type=res.EndsWith("jpg")?"jpeg":"png";
                 html=html.Replace("data:image/"+type+";base64,@"+Path.GetFileNameWithoutExtension(res),local+res);
             }
+            var guide=Assembly.GetExecutingAssembly().GetManifestResourceNames()
+                .Where(n=>n.StartsWith("guide-",StringComparison.Ordinal)&&n.EndsWith(".png",StringComparison.Ordinal))
+                .ToDictionary(n=>local+n,n=>n,StringComparer.Ordinal);
             core.AddWebResourceRequestedFilter(local+"*",CoreWebView2WebResourceContext.All);
             core.WebResourceRequested+=(s,e)=>{
                 byte[] image;
-                if(images.TryGetValue(e.Request.Uri,out image)){
+                string shot;
+                if(guide.TryGetValue(e.Request.Uri,out shot)){
+                    var stream=Assembly.GetExecutingAssembly().GetManifestResourceStream(shot);
+                    e.Response=env.CreateWebResourceResponse(stream,200,"OK","Content-Type: image/png\r\nCache-Control: no-store");
+                }else if(images.TryGetValue(e.Request.Uri,out image)){
                     string type=e.Request.Uri.EndsWith("jpg")?"image/jpeg":"image/png";
                     e.Response=env.CreateWebResourceResponse(new MemoryStream(image,false),200,"OK","Content-Type: "+type+"\r\nCache-Control: no-store");
                 }else e.Response=env.CreateWebResourceResponse(null,404,"Not Found","");
@@ -247,10 +266,38 @@ partial class DeskWindow:Form {
             core.NavigateToString(html);
         }catch(Exception ex){
             if(UpdateSwap.HealthId!=""){Close();return;}
+#if WEBVIEW_INSTALLER
+            if(!StartupAudit.LocalOnly&&OfferRuntime(ex)){Close();return;}
+#endif
             MessageBox.Show(this,BrowserStartup.Explain(ex,UiLanguage.T),Text);
             Close();
         }
     }
+#if WEBVIEW_INSTALLER
+    bool OfferRuntime(Exception error){
+        for(Exception e=error;e!=null;e=e.InnerException){
+            if(!(e is WebView2RuntimeNotFoundException))continue;
+            if(MessageBox.Show(this,UiLanguage.T("此电脑缺少 Microsoft Edge WebView2。现在运行微软安装助手吗？需要联网，安装完成后请重新打开管理器。"),
+                 Text,MessageBoxButtons.YesNo,MessageBoxIcon.Information,MessageBoxDefaultButton.Button2)!=DialogResult.Yes)return true;
+            try{
+                var setup=Entry.Resource("MicrosoftEdgeWebview2Setup.exe");
+                string folder=Path.Combine(Entry.Home,"Runtime","WebViewSetup");
+                UpdateFormat.CheckParents(folder);Directory.CreateDirectory(folder);
+                string target=Path.Combine(folder,"MicrosoftEdgeWebview2Setup.exe");
+                if(!File.Exists(target))UpdateFormat.CreateFile(target,setup);
+                using(var read=File.OpenRead(target)){
+                    if(!UpdateFormat.FileData(target,setup.Length).SequenceEqual(setup)||
+                       UpdateFormat.Hex(setup)!="aa0d34bc63ae42c4f6164c2ee6ecfdf573004a2d073234ef23394a8d8ada2577")
+                        throw new InvalidDataException();
+                    using(var p=System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo{
+                        FileName=target,WorkingDirectory=folder,UseShellExecute=true
+                    }))return p!=null;
+                }
+            }catch{return false;}
+        }
+        return false;
+    }
+#endif
     void FitWindow(){
         if(view.CoreWebView2==null||view.Width<200||view.Height<200||WindowState==FormWindowState.Minimized)return;
         using(var g=view.CreateGraphics()){
@@ -279,7 +326,14 @@ partial class DeskWindow:Form {
             StartupAudit.Check(op);
             if(op=="workshopCheck"||op=="workshopStop"||op=="workshopDisk"){await WorkshopMessage(id,op,a);return;}
             if(op.StartsWith("manager",StringComparison.Ordinal)){await UpdateMessage(id,op,a);return;}
-            if(op=="license"){Reply(id,Entry.Asset("THIRD-PARTY.txt"),null);return;}
+            if(op=="license"){
+                var terms=Entry.Asset("THIRD-PARTY.txt");
+#if FULL_DESKTOP
+                terms+="\n\nMicrosoft .NET\n"+Entry.Asset("Core-LICENSE.TXT")+"\n"+Entry.Asset("Core-THIRD-PARTY-NOTICES.TXT")+
+                       "\n\nMicrosoft Windows Desktop\n"+Entry.Asset("Desktop-LICENSE");
+#endif
+                Reply(id,terms,null);return;
+            }
             if(op=="language"){Reply(id,UiLanguage.Save((string)a["code"]),null);return;}
             if(op=="dirty"){changed=(bool)a["value"];return;}
             if(op=="covers"){

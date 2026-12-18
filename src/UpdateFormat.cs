@@ -21,13 +21,22 @@ sealed class UpdateRelease {
     public string product="",version="",date="",notes="";
     public string sha256="",fullSha256="",fromVersion="",fromSha256="",patchSha256="";
     public int size=0,fullSize=0,patchSize=0;
-    internal string FullName {get{return "SpireModDesk-"+version+".zip";}}
-    internal string PatchName {get{return "SpireModDesk-"+version+"-from-"+fromVersion+".spdelta";}}
+    internal bool IsDesktop {get{return product==UpdateFormat.DesktopProduct;}}
+    internal string BaseName {get{return (IsDesktop?"SpireModDesk-Desktop-":"SpireModDesk-")+version;}}
+    internal string FullName {get{return BaseName+".zip";}}
+    internal string PatchName {get{return BaseName+"-from-"+fromVersion+".spdelta";}}
 }
 static class UpdateFormat {
-    internal const int MaxFeed=65536,MaxTicket=8192,MaxApp=48*1024*1024,MaxArchive=MaxApp+65536;
+    internal const int MaxFeed=65536,MaxTicket=8192,MaxApp=128*1024*1024,MaxArchive=MaxApp+131072;
     internal const string Product="SpireModDesk.windows-x64/1",AppName="阿九的尖塔Mod管理器";
-    internal const string Manifest="SpireModDesk.latest.json",TicketName="SpireModDesk.channel",Prefix="SMD1-";
+    internal const string LegacyManifest="SpireModDesk.latest.json",DesktopManifest="SpireModDesk.desktop.json";
+    internal const string DesktopProduct="SpireModDesk.desktop-x64/1";
+#if FULL_DESKTOP
+    internal const string Manifest=DesktopManifest,ClientProduct=DesktopProduct;
+#else
+    internal const string Manifest=LegacyManifest,ClientProduct=Product;
+#endif
+    internal const string TicketName="SpireModDesk.channel",Prefix="SMD1-";
     internal const string SignTicket="SpireModDesk/update-source/v1\n",SignRelease="SpireModDesk/windows-release/v1\n";
     internal static readonly UTF8Encoding Utf8=new UTF8Encoding(false,true);
     internal static string LoadPublic(){
@@ -61,10 +70,13 @@ static class UpdateFormat {
         }
         catch(Exception){throw new InvalidDataException("阿九的更新签名未通过验证，已停止。");}
     }
-    internal static UpdateRelease ReadRelease(byte[] raw){
+    internal static UpdateRelease ReadRelease(byte[] raw){return ReadFor(raw,ClientProduct);}
+    internal static UpdateRelease ReadFor(byte[] raw,string expectedProduct){
         var r=Verify<UpdateRelease>(raw,SignRelease,MaxFeed);
         DateTime dt;
-        if(r==null||r.product!=Product||!IsVersion(r.version)||!IsDigest(r.sha256)||!IsDigest(r.fullSha256)||
+        if(r==null||r.product!=expectedProduct||(r.product!=Product&&r.product!=DesktopProduct)||
+           (!r.IsDesktop&&(r.size>48*1024*1024||r.fullSize>48*1024*1024+65536))||
+           !IsVersion(r.version)||!IsDigest(r.sha256)||!IsDigest(r.fullSha256)||
            r.size<65536||r.size>MaxApp||r.fullSize<64||r.fullSize>MaxArchive||r.notes==null||r.notes.Length>4000||
            !DateTime.TryParseExact(r.date,"yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture,System.Globalization.DateTimeStyles.None,out dt)||
            r.notes.Any(c=>Char.IsControl(c)&&c!='\n'&&c!='\r'&&c!='\t')||
@@ -76,7 +88,8 @@ static class UpdateFormat {
     internal static string NormalizeSource(string input){
         string s=(input??"").Trim().TrimEnd('/');
         if(s=="")return "";
-        if(s.EndsWith("/"+Manifest,StringComparison.Ordinal))s=s.Substring(0,s.Length-Manifest.Length-1).TrimEnd('/');
+        foreach(string manifest in new[]{LegacyManifest,DesktopManifest})
+            if(s.EndsWith("/"+manifest,StringComparison.Ordinal))s=s.Substring(0,s.Length-manifest.Length-1).TrimEnd('/');
         Uri uri;
         if(s.Length>480||s.Contains("\\")||s.Any(Char.IsControl)||s.Contains("?")||s.Contains("#")||s.Contains("@")||
            !Uri.TryCreate(s,UriKind.Absolute,out uri)||uri.Scheme!="https"||!uri.IsDefaultPort||uri.HostNameType!=UriHostNameType.Dns||
@@ -143,18 +156,81 @@ static class UpdateFormat {
             }else File.Move(tmp,dest);
         }finally{try{File.Delete(tmp);}catch{}}
     }
-    // Check the file identity without loading assemblies or running code from a selected file.
-    internal static string BinaryVersion(string path){
+    // A self-contained .NET apphost is a native PE. Its assembly lives in the bundle.
+    // Inspect the PE and bundle as data only. A signed release and SHA-256 are checked separately.
+    static readonly byte[] BundleMarker={0x8b,0x12,0x02,0xb9,0x6a,0x61,0x20,0x38,0x72,0x7b,0x93,0x02,0x14,0xd7,0xa0,0x32,
+        0x13,0xf5,0xb9,0xe6,0xef,0xae,0x33,0x18,0xee,0x3b,0x2d,0xce,0x24,0xb3,0x6a,0xae};
+    static InvalidDataException WrongProgram(){return new InvalidDataException("请选择阿九的尖塔Mod管理器的正式 x64 程序。");}
+    static string ReadName(BinaryReader r){
+        int length=0;
+        for(int shift=0;shift<=14;shift+=7){
+            int b=r.ReadByte();length|=(b&127)<<shift;
+            if(length>1024)throw WrongProgram();
+            if(b<128){var block=r.ReadBytes(length);if(block.Length!=length)throw WrongProgram();return Utf8.GetString(block);}
+        }
+        throw WrongProgram();
+    }
+    internal static byte[] DesktopAssembly(byte[] image){
+        if(image.Length<4096||image.Length>MaxApp||BitConverter.ToUInt16(image,0)!=0x5a4d)throw WrongProgram();
+        int pe=BitConverter.ToInt32(image,60);
+        if(pe<64||pe>image.Length-264||BitConverter.ToInt32(image,pe)!=0x4550||BitConverter.ToUInt16(image,pe+4)!=0x8664||
+           BitConverter.ToUInt16(image,pe+24)!=0x20b)throw WrongProgram();
+        if(BitConverter.ToUInt32(image,pe+24+112+14*8)!=0)return null;
+        int at=8,end=Math.Min(image.Length-32,32*1024*1024);
+        long offset=0;
+        while(at<end){
+            int start=Array.IndexOf(image,BundleMarker[0],at,end-at);if(start<0)break;
+            at=start+1;
+            int k=1;while(k<32&&image[start+k]==BundleMarker[k])k++;
+            if(k==32){offset=BitConverter.ToInt64(image,start-8);break;}
+        }
+        if(offset<=at||offset>image.Length-64)throw WrongProgram();
+        using(var stream=new MemoryStream(image,false))
+        using(var r=new BinaryReader(stream,Utf8)){
+            stream.Position=offset;
+            if(r.ReadInt32()!=6||r.ReadInt32()!=0)throw WrongProgram();
+            int count=r.ReadInt32();
+            if(count<5||count>4096||ReadName(r)=="")throw WrongProgram();
+            stream.Position+=40;
+            byte[] entry=null;bool core=false,forms=false,view=false,config=false;
+            for(int i=0;i<count;i++){
+                long pos=r.ReadInt64(),size=r.ReadInt64(),compressed=r.ReadInt64();
+                int type=r.ReadByte();string name=ReadName(r);
+                if(pos<0||size<0||compressed<0||size>MaxApp||compressed>MaxApp||pos>offset-(compressed>0?compressed:size))throw WrongProgram();
+                if(type==1&&name=="System.Private.CoreLib.dll")core=true;
+                if(type==1&&name=="System.Windows.Forms.dll")forms=true;
+                if(type==1&&name=="Microsoft.Web.WebView2.WinForms.dll")view=true;
+                if(type==4&&name==AppName+".runtimeconfig.json")config=true;
+                if(type!=1||name!=AppName+".dll")continue;
+                if(entry!=null||size<1024||size>48*1024*1024)throw WrongProgram();
+                entry=new byte[(int)size];
+                if(compressed==0)Buffer.BlockCopy(image,(int)pos,entry,0,entry.Length);
+                else using(var data=new MemoryStream(image,(int)pos,(int)compressed,false))
+                using(var inflate=new DeflateStream(data,CompressionMode.Decompress)){
+                    Fill(inflate,entry,0,entry.Length);if(inflate.ReadByte()!=-1)throw WrongProgram();
+                }
+            }
+            if(!core||!forms||!view||!config||entry==null||entry[0]!=77||entry[1]!=90)throw WrongProgram();
+            return entry;
+        }
+    }
+    internal static string Identify(string path,byte[] image,out byte[] desktop){
         FileVersionInfo info=FileVersionInfo.GetVersionInfo(path);
-        var version=AssemblyName.GetAssemblyName(path);
-        if(info.ProductName!=AppName||info.CompanyName!="阿九"||version.ProcessorArchitecture!=ProcessorArchitecture.Amd64||
-           version.Version.Revision!=0||version.Version.ToString()!=info.FileVersion||!IsVersion(version.Version.ToString(3)))
-            throw new InvalidDataException("请选择阿九的尖塔Mod管理器的正式 x64 程序。");
-        return version.Version.ToString(3);
+        Version version;
+        if(info.ProductName!=AppName||info.CompanyName!="阿九"||!Version.TryParse(info.FileVersion,out version)||
+           version.Revision!=0||!IsVersion(version.ToString(3)))throw WrongProgram();
+        desktop=DesktopAssembly(image);
+        if(desktop==null&&AssemblyName.GetAssemblyName(path).Version!=version)throw WrongProgram();
+        return version.ToString(3);
+    }
+    internal static string BinaryVersion(string path){
+        byte[] desktop;return Identify(path,FileData(path,MaxApp),out desktop);
     }
     internal static void CheckNewFile(string path,UpdateRelease r){
         byte[] bytes=FileData(path,MaxApp);
-        if(bytes.Length!=r.size||Hex(bytes)!=r.sha256||BinaryVersion(path)!=r.version)throw new InvalidDataException("新版程序校验失败，原版本已保留。");
+        byte[] desktop;
+        if(bytes.Length!=r.size||Hex(bytes)!=r.sha256||Identify(path,bytes,out desktop)!=r.version||(desktop!=null)!=r.IsDesktop)
+            throw new InvalidDataException("新版程序校验失败，原版本已保留。");
     }
     internal static byte[] Unpack(byte[] data,UpdateRelease r){
         if(data.Length!=r.fullSize||Hex(data)!=r.fullSha256)throw new InvalidDataException("完整更新包校验失败，请稍后重试。");

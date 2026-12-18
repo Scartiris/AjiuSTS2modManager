@@ -19,13 +19,14 @@ const paths={
  wand:'m3 18 12-12 3 3L6 21Zm9-9 3 3M5 3v5M2.5 5.5h5M19 14v6m-3-3h6M19 2v4m-2-2h4',
  warn:'M10 4q2-3 4 0l8 14q1 3-2 3H4q-3 0-2-3ZM12 9v5m0 3v.2',back:'M3 11h12a6 6 0 0 1 0 12h-4M3 11l6-6m-6 6 6 6',link:'M14 3h7v7M21 3 10 14M18 13v6q0 2-2 2H5q-2 0-2-2V8q0-2 2-2h6',
  copy:'M9 9h12v12H9ZM5 15H3V3h12v2',downfile:'M12 2v13m-6-6 6 6 6-6M3 16v5h18v-5',upfile:'M12 16V3M6 9l6-6 6 6M3 16v5h18v-5',
+ book:'M12 6c-3-2-6-2-10-1v14c3-1 7-1 10 1 3-2 7-2 10-1V5c-4-1-7-1-10 1v14',
  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0M12 16v-5m0-3v-.2',flask:'M9 3h6m-5 0v6l-5 9q-1 3 2 3h10q3 0 2-3l-5-9V3m-5 9h8',diamond:'M12 2 21 12 12 22 3 12ZM12 7l3 5-3 5-3-5Z',
 };
 function icon(name,size=16){return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" aria-hidden="true" fill="'+(name==='play'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[name]+'"/></svg>'}
 function btn(action,label,ic='',cls='',title='',extra=''){return '<button data-do="'+action+'" class="'+cls+'" '+(title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+' '+extra+'>'+(ic?icon(ic):'')+esc(label)+'</button>'}
 let requests=new Map(),seq=0;
 function api(op,data={}){
- const request=new Promise((resolve,reject)=>{let id=String(++seq);requests.set(id,{resolve,reject});window.chrome.webview.postMessage({id,op,data})});
+ const request=new Promise((resolve,reject)=>{let id=String(++seq);requests.set(id,{op,resolve,reject});window.chrome.webview.postMessage({id,op,data})});
  return op==='open'?request.then(openResult):request
 }
 async function openResult(result){
@@ -519,7 +520,7 @@ function boot(){
  });
  document.addEventListener('dblclick',e=>{let r=e.target.closest('.row');if(!r||e.ctrlKey||e.shiftKey||e.target.closest('button'))return;if(e.target.matches('img.tile'))return seeModImage(+r.dataset.i).catch(report);toggle(+r.dataset.i)});
  document.addEventListener('keydown',e=>{
-   if(modal.open||!state||!$('#veil').hidden||e.defaultPrevented)return;
+   if(modal.open||!state||!$('#veil').hidden||e.defaultPrevented||!(e.target instanceof Element))return;
    if(e.key==='Escape'&&!e.isComposing){
     if(e.target.matches('input,textarea')&&e.target.value)return;
     e.preventDefault();clearFocus();return

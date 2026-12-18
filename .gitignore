@@ -30,6 +30,7 @@ Thumbs.db
 .env
 .env.*
 SpireModDesk.latest.json
+SpireModDesk.desktop.json
 SpireModDeskPublisher/
 .SpireModDesk/
 WebView/

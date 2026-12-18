@@ -32,7 +32,12 @@ sealed partial class Desk
             int end=start+count,at=start+offset,pos=at,unit=unicode?2:1;
             while(pos+unit<=end&&(data[pos]!=0||unicode&&data[pos+1]!=0))pos+=unit;
             if(pos+unit>end||pos-at>2048)return "";
-            string target=(unicode?Encoding.Unicode:Encoding.Default).GetString(data,at,pos-at);
+#if FULL_DESKTOP
+            var ansi=Encoding.GetEncoding(0);
+#else
+            var ansi=Encoding.Default;
+#endif
+            string target=(unicode?Encoding.Unicode:ansi).GetString(data,at,pos-at);
             if(!Regex.IsMatch(target,@"^[a-zA-Z]:\\")||target.IndexOf(':',2)>=0||
                !target.EndsWith(@"\steam.exe",StringComparison.OrdinalIgnoreCase))return "";
             var disk=new DriveInfo(target.Substring(0,3));
@@ -42,6 +47,17 @@ sealed partial class Desk
     }
     static void FindLocalLibraries(List<string> roots){
         string here=AppDomain.CurrentDomain.BaseDirectory;
+        // Steam libraries may be anywhere. A subscribed copy can find the game in
+        // its own library even if there is no Steam shortcut and the client is off.
+        var local=new DirectoryInfo(here);
+        if(local.Parent!=null&&local.Parent.Parent!=null&&local.Parent.Parent.Parent!=null&&
+           local.Parent.Parent.Parent.Parent!=null&&local.Parent.Parent.Parent.Parent.Parent!=null&&
+           local.Parent.Name==App&&Names.Equals(local.Parent.Parent.Name,"content")&&
+           Names.Equals(local.Parent.Parent.Parent.Name,"workshop")&&Names.Equals(local.Parent.Parent.Parent.Parent.Name,"steamapps")&&
+           Regex.IsMatch(local.Name,@"\A[0-9]{1,20}\z"))
+            AddFolder(roots,local.Parent.Parent.Parent.Parent.Parent.FullName);
+        if(local.Parent!=null&&local.Parent.Parent!=null&&Names.Equals(local.Parent.Name,"Mods")&&IsGame(local.Parent.Parent.FullName))
+            here=local.Parent.Parent.FullName;
         if(IsGame(here)){
             var gameFolder=new DirectoryInfo(here);
             if(gameFolder.Parent!=null&&gameFolder.Parent.Parent!=null&&gameFolder.Parent.Parent.Parent!=null&&

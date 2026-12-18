@@ -37,7 +37,7 @@ static class CoreFiles
             var stamp=String.Join("-",primary.Select(x=>x.LastWriteTimeUtc.Ticks.ToString(CultureInfo.InvariantCulture)));
             if(mod.fileStamp!=stamp||mod.bytes!=primary.Sum(x=>x.Length))throw new IOException(name+" 已有更新，请先重新扫描。");
             status("核对主文件 "+(++n)+" / "+indices.Length+"　"+name);
-            using(var hash=new SHA256CryptoServiceProvider()){
+            using(var hash=SHA256.Create()){
                 byte[] header=new byte[]{1,(byte)(mod.dll?1:0),(byte)(mod.pck?1:0)};
                 hash.TransformBlock(header,0,header.Length,header,0);
                 foreach(var f in core){

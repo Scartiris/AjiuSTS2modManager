@@ -114,7 +114,8 @@ sealed class WorkshopReport
     public string status="",checkedAt="",disk="",error="";
     public string[] detached=new string[0];
     public int count;
-    public bool waiting,changed,newFiles,cached;
+    public bool waiting,changed,newFiles,cached,settling,partialRefresh;
+    internal bool profileComplete;
     public WorkshopRow[] items=new WorkshopRow[0];
     internal static WorkshopReport Info(string value){
         return new WorkshopReport{status=value,checkedAt=DateTime.Now.ToString("yyyy-MM-dd HH:mm",CultureInfo.InvariantCulture)};

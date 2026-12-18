@@ -20,14 +20,14 @@ sealed class SteamWorkshopCache
     sealed class Item{
         internal readonly List<Snapshot> snapshots=new List<Snapshot>();
         internal ulong installedManifest,target,installedTime,time;
-        internal long bytes,total;
+        internal long bytes,total,installedSize=-1;
         internal bool mine,installed,details;
     }
     readonly Dictionary<ulong,Item> items=new Dictionary<ulong,Item>();
     static readonly Regex Line=new Regex("^\"([^\"\\r\\n]{1,128})\"(?:\\s+\"([^\"\\r\\n]*)\")?$",RegexOptions.CultureInvariant);
     static readonly Regex Members=new Regex(@"^\s*\d{1,10}(?:[\s,;]+\d{1,10})*\s*$",RegexOptions.CultureInvariant);
     internal bool fileValid,needs,downloading,hasMembers;
-    bool seenApp,seenDetails;
+    bool seenApp,seenDetails,seenInstalled;
     readonly uint user;
     internal SteamWorkshopCache(uint account){user=account;}
     static bool IsMember(string list,uint user){
@@ -52,6 +52,7 @@ sealed class SteamWorkshopCache
                 }
                 stack.Add(open);open=null;
                 if(stack.Count==2&&stack[1]=="workshopitemdetails")seenDetails=true;
+                if(stack.Count==2&&stack[1]=="workshopitemsinstalled")seenInstalled=true;
                 if(stack.Count==5&&stack[1]=="workshopitemdetails"&&stack[3]=="author_snapshots"&&item!=null)shot=new Snapshot();
                 if(stack.Count==3&&(stack[1]=="workshopitemdetails"||stack[1]=="workshopitemsinstalled")){
                     ulong id;
@@ -114,6 +115,7 @@ sealed class SteamWorkshopCache
             if(stack[1]=="workshopitemsinstalled"){
                 if(name=="manifest")item.installedManifest=n;
                 if(name=="timeupdated")item.installedTime=n;
+                if(name=="size"&&n<=Int64.MaxValue)item.installedSize=(long)n;
             }else{
                 // Steam selects "manifest" for the current branch. "latest_manifest"
                 // can be a different build and alone is not evidence of an update.
@@ -157,6 +159,49 @@ sealed class SteamWorkshopCache
         if(!file.Exists||file.Length!=length||file.LastWriteTimeUtc.Ticks!=stamp)return null;
         return cache;
     }
+    internal static long InstalledSize(string root,ulong id,out ulong manifest){
+        var cache=FileSnapshot(root,0,CancellationToken.None);
+        Item item;manifest=0;
+        if(cache==null||!cache.items.TryGetValue(id,out item)||!item.installed||item.installedManifest==0)return -1;
+        manifest=item.installedManifest;
+        return item.installedSize;
+    }
+    // Also used on startup and F5, when there may be no previous UI snapshot or
+    // selected account. Never treat a partly downloaded tree as ready to enable.
+    internal static HashSet<string> PendingIds(string root){
+        var result=new HashSet<string>(StringComparer.Ordinal);
+        try{
+            var cache=FileSnapshot(root,0,CancellationToken.None);
+            if(cache==null||!cache.seenInstalled)return result;
+            foreach(var pair in cache.items){
+                var item=pair.Value;
+                if(item.details&&(!item.installed||(cache.needs||cache.downloading)&&item.total>item.bytes))
+                    result.Add(pair.Key.ToString(CultureInfo.InvariantCulture));
+            }
+        }catch(IOException){}catch(UnauthorizedAccessException){}catch(InvalidOperationException){}catch(ArgumentException){}catch(System.Security.SecurityException){}
+        return result;
+    }
+    // A disk-only refresh cannot infer a cancellation from a missing account entry.
+    // Only retire a missing installation when the original library no longer lists
+    // the item in either section of a complete, stable snapshot.
+    internal static void FindRemoved(IEnumerable<string> roots,List<ModItem> before,List<ModItem> after,HashSet<string> retired){
+        var present=new HashSet<string>(after.Select(m=>m.workshop),StringComparer.Ordinal);
+        var missing=before.Where(m=>m.workshop!=""&&!present.Contains(m.workshop)&&!retired.Contains(m.workshop)).ToArray();
+        if(missing.Length==0)return;
+        foreach(string root in roots.Distinct(StringComparer.OrdinalIgnoreCase)){
+            try{
+                string prefix=Path.GetFullPath(root).TrimEnd('\\')+"\\";
+                var cache=FileSnapshot(root,0,CancellationToken.None);
+                if(cache==null||!cache.seenInstalled||cache.downloading)continue;
+                foreach(var mod in missing){
+                    ulong number;
+                    if(!mod.manifest.StartsWith(prefix+mod.workshop+"\\",StringComparison.OrdinalIgnoreCase)||
+                       !UInt64.TryParse(mod.workshop,out number)||cache.items.ContainsKey(number)||File.Exists(mod.manifest))continue;
+                    retired.Add(mod.workshop);
+                }
+            }catch(IOException){}catch(UnauthorizedAccessException){}catch(InvalidOperationException){}catch(ArgumentException){}catch(System.Security.SecurityException){}
+        }
+    }
     internal static void AttachCompatibility(IEnumerable<string> roots,List<ModItem> mods){
         foreach(string root in roots.Distinct(StringComparer.OrdinalIgnoreCase)){
             try{
@@ -178,21 +223,26 @@ sealed class SteamWorkshopCache
         var result=WorkshopReport.Info("cache");
         result.cached=true;
         var rows=new Dictionary<string,WorkshopRow>(StringComparer.Ordinal);
-        bool seen=false;
+        bool seen=false,complete=true;
         foreach(var root in roots.Distinct(StringComparer.OrdinalIgnoreCase)){
             cancel.ThrowIfCancellationRequested();
             try{
                 var cache=FileSnapshot(root,user,cancel);
-                if(cache==null)continue;
+                if(cache==null){
+                    if(Directory.Exists(root))complete=false;
+                    continue;
+                }
+                if(!cache.seenInstalled||!cache.hasMembers&&cache.items.Count>0)complete=false;
                 if(cache.hasMembers||cache.items.Count==0||user==0)seen=true;
                 foreach(var row in cache.Rows()){
                     if(hold.Contains(UInt64.Parse(row.id,CultureInfo.InvariantCulture)))continue;
                     WorkshopRow old;
                     if(!rows.TryGetValue(row.id,out old)||old.phase=="waiting"||row.phase=="ok")rows[row.id]=row;
                 }
-            }catch(OperationCanceledException){throw;}catch{}
+            }catch(OperationCanceledException){throw;}catch{complete=false;}
         }
         if(seen){
+            result.profileComplete=complete&&user!=0;
             result.status="ready";result.items=rows.Values.ToArray();result.count=rows.Count;
             result.waiting=result.items.Any(row=>row.phase=="queued");
         }

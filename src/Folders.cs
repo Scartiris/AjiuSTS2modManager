@@ -94,7 +94,7 @@ sealed class ContentSet
     static readonly StringComparer Ignore=StringComparer.OrdinalIgnoreCase;
     static readonly HashSet<string> Skip=new HashSet<string>(new[]{".git",".vs",".idea","node_modules","obj","bin",".godot",".vscode","__MACOSX","logs","saves","backups"},Ignore);
     static readonly HashSet<string> Exclude=new HashSet<string>(new[]{
-        ".exe",".bat",".cmd",".ps1",".reg",".url",".lnk",".sh",".vbs",".com",".scr",".pif",".msi",".msix",".hta",".vbe",".js",".wsf",".cpl",".chm",
+        ".exe",".bat",".cmd",".ps1",".psm1",".reg",".url",".lnk",".sh",".py",".vbs",".com",".scr",".pif",".msi",".msix",".hta",".vbe",".js",".wsf",".cpl",".chm",".jse",".wsh",".scf",".so",".dylib",
         ".cs",".csproj",".sln",".user",".pdb",".tmp",".bak",".log",".dmp",".config",".zip",".rar",".7z",".save",".pem",".key",".spirekey",".dpapi",".spdelta",".channel",".pfx",".p12",".cer",".dat.old",".cache",".db",".sqlite"
     },Ignore);
     public readonly string Root;

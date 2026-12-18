@@ -118,9 +118,18 @@ internal sealed class ExecutionSafety {
         try{temp=Path.GetTempPath();}catch{}
         return new ExecutionSafety(path,level,FileLabel(path),FileLabel(parent),Under(path,Downloads()),Under(path,temp));
     }
+    internal static string ProgramPath {
+        get {
+#if FULL_DESKTOP
+            return Environment.ProcessPath??throw new IOException("无法定位管理器程序。");
+#else
+            return Assembly.GetExecutingAssembly().Location;
+#endif
+        }
+    }
     internal static ExecutionSafety Current(){
         string path="";
-        try{path=Assembly.GetExecutingAssembly().Location;}catch{}
+        try{path=ProgramPath;}catch{}
         return Inspect(path,TokenLevel());
     }
     internal void Check(){

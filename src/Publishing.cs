@@ -46,6 +46,50 @@ static class UploadReview
             return BitConverter.ToString(hash.ComputeHash(stream)).Replace("-","").ToLowerInvariant();
         }
     }
+    // One Workshop item can contain several MODs. Hash the whole installed item,
+    // without the exclusions applied to author uploads. Do not send file names.
+    internal static Map Installed(ModItem mod,IEnumerable<string> roots)
+    {
+        ulong id;
+        if(mod.source!="steam_workshop"||!UInt64.TryParse(mod.workshop,NumberStyles.None,CultureInfo.InvariantCulture,out id)||id==0)
+            throw new InvalidDataException("请重新扫描后再核对文件。");
+        string root=roots.FirstOrDefault(r=>FolderLibrary.Below(mod.manifest,Path.Combine(r,mod.workshop)));
+        if(root==null)throw new InvalidDataException("请重新扫描后再核对文件。");
+        string dir=Path.GetFullPath(Path.Combine(root,mod.workshop)).TrimEnd('\\');
+        LocalMods.CheckParents(dir);
+        ulong manifest;
+        long expected=SteamWorkshopCache.InstalledSize(root,id,out manifest);
+        if(expected<=0)return new Map{{"state","no-record"}};
+        var list=new List<ContentSet.Part>();
+        var pending=new Queue<DirectoryInfo>();pending.Enqueue(new DirectoryInfo(dir));
+        long size=0;int count=0;
+        while(pending.Count>0){
+            var here=pending.Dequeue();
+            LocalMods.CheckParents(here.FullName);
+            foreach(var node in here.EnumerateFileSystemInfos()){
+                if(++count>16000||(node.Attributes&FileAttributes.ReparsePoint)!=0)
+                    return new Map{{"state","unsupported"}};
+                if(node is DirectoryInfo){pending.Enqueue((DirectoryInfo)node);continue;}
+                var f=(FileInfo)node;
+                if(f.Length>1536L*1024*1024-size)return new Map{{"state","unsupported"}};
+                size+=f.Length;
+                list.Add(new ContentSet.Part{relative=f.FullName.Substring(dir.Length+1),bytes=f.Length,stamp=f.LastWriteTimeUtc.Ticks});
+            }
+        }
+        var data=new Map{{"expected",expected},{"bytes",size},{"count",list.Count},{"state","changed"}};
+        if(expected!=size||list.Count==0)return data;
+        string digest=Key(list,dir);
+        ulong after;
+        if(SteamWorkshopCache.InstalledSize(root,id,out after)!=expected||after!=manifest)
+            throw new IOException("文件已更新，请重新扫描。");
+        foreach(var item in list){
+            var f=new FileInfo(Path.Combine(dir,item.relative));
+            if(!f.Exists||f.Length!=item.bytes||f.LastWriteTimeUtc.Ticks!=item.stamp||(f.Attributes&FileAttributes.ReparsePoint)!=0)
+                throw new IOException("文件已更新，请重新扫描。");
+        }
+        data["state"]="ready";data["key"]=digest;
+        return data;
+    }
     internal static Map Parse(string body,string id)
     {
         var invalid=new InvalidDataException("审核服务返回的资料无效，请稍后重试。");

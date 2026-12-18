@@ -107,7 +107,7 @@ sealed class Studio
             var m=files.Mod;
             return new {root=Folder,id=m.id,name=m.name,version=m.version,description=m.description,dll=m.dll,bytes=files.Size,
                 files=files.Items,excluded=files.Excluded+excluded,omitted=files.Omitted,warnings=m.warnings.Concat(workspace.Notes).ToArray(),
-                key=files.ContentKey,source=archive!=""?"zip":workspace.Official?"workspace":"folder",hasImage=autoImage!="",
+                key=files.ContentKey,source=archive!=""?"zip":workspace.Official?"workspace":"folder",official=workspace.Official,hasImage=autoImage!="",
                 hints=workspace.Hints,linked=workspace.Id,lastKey=workspace.LastKey,requires=m.deps.Where(d=>!d.optional).Select(d=>d.id).ToArray()};
         }
         catch{Clear();throw;}

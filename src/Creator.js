@@ -81,6 +81,22 @@ async function authorItems(){
   if(p)return readOwner(p.id)
  }
 }
+async function installedReview(i){
+ const m=M[i],id=m?.workshop;
+ if(!validItemId(id))return;
+ const data=await job(uiT('正在核对本机订阅文件…'),'installedReview',{index:i,workshop:id});
+ if(data.state==='ready')return checkReview(id,data.key);
+ const copy=data.state==='changed'?uiT('本机文件总大小与 Steam 记录不一致。可能有额外文件、缺失文件或未完成的下载。请先检查目录并等待同步。'):
+  data.state==='no-record'?uiT('未找到当前版本的 Steam 安装记录。请等待 Steam 完成下载后重新扫描。'):uiT('目录包含链接、文件过多或体积过大，已停止核对。');
+ const record=(state.publicationHistory||[]).find(x=>x.id===id&&x.bytes===data.expected&&/^[0-9a-f]{64}$/.test(x.hash));
+ const actions=[['close',uiT('关闭')],['page',uiT('打开工坊')]];
+ if(record)actions.push(['receipt',uiT('查看上次提交的审核结果'),'gold']);
+ const a=await box(uiT('本机订阅文件核对'),'<strong>'+esc(m.name)+' · #'+esc(id)+'</strong><p class="amber">'+esc(copy)+'</p>'+
+  (data.expected?'<div class="path">Steam　'+esc(humanBytes(data.expected))+'　·　'+esc(uiT('本机'))+'　'+esc(humanBytes(data.bytes))+'</div>':'')+
+  '<p class="sub">'+esc(uiT('本机文件与提交记录分开核对。此次未发送文件内容或路径。'))+'</p>',actions);
+ if(a==='receipt'&&record)await checkReview(id,record.hash);
+ if(a==='page')await api('open',{kind:'externalWorkshop',id})
+}
 async function checkReview(id,key){
  if(!validItemId(id)||!/^[0-9a-f]{64}$/.test(key||''))throw Error(uiT('没有对应版本的审核记录。'));
  const result=await job(uiT('正在向 Mega Crit 查询该版本的审核状态…'),'uploadReview',{id,key});
@@ -169,6 +185,9 @@ async function sourceForPublication(target,i=-1,mode='update'){
    const old=prefs.publications?.[pkg.id],recent=state.lastPublication;
    let link=pkg.linked||old?.workshop||(recent?.mod===pkg.id?recent.id:'')||(state.publicationHistory||[]).find(x=>x.mod===pkg.id)?.id||'';
    let separate=false;
+   if((pkg.omitted||[]).some(x=>/\.exe$/i.test(x))){
+     if(!await confirmBox(uiT('不会上传桌面程序'),uiT('分发目录里包含 EXE。Mega Crit 的工坊规则限制原生可执行程序，本次已排除。请核对实际文件清单，再决定是否提交其余内容。'),uiT('核对其余文件')))return false
+   }
    if(!target&&link){
      const a=await box(uiT('这个 MOD 已关联工坊作品'),'<div class="intro"><span class="hubCat"></span><div><strong>'+esc(pkg.name)+uiT('</strong><div class="sub">工坊 #')+esc(link)+uiT('</div></div></div><p>继续更新可以保留原工坊链接和订阅。如果是独立作品，也可以另建新条目。</p>'),[['close',uiT('取消')],['separate',uiT('另建新作品')],['linked',uiT('核对并更新原作品'),'gold']]);
      if(a==='close')return false;
@@ -214,7 +233,7 @@ function pubEditor(pkg,target,d,preview,expanded){
   uiT('<div><b>工坊主封面</b><div class="sub">')+(preview?esc(preview.name)+' · '+preview.width+' × '+preview.height+' · '+humanBytes(preview.bytes)+(preview.compressed?uiT(' · 已压缩副本'):''):isUpdate?uiT('本次保留工坊原图'):uiT('JPG 或 PNG，超出限制自动压缩'))+'</div></div>';
  return '<div data-room class="studio">'+authorStage(1)+targetHeader(target)+publicationFiles(pkg)+
    (prior?uiT('<p class="sub">上次提交 ')+esc(prior.version||uiT('未标版本'))+'　·　'+esc(prior.time)+(prior.hash===pkg.key?uiT('　·　文件内容未变化'):'')+'</p>':'')+
-   (isUpdate?uiT('<div class="pubHelper"><span>只填更新日志即可替换文件，留空的资料保持原样。</span>')+choice('original',uiT('载入工坊资料'),'plain')+(pkg.source==='workspace'?choice('workspace',uiT('载入工作区资料'),'plain'):'')+'</div>':'')+
+   (isUpdate?uiT('<div class="pubHelper"><span>只填更新日志即可替换文件，留空的资料保持原样。</span>')+choice('original',uiT('载入工坊资料'),'plain')+(pkg.official||pkg.source==='workspace'?choice('workspace',uiT('载入工作区资料'),'plain'):'')+'</div>':'')+
    uiT('<div class="pairFields"><label>工坊标题 <small id="titleCount"></small><input id="pubTitle" maxlength="128" placeholder="')+esc(isUpdate?target.title||uiT('保留原名'):uiT('作品标题'))+'" value="'+esc(d.title)+'"></label>'+
    uiT('<label>可见性<select id="pubVisibility">')+(isUpdate?uiT('<option value="-1">保持原有设置</option>'):'')+visibilityOptions.map((s,n)=>'<option value="'+n+'">'+uiT(s)+'</option>').join('')+'</select></label></div>'+
    uiT('<label>本次更新日志 <small id="noteCount"></small><textarea id="pubNote" maxlength="7999" placeholder="本次增加了什么？修复了哪些问题？">')+esc(d.note)+'</textarea></label>'+
@@ -290,7 +309,7 @@ async function editPublication(pkg,target=null,separate=false){
    expanded=!!(d.description||d.tags||d.dependencies||d.descriptors.length)
  }
  if(!target&&pkg.hasImage)try{preview=await api('bundledPreview')}catch(e){notify(e.message+uiT('，可另选主封面'),true)}
- if(!target&&pkg.source==='workspace'&&hints.visibility>=0&&hints.visibility!==2)pkg.warnings.push(uiT('工作区可见性为“')+visibilityText(hints.visibility)+uiT('”。新作品默认仅自己可见，需要公开时请手动选择。'));
+ if(!target&&hints.visibility>=0&&hints.visibility!==2)pkg.warnings.push(uiT('工作区可见性为“')+visibilityText(hints.visibility)+uiT('”。新作品默认仅自己可见，需要公开时请手动选择。'));
  while(true){
     const updating=!!target;
     const prompt=box(updating?uiT('更新我的 MOD'):uiT('上传新 MOD'),pubEditor(pkg,target,d,preview,expanded),[['close',uiT('取消')],['draft',uiT('保存草稿')],['next',uiT('核对并继续'),'gold']]);

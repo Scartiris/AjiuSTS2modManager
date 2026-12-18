@@ -20,7 +20,7 @@ function updateBadge(){
 }
 function updateSettingRow(){
  const a=releaseState;
- let copy=a?.available?uiF('管理器 v{0} 可更新',a.version):a?.connected?uiT('检查更新与设置自动更新'):uiT('连接作者的更新源');
+ let copy=a?.managedBy==='steam'?uiT('由 Steam 创意工坊更新'):a?.managedBy==='author'?uiT('工坊上传包已保护'):a?.available?uiF('管理器 v{0} 可更新',a.version):a?.connected?uiT('检查更新与设置自动更新'):uiT('连接作者的更新源');
  return '<div class="setting releaseSetting"><div><h3>'+uiT('管理器本体更新')+'</h3><div class="sub">'+esc(copy)+'</div></div>'+choice('manager',uiT('管理器更新'),a?.available?'gold':'','reload')+'</div>'
 }
 function syncReleaseStatus(data){releaseState=data;updateBadge();return data}
@@ -136,6 +136,13 @@ async function managerUpdates(){
   if(releaseTask)try{await awaitRelease(releaseTask)}catch{}
   while(true){
    const x=await runRelease('managerStatus');
+   if(x.managedBy){
+     const steam=x.managedBy==='steam';
+     const title=uiT(steam?'由 Steam 创意工坊更新':'工坊上传包已保护');
+     const message=uiT(steam?'此副本位于订阅目录，Steam 会在作者更新工坊作品后同步文件。要单独更新，请先将管理器复制到普通文件夹。':'此副本与工坊清单放在一起。为避免版本和上传文件不一致，请从游戏根目录或普通文件夹打开管理器进行本体更新。');
+     await box(title,'<div class="releasePage"><div class="releaseHero"><div class="hubCat"></div><strong>v'+esc(x.current)+'</strong></div><p>'+esc(message)+'</p></div>',[['close',uiT('关闭')]]);
+     return
+   }
    let actions=[['close',uiT('关闭')]];
    if(x.connected){
      if(x.available){

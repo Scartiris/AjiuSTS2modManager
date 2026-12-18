@@ -137,6 +137,7 @@ async function fetchCovers(mode='all',only='',ids=[]){
    const data=await api('covers',{mode,only,ids});
    if(data.requested||!wasAuto||M!==prior||coverStats().missing){
      while((drag>=0||modal.open&&!$('#galleryGrid'))&&M===prior)await new Promise(resolve=>setTimeout(resolve,180));
+     if(prior!==M)return data;
      const old=state.covers||{},live=new Set(M.map(m=>m.workshop).filter(Boolean));
      const next={...old,...data,archive:!!old.archive,portable:old.portable||0,isolated:old.isolated||0,warning:old.warning||'',items:{...old.items},reports:{...old.reports}};
      for(const [id,pic] of Object.entries(data.items||{}))if(live.has(id))next.items[id]=pic;

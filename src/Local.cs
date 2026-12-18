@@ -18,7 +18,7 @@ sealed class LocalMods
     static readonly StringComparer Match=StringComparer.OrdinalIgnoreCase;
     static readonly Regex Reserved=new Regex(@"\A(CON|PRN|AUX|NUL|CLOCK\$|CONIN\$|CONOUT\$|LPT[0-9¹²³]|COM[0-9¹²³])\s*(\.|$)",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     static readonly Regex Record=new Regex(@"\A\d{8}-\d{6}-[0-9a-f]{12}\z");
-    static readonly Regex Unsupported=new Regex(@"\.(exe|msi|cmd|bat|ps1|vbs|com|scr|lnk|url|reg|pif|hta|cpl|vbe|wsf|jse|wsh|scf|chm)$",RegexOptions.IgnoreCase);
+    static readonly Regex Unsupported=new Regex(@"\.(exe|msi|msix|cmd|bat|ps1|psm1|vbs|com|scr|lnk|url|reg|pif|hta|cpl|vbe|wsf|jse|wsh|scf|chm|js|py|sh|dylib|so)$",RegexOptions.IgnoreCase|RegexOptions.CultureInvariant);
     static readonly Encoding Utf8=new UTF8Encoding(false,true);
     static readonly Func<string,InvalidDataException> Error=s=>new InvalidDataException(s);
     internal static void SafePart(string value)
@@ -179,6 +179,20 @@ sealed class LocalMods
             if(Boolean.TryParse(value,out declared)&&declared&&
                (!pkg.Files.TryGetValue(stem+"."+ext,out payload)||payload.Length==0))
                 throw Error("清单声明的文件缺失或为空，请检查 "+stem+"."+ext);
+        }
+        // An official uploader workspace keeps its metadata one level above content.
+        // Restore only the documented sibling files for publishing. Never install them as MOD files.
+        if(privateRoot!=null&&basePath.EndsWith("content\\",StringComparison.OrdinalIgnoreCase)){
+            string root=basePath.Substring(0,basePath.Length-"content\\".Length);
+            if((root==""||root.EndsWith("\\",StringComparison.Ordinal))&&map.ContainsKey(root+"workshop.json")){
+                var workspace=new Dictionary<string,ZipArchiveEntry>(Match);
+                foreach(var item in pkg.Files)workspace.Add("content\\"+item.Key,item.Value);
+                foreach(string file in new[]{"workshop.json","image.png","description.txt","mod_id.txt","uploaded_content.txt"}){
+                    ZipArchiveEntry entry;
+                    if(map.TryGetValue(root+file,out entry))workspace.Add(file,entry);
+                }
+                pkg.Files=workspace;
+            }
         }
         pkg.Meta=new Map{{"id",stem},{"name",Field(manifest,"name")},{"version",Field(manifest,"version")},
              {"target",pkg.Target},{"count",pkg.Files.Count},{"bytes",pkg.Files.Values.Sum(x=>x.Length)},

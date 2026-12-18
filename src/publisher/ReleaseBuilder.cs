@@ -114,10 +114,18 @@ static class ReleaseBuilder {
         return false;
     }
     internal static string Inspect(string path,byte[] bytes){
-        string version=UpdateFormat.BinaryVersion(path);
-        if(!Contains(bytes,UpdateFormat.Utf8.GetBytes(UpdateFormat.PublicKey))||
-           !Contains(bytes,Encoding.ASCII.GetBytes("ManagerUpdate.js")))
+        bool ignored;
+        return InspectKind(path,bytes,out ignored);
+    }
+    internal static string InspectKind(string path,byte[] bytes,out bool desktop){
+        byte[] embedded;
+        string version=UpdateFormat.Identify(path,bytes,out embedded);
+        desktop=embedded!=null;
+        var manager=embedded??bytes;
+        if(!Contains(manager,UpdateFormat.Utf8.GetBytes(UpdateFormat.PublicKey))||
+           !Contains(manager,Encoding.ASCII.GetBytes("ManagerUpdate.js")))
             throw new InvalidDataException("程序未内置这条通道的更新公钥，请选择支持同步的正式版本。");
+        if(!desktop&&bytes.Length>48*1024*1024)throw new InvalidDataException("旧版更新通道仅支持 48 MiB 以内的兼容版程序。");
         return version;
     }
     internal static void ValidateFolder(string path){
@@ -129,7 +137,7 @@ static class ReleaseBuilder {
             System.Text.RegularExpressions.Regex.IsMatch(full,@"(?i)(?:^|\\)(?:mods|workshop|SpireModDeskPublisher)(?:$|\\)"))
             throw new IOException("请使用单独的发版目录，不要选游戏 Mods、工坊、磁盘根目录或密钥目录。");
         if(!Directory.Exists(full))Directory.CreateDirectory(full);
-        if(Directory.GetFileSystemEntries(full).Length!=0&&!File.Exists(Path.Combine(full,UpdateFormat.Manifest)))
+        if(Directory.GetFileSystemEntries(full).Length!=0&&!File.Exists(Path.Combine(full,UpdateFormat.LegacyManifest))&&!File.Exists(Path.Combine(full,UpdateFormat.DesktopManifest)))
             throw new IOException("请先选择空目录，或选择上次生成过更新清单的目录。");
     }
     static void PutIfNew(string path,byte[] bytes){
@@ -138,23 +146,56 @@ static class ReleaseBuilder {
                 throw new IOException("发行目录已有同名但内容不同的文件。请使用新版本号或新的空目录。");
         }else UpdateFormat.AtomicFile(path,bytes);
     }
+    // Combine only exact, verified sibling assets. Never glob the release directory.
+    // Both channels share a single GitHub tag and the same signed source ticket.
+    internal static bool IncludeSibling(BuiltRelease b){
+        bool desktop=!b.release.IsDesktop;
+        var main=Path.Combine(b.folder,desktop?UpdateFormat.DesktopManifest:UpdateFormat.LegacyManifest);
+        if(!File.Exists(main))return false;
+        var other=UpdateFormat.ReadFor(UpdateFormat.FileData(main,UpdateFormat.MaxFeed),desktop?UpdateFormat.DesktopProduct:UpdateFormat.Product);
+        if(other.version!=b.release.version)return false;
+        var list=b.files.ToList();
+        var full=Path.Combine(b.folder,other.FullName);
+        var image=UpdateFormat.Unpack(UpdateFormat.FileData(full,UpdateFormat.MaxArchive),other);
+        list.Add(full);
+        if(other.patchSize>0){
+            var patch=Path.Combine(b.folder,other.PatchName);
+            var bytes=UpdateFormat.FileData(patch,UpdateFormat.MaxArchive);
+            if(bytes.Length!=other.patchSize||UpdateFormat.Hex(bytes)!=other.patchSha256)throw new InvalidDataException("另一路更新的增量包校验失败。");
+            list.Add(patch);
+        }
+        if(b.code!=""){
+            string starter=Path.Combine(b.folder,(desktop?"SpireModDesk-Desktop-Starter-":"SpireModDesk-Starter-")+other.version+".zip");
+            var ticket=UpdateFormat.TicketBytes(b.code);
+            UpdateFormat.ReadTicket(ticket);
+            if(!UpdateFormat.FileData(starter,UpdateFormat.MaxArchive).SequenceEqual(Full(image,ticket)))
+                throw new InvalidDataException("另一路首次安装包或更新源不匹配。请在同一目录使用相同地址重新生成。");
+            if(desktop)b.playerPack=starter;
+            list.Add(starter);
+        }
+        list.Add(main);
+        b.files=list.Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
+        return true;
+    }
     internal static BuiltRelease Generate(ReleaseJob job,Action<string> info){
         info("正在核对版本和发布公钥…");
         byte[] image=UpdateFormat.FileData(job.program,UpdateFormat.MaxApp);
-        var v=Inspect(job.program,image);
+        bool desktop;
+        var v=InspectKind(job.program,image,out desktop);
+        var product=desktop?UpdateFormat.DesktopProduct:UpdateFormat.Product;
         string note=(job.notes??"").Trim().Replace("\r\n","\n");
         if(note.Length<1||note.Length>4000)throw new InvalidDataException("请填写 1 到 4000 字的更新说明。");
         string source=UpdateFormat.NormalizeSource(job.source),mirror=UpdateFormat.NormalizeSource(job.mirror);
         if(source==""&&mirror!="")throw new InvalidDataException("填写备用地址前请先设置主地址。");
         string folder=Path.GetFullPath(job.folder);
         ValidateFolder(folder);
-        var main=Path.Combine(folder,UpdateFormat.Manifest);
+        var main=Path.Combine(folder,desktop?UpdateFormat.DesktopManifest:UpdateFormat.LegacyManifest);
         var files=new List<string>();
         using(var guard=new FileStream(Path.Combine(folder,".SpireModDesk.build.lock"),FileMode.CreateNew,FileAccess.ReadWrite,FileShare.None,1,FileOptions.DeleteOnClose))
         using(var key=PublisherKeys.OpenMatching(UpdateFormat.PublicKey)){
             byte[] ticket=source==""?null:Ticket(source,mirror,key);
-            var old=File.Exists(main)?UpdateFormat.ReadRelease(UpdateFormat.FileData(main,UpdateFormat.MaxFeed)):null;
-            var r=new UpdateRelease{product=UpdateFormat.Product,version=v,notes=note,size=image.Length,sha256=UpdateFormat.Hex(image),date=DateTime.UtcNow.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)};
+            var old=File.Exists(main)?UpdateFormat.ReadFor(UpdateFormat.FileData(main,UpdateFormat.MaxFeed),product):null;
+            var r=new UpdateRelease{product=product,version=v,notes=note,size=image.Length,sha256=UpdateFormat.Hex(image),date=DateTime.UtcNow.ToString("yyyy-MM-dd",System.Globalization.CultureInfo.InvariantCulture)};
             if(old!=null&&old.version!=v&&!UpdateFormat.Newer(v,old.version))throw new InvalidDataException("发版目录已有更新版本，已阻止降级。");
             if(old!=null&&old.version==v&&old.sha256!=r.sha256)
                 throw new InvalidDataException("此版本号已用于另一份程序。请提高版本号后重新编译。");
@@ -175,7 +216,9 @@ static class ReleaseBuilder {
                 string from="";
                 if(!String.IsNullOrWhiteSpace(job.previous)){
                     before=UpdateFormat.FileData(job.previous,UpdateFormat.MaxApp);
-                    from=Inspect(job.previous,before);
+                    bool wasDesktop;
+                    from=InspectKind(job.previous,before,out wasDesktop);
+                    if(wasDesktop!=desktop)throw new InvalidDataException("增量包只能在相同版本类型之间生成。首次发布完整版时请将旧版留空。");
                     if(!UpdateFormat.Newer(v,from))throw new InvalidDataException("旧版必须低于本次版本。首次发版请将旧版留空。");
                 }else if(old!=null){
                     before=UpdateFormat.Unpack(UpdateFormat.FileData(Path.Combine(folder,old.FullName),UpdateFormat.MaxArchive),old);
@@ -192,7 +235,7 @@ static class ReleaseBuilder {
                 }
                 manifest=Sign(r,UpdateFormat.SignRelease,key);
             }
-            var parsed=UpdateFormat.ReadRelease(manifest);
+            var parsed=UpdateFormat.ReadFor(manifest,product);
             if(!image.SequenceEqual(UpdateFormat.Unpack(full,parsed)))throw new InvalidDataException("完整包回读不一致。");
             info("正在核对签名并写入发行目录…");
             var fullPath=Path.Combine(folder,r.FullName);
@@ -205,7 +248,7 @@ static class ReleaseBuilder {
             if(ticket!=null){
                 invite=UpdateFormat.Code(ticket);
                 UpdateFormat.AtomicFile(Path.Combine(folder,UpdateFormat.TicketName),ticket);
-                player=Path.Combine(folder,"SpireModDesk-Starter-"+v+".zip");
+                player=Path.Combine(folder,(desktop?"SpireModDesk-Desktop-Starter-":"SpireModDesk-Starter-")+v+".zip");
                 UpdateFormat.AtomicFile(player,Full(image,ticket));
                 files.Add(player);
             }

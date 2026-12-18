@@ -122,10 +122,10 @@ sealed class ReleaseWindow:Form {
     }
     object ProgramInfo(string file,bool old){
         var bytes=UpdateFormat.FileData(file,UpdateFormat.MaxApp);
-        var v=ReleaseBuilder.Inspect(file,bytes);string hash=UpdateFormat.Hex(bytes);
+        bool desktop;var v=ReleaseBuilder.InspectKind(file,bytes,out desktop);string hash=UpdateFormat.Hex(bytes);
         if(old){prior=file;priorHash=hash;}else{active=file;previewHash=hash;}
         var signature=WindowsSignature.Check(file);
-        return new{path=file,version=v,size=bytes.Length,sha=hash,auth=signature};
+        return new{path=file,version=v,size=bytes.Length,sha=hash,auth=signature,kind=desktop?"完整版":"兼容版"};
     }
     object Snapshot(){
         string source="",mirror="",notes="",hint="";
@@ -151,14 +151,20 @@ sealed class ReleaseWindow:Form {
         if(notes==""&&current!=null&&FileVersionInfo.GetVersionInfo(active).FileVersion=="1.0.9.0")notes="启动前核对进程、EXE 和所在目录的 Windows 完整性。检测到低完整性就提示换目录，暂停调用 Steam。普通下载目录提供迁移建议。左键在独立的内置工坊浏览，右键可选浏览器或 Steam 客户端。启动诊断新增窗口、进程和完整性信息，保留上传、更新与联机分享。";
         // Reuse only a signed release next to the author console, and only for the
         // exact binary picked above. Do not silently bind a different destination.
-        if(output==""&&current!=null){
+        if(current!=null&&notes==""){
             try{
                 var nearby=Path.Combine(Application.StartupPath,"本体发行文件");
-                var file=Path.Combine(nearby,UpdateFormat.Manifest);
+                bool desktop=UpdateFormat.DesktopAssembly(UpdateFormat.FileData(active,UpdateFormat.MaxApp))!=null;
+                var file=Path.Combine(nearby,desktop?UpdateFormat.DesktopManifest:UpdateFormat.LegacyManifest);
                 if(File.Exists(file)){
-                    var existing=UpdateFormat.ReadRelease(UpdateFormat.FileData(file,UpdateFormat.MaxFeed));
+                    var existing=UpdateFormat.ReadFor(UpdateFormat.FileData(file,UpdateFormat.MaxFeed),desktop?UpdateFormat.DesktopProduct:UpdateFormat.Product);
                     if(existing.sha256==previewHash){
                         output=nearby;notes=existing.notes;
+                        var channel=Path.Combine(nearby,UpdateFormat.TicketName);
+                        if(source==""&&File.Exists(channel)){
+                            var t=UpdateFormat.ReadTicket(UpdateFormat.FileData(channel,UpdateFormat.MaxTicket));
+                            source=t.source;mirror=t.mirror;
+                        }
                     }
                 }
             }catch{}
@@ -184,11 +190,12 @@ sealed class ReleaseWindow:Form {
         var job=new ReleaseJob{program=active,previous=prior,folder=output,source=Read(data,"source"),mirror=Read(data,"mirror"),notes=Read(data,"notes")};
         last=null;lastDigests.Clear();
         var b=ReleaseBuilder.Generate(job,s=>BeginInvoke(new Action(()=>Send("progress",s,null))));
+        var pair=ReleaseBuilder.IncludeSibling(b);
         last=b;
         foreach(string f in b.files)lastDigests.Add(f,UpdateFormat.Hex(UpdateFormat.FileData(f,UpdateFormat.MaxArchive)));
         string warn="";
         try{Cache(job);}catch{warn="发版成功。未能保存本机表单，下次需重新填写。";}
-        return new {version=b.release.version,from=b.release.fromVersion,delta=b.release.patchSize,full=b.release.fullSize,hasCode=b.code!="",folder=b.folder,
+        return new {version=b.release.version,from=b.release.fromVersion,delta=b.release.patchSize,full=b.release.fullSize,hasCode=b.code!="",folder=b.folder,pair=pair,
             files=b.files.Select(f=>new{name=Path.GetFileName(f),size=new FileInfo(f).Length,starter=f==b.playerPack}).ToArray(),
             source=b.source,mirror=b.mirror,player=Path.GetFileName(b.playerPack),notes=b.release.notes,sha=b.release.sha256,warning=warn,github=GitDraft.Available};
     }
@@ -227,7 +234,7 @@ sealed class ReleaseWindow:Form {
                 if(File.Exists(path)||!path.EndsWith(".spirekey",StringComparison.OrdinalIgnoreCase))
                     throw new InvalidDataException("请使用新的 .spirekey 文件名，不覆盖已有备份。");
                 if((!String.IsNullOrEmpty(output)&&(dir+"\\").StartsWith(output.TrimEnd('\\')+"\\",StringComparison.OrdinalIgnoreCase))||
-                   File.Exists(Path.Combine(dir,UpdateFormat.Manifest))||
+                   File.Exists(Path.Combine(dir,UpdateFormat.LegacyManifest))||File.Exists(Path.Combine(dir,UpdateFormat.DesktopManifest))||
                    System.Text.RegularExpressions.Regex.IsMatch(dir,@"(?i)(?:^|\\)(?:mods|workshop)(?:$|\\)"))
                     throw new InvalidDataException("密钥不能放在发版目录、游戏 MOD 或工坊目录中。");
                 UpdateFormat.CheckParents(dir);

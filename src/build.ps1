@@ -26,6 +26,12 @@ foreach ($part in @('Core','WinForms')) {
     $opts += "/resource:$lib\lib\net462\$name,$name"
 }
 $opts += "/resource:$lib\runtimes\win-x64\native\WebView2Loader.dll,WebView2Loader.dll"
+$opts += "/resource:$here\DefaultChannel.txt,DefaultChannel.txt"
+$opts += "/resource:$here\Guide.js,Guide.js"
+$opts += "/resource:$here\Guide.css,Guide.css"
+$shots=@(Get-ChildItem -LiteralPath "$here\lib\Guide" -File -Filter 'guide-*.png')
+if($shots.Count -ne 21){throw 'Missing localized guide images'}
+foreach($shot in $shots){$opts += "/resource:$($shot.FullName),$($shot.Name)"}
 foreach ($asset in @('ui.html','locales.tsv','SpireUpdateKey.xml','ManagerUpdate.js','ManagerUpdate.css','WorkshopSync.js','Compatibility.js','ModDrag.js','ModDesk.css','WorkshopSync.css','StartupAudit.js','Language.js','style.css','Theme.css','app.js','Profiles.js','Tools.js','Workspace.js','Creator.js','Advanced.js','Gallery.js','Coop.js','Duplicates.js','sky.jpg','logo.png','plush.png','shy.png','fierce.png','THIRD-PARTY.txt')) {
     $opts += "/resource:$here\$asset,$asset"
 }
@@ -34,7 +40,7 @@ $appInfo=$versionSource+'.manifest'
 try{
     $versionCode='using System.Reflection;[assembly:AssemblyVersion("'+$Version+'.0")][assembly:AssemblyFileVersion("'+$Version+'.0")][assembly:AssemblyInformationalVersion("v'+$Version+'")]'
     [IO.File]::WriteAllText($versionSource,$versionCode,[Text.Encoding]::UTF8)
-    [IO.File]::WriteAllText($appInfo,([IO.File]::ReadAllText("$here\app.manifest").Replace('assemblyIdentity version="1.0.2.0"',('assemblyIdentity version="'+$Version+'.0"'))),[Text.Encoding]::UTF8)
+    [IO.File]::WriteAllText($appInfo,([IO.File]::ReadAllText("$here\app.manifest") -replace 'assemblyIdentity version="[\d.]+"',('assemblyIdentity version="'+$Version+'.0"')),[Text.Encoding]::UTF8)
     & $csc @opts "/win32manifest:$appInfo" /r:System.Security.dll $versionSource "$here\UpdateFormat.cs" "$here\UpdateSource.cs" "$here\UpdateSwap.cs" "$here\ManagerUpdate.cs" "$here\WorkshopSync.cs" "$here\WorkshopMonitor.cs" "$here\WorkshopHost.cs" /r:System.Net.Http.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll "$here\StartupStorage.cs" "$here\BrowserStartup.cs" "$here\ExecutionSafety.cs" "$here\SteamNotices.cs" "$here\LocationDialog.cs" "$here\Host.cs" "$here\Desk.cs" "$here\GameRelease.cs" "$here\Scanner.cs" "$here\Config.cs" "$here\Workshop.cs" "$here\Audit.cs" "$here\Share.cs" "$here\Local.cs" "$here\Folders.cs" "$here\Creator.cs" "$here\Publishing.cs" "$here\StartupAudit.cs" "$here\SteamDiscovery.cs" "$here\SteamAccess.cs" "$here\SteamWorkshopCache.cs" "$here\SteamBridge.cs" "$here\Changes.cs" "$here\CoreFiles.cs"
     if ($LASTEXITCODE -ne 0) {throw 'Build failed.'}
 }finally{

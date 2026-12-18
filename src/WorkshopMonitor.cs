@@ -22,11 +22,25 @@ static class WorkshopDisk
             try{
                 var parent=Directory.GetParent(root);
                 if(parent==null||parent.Parent==null)continue;
+                // A subscription may create its directory before or after Steam writes the ACF.
+                // Read the direct children in one enumeration, without opening any MOD files.
+                var dir=new DirectoryInfo(root);
+                if(dir.Exists){
+                    LocalMods.CheckParents(root);
+                    records.Add("root/"+dir.FullName);
+                    foreach(var entry in dir.EnumerateDirectories()){
+                        ulong number;
+                        if((entry.Attributes&FileAttributes.ReparsePoint)!=0||
+                           !UInt64.TryParse(entry.Name,NumberStyles.None,CultureInfo.InvariantCulture,out number)||number==0)continue;
+                        records.Add("folder/"+entry.Name+"/"+entry.LastWriteTimeUtc.Ticks.ToString(CultureInfo.InvariantCulture));
+                    }
+                }
                 string file=Path.Combine(parent.Parent.FullName,"appworkshop_2868840.acf");
                 var info=new FileInfo(file);
                 if(!info.Exists)continue;
                 if(info.Length>16*1024*1024||info.Length==0||(info.Attributes&FileAttributes.ReparsePoint)!=0)return "";
                 LocalMods.CheckParents(info.DirectoryName);
+                long length=info.Length,modified=info.LastWriteTimeUtc.Ticks;
                 var data=new List<string>();
                 using(var reader=new StreamReader(new FileStream(file,FileMode.Open,FileAccess.Read,FileShare.ReadWrite|FileShare.Delete),Encoding.UTF8)){
                     string s,id="",section="";int level=0,lines=0;
@@ -53,6 +67,9 @@ static class WorkshopDisk
                     }
                     if(level!=0)return "";
                 }
+                info.Refresh();
+                if(!info.Exists||info.Length!=length||info.LastWriteTimeUtc.Ticks!=modified)return "";
+                records.Add("acf/"+file);
                 records.AddRange(data);
             }catch{return "";}
         }
@@ -62,12 +79,75 @@ static class WorkshopDisk
     }
 }
 
+// ACF and top-level folder polling cover startup and first subscriptions. File events
+// also catch a manifest that Steam finishes later, including a nested or in-place write.
+// Events are hints only. They never load files or alter the current list on their own.
+sealed class WorkshopFiles:IDisposable
+{
+    readonly Dictionary<string,FileSystemWatcher> watchers=new Dictionary<string,FileSystemWatcher>(StringComparer.OrdinalIgnoreCase);
+    long generation,lastWrite;
+    bool closed;
+    void Touch(){
+        Interlocked.Exchange(ref lastWrite,Stopwatch.GetTimestamp());
+        Interlocked.Increment(ref generation);
+    }
+    void Changed(object sender,FileSystemEventArgs e){
+        string name=e.Name??"";
+        if(e.ChangeType==WatcherChangeTypes.Changed&&
+            !name.EndsWith(".json",StringComparison.OrdinalIgnoreCase)&&
+            !name.EndsWith(".pck",StringComparison.OrdinalIgnoreCase)&&
+            !name.EndsWith(".dll",StringComparison.OrdinalIgnoreCase))return;
+        Touch();
+    }
+    void LostEvents(object sender,ErrorEventArgs e){Touch();}
+    internal bool Settling{
+        get{long at=Interlocked.Read(ref lastWrite);return at!=0&&Stopwatch.GetTimestamp()-at<Stopwatch.Frequency;}
+    }
+    internal string Snapshot(List<string> roots){
+        lock(watchers){
+            if(!closed&&!StartupAudit.LocalOnly){
+                foreach(string root in watchers.Keys.ToArray()){
+                    if(roots.Contains(root,StringComparer.OrdinalIgnoreCase)&&Directory.Exists(root)&&watchers[root].EnableRaisingEvents)continue;
+                    watchers[root].Dispose();watchers.Remove(root);
+                }
+                foreach(var root in roots){
+                    if(watchers.ContainsKey(root)||!Directory.Exists(root)||watchers.Count>=32)continue;
+                    FileSystemWatcher w=null;
+                    try{
+                        LocalMods.CheckParents(root);
+                        w=new FileSystemWatcher(root){
+                            IncludeSubdirectories=true,
+                            NotifyFilter=NotifyFilters.LastWrite|NotifyFilters.FileName|NotifyFilters.DirectoryName|NotifyFilters.Size
+                        };
+                        w.Created+=Changed;w.Deleted+=Changed;w.Renamed+=Changed;w.Changed+=Changed;w.Error+=LostEvents;
+                        w.EnableRaisingEvents=true;watchers.Add(root,w);
+                    }catch{if(w!=null)w.Dispose();} // Unsupported volume. Disk polling stays active.
+                }
+            }
+        }
+        var stamp=WorkshopDisk.Stamp(roots);
+        return stamp==""?"":stamp+"."+Interlocked.Read(ref generation).ToString(CultureInfo.InvariantCulture);
+    }
+    public void Dispose(){
+        lock(watchers){
+            closed=true;
+            foreach(var watch in watchers.Values)watch.Dispose();
+            watchers.Clear();
+        }
+    }
+}
+
 sealed partial class Desk
 {
+    readonly WorkshopFiles workshopFiles=new WorkshopFiles();
+    List<string> workshopLibraries=new List<string>();
+    internal void CloseWorkshop(){workshopFiles.Dispose();}
     readonly WorkshopBatch workshopBatch=new WorkshopBatch();
     readonly object detachedLock=new object();
     readonly HashSet<string> newlySubscribed=new HashSet<string>(StringComparer.Ordinal);
+    readonly HashSet<string> deferredDownloads=new HashSet<string>(StringComparer.Ordinal);
     readonly HashSet<string> detachedItems=new HashSet<string>(StringComparer.Ordinal);
+    readonly HashSet<string> absentAfterReceipt=new HashSet<string>(StringComparer.Ordinal);
     readonly Dictionary<string,DateTime> recentRemovals=new Dictionary<string,DateTime>();
     string subscriptionGame="";
     string subscriptionSettings="";
@@ -105,7 +185,7 @@ sealed partial class Desk
         lock(detachedLock){
             if(!Names.Equals(subscriptionGame,game)||!Names.Equals(subscriptionSettings,settings)){
                 subscriptionGame=game;subscriptionSettings=settings;
-                detachedItems.Clear();recentRemovals.Clear();newlySubscribed.Clear();
+                detachedItems.Clear();recentRemovals.Clear();newlySubscribed.Clear();deferredDownloads.Clear();absentAfterReceipt.Clear();
                 steamCovers.Clear();backgroundIssue="";SteamAccess.Clear();LoadReceipts();
             }
             return detachedItems.Where(id=>mods.Any(m=>m.workshop==id)).ToArray();
@@ -139,6 +219,7 @@ sealed partial class Desk
             if(kind=="subscribe"||kind=="unsubscribe"){
                 lock(detachedLock){
                     foreach(var id in success){
+                        absentAfterReceipt.Remove(id);
                         if(kind=="unsubscribe"){
                             detachedItems.Add(id);newlySubscribed.Remove(id);
                             recentRemovals[id]=DateTime.UtcNow.AddSeconds(ReceiptSeconds);
@@ -168,6 +249,10 @@ sealed partial class Desk
     {
         var roots=workshops.ToList();
         if(IsGame(game)){
+            foreach(var lib in workshopLibraries){
+                var path=Path.Combine(lib,"workshop","content",App);
+                if(!roots.Contains(path,Names)&&(Directory.Exists(path)||File.Exists(Path.Combine(lib,"workshop","appworkshop_2868840.acf"))))roots.Add(path);
+            }
             var common=Directory.GetParent(game);
             if(common!=null&&common.Parent!=null&&Names.Equals(common.Name,"common"))
             {
@@ -185,7 +270,8 @@ sealed partial class Desk
         string[] gone;
         lock(detachedLock)gone=detachedItems.ToArray();
         bool cleaned=current.Any(m=>m.source=="steam_workshop"&&gone.Contains(m.workshop)&&!File.Exists(m.manifest));
-        return new {release=InstalledRelease(new List<string>()),running=Running(),steam=SteamRunning(),disk=WorkshopDisk.Stamp(WorkshopRoots()),cleaned=cleaned,connected=SteamAccess.Connected};
+        var disk=workshopFiles.Snapshot(WorkshopRoots());
+        return new {release=InstalledRelease(new List<string>()),running=Running(),steam=SteamRunning(),disk=disk,settling=workshopFiles.Settling,cleaned=cleaned,connected=SteamAccess.Connected};
     }
     internal WorkshopReport SyncWorkshop(string reason,Action<WorkshopReport> signal,CancellationToken cancel)
     {
@@ -193,7 +279,6 @@ sealed partial class Desk
         StartupAudit.RequireOnline();
         if(!IsGame(game))return WorkshopReport.Info("missing");
         if(Running())return WorkshopReport.Info("game");
-        if(!SteamRunning())return WorkshopReport.Info("offline");
         string mode=Text(Read(Prefs),"workshopMode");
         if(mode=="")mode="auto";
         bool automatic=reason=="background";
@@ -202,6 +287,7 @@ sealed partial class Desk
         cancel.ThrowIfCancellationRequested();
         var roots=WorkshopRoots();
         uint local=ProfileAccount(settings);
+        if(!SteamRunning())return automatic?CachedWorkshop(roots,local,cancel):WorkshopReport.Info("offline");
         // All legacy settings and new installs start on disk only. A separate, explicit
         // opt-in enables native background checks. After a user-initiated client action
         // we may also follow a live download in that SAME logged-in process.
@@ -232,24 +318,45 @@ sealed partial class Desk
                 report.newFiles=report.items.Any(row=>newlySubscribed.Contains(row.id)&&(row.phase=="ok"||row.phase=="updated"));
             }
         }
-        report.disk=WorkshopDisk.Stamp(roots);
+        report.disk=workshopFiles.Snapshot(roots);
+        report.settling=workshopFiles.Settling;
         return report;
     }
     bool WaitingForNewFiles(){
         lock(detachedLock)return newlySubscribed.Count!=0;
     }
     WorkshopReport CachedWorkshop(List<string> roots,uint local,CancellationToken cancel){
-        var report=SteamWorkshopCache.Read(roots,local,RemovalHold(),cancel);
-        report.disk=WorkshopDisk.Stamp(roots);
+        var hold=RemovalHold();
+        var report=SteamWorkshopCache.Read(roots,local,new HashSet<ulong>(),cancel);
+        report.disk=workshopFiles.Snapshot(roots);
+        report.settling=workshopFiles.Settling;
         if(backgroundIssue!="")report.error=backgroundIssue;
         lock(detachedLock){
-            // An incomplete ACF is never a cancellation receipt. Only Steam callbacks
-            // or a subsequent authenticated query can retire a mod from the list.
+            // After a confirmed unsubscribe, Steam may temporarily return the old row.
+            // A complete per-profile snapshot without it followed by a new subscription
+            // is different from a stale row, even if the directory was never removed.
+            if(report.profileComplete){
+                var active=new HashSet<string>(report.items.Select(row=>row.id),StringComparer.Ordinal);
+                foreach(var id in detachedItems.Concat(recentRemovals.Keys))
+                    if(!active.Contains(id))absentAfterReceipt.Add(id);
+                bool changed=false;
+                foreach(string id in absentAfterReceipt.Where(active.Contains).ToArray()){
+                    absentAfterReceipt.Remove(id);detachedItems.Remove(id);
+                    if(recentRemovals.Remove(id))changed=true;
+                    hold.Remove(SteamBridge.Identifier(id));newlySubscribed.Add(id);
+                }
+                if(changed)SaveReceipts();
+            }
             report.detached=detachedItems.Where(id=>mods.Any(m=>m.workshop==id)).ToArray();
-            report.items=report.items.Where(row=>!detachedItems.Contains(row.id)).ToArray();
+            report.items=report.items.Where(row=>!detachedItems.Contains(row.id)&&!hold.Contains(SteamBridge.Identifier(row.id))).ToArray();
             report.count=report.items.Length;
             report.waiting=report.items.Any(row=>row.phase=="queued");
-            report.newFiles=report.items.Any(row=>newlySubscribed.Contains(row.id)&&row.phase=="ok");
+            report.newFiles=report.items.Any(row=>(newlySubscribed.Contains(row.id)||deferredDownloads.Contains(row.id))&&row.phase=="ok");
+            if(report.waiting){
+                var existing=new HashSet<string>(mods.Select(m=>m.workshop),StringComparer.Ordinal);
+                report.partialRefresh=!report.items.Any(r=>r.phase=="queued"&&existing.Contains(r.id))&&
+                    report.items.Any(r=>r.phase=="ok"&&!existing.Contains(r.id)&&roots.Any(root=>Directory.Exists(Path.Combine(root,r.id))));
+            }
         }
         return report;
     }
@@ -282,25 +389,33 @@ sealed partial class Desk
     {
         if(!IsGame(game)||Running())return new {status="game"};
         var roots=WorkshopRoots();
-        var before=WorkshopDisk.Stamp(roots);
+        var before=workshopFiles.Snapshot(roots);
+        if(workshopFiles.Settling||before==""&&roots.Any(Directory.Exists))return new {status="later"};
         var warnings=new List<string>();
-        var latest=Scanner.Scan(game,roots,warnings);
+        // New subscriptions can download in parallel. Include completed items without
+        // scanning an unfinished sibling, even when its JSON arrived before the payload.
+        var snapshot=SteamWorkshopCache.Read(roots,ProfileAccount(settings),RemovalHold(),CancellationToken.None);
+        var pending=new HashSet<string>(snapshot.items.Where(r=>r.phase=="queued"||r.phase=="waiting").Select(r=>r.id),StringComparer.Ordinal);
+        if(mods.Any(m=>pending.Contains(m.workshop)))return new {status="later"};
+        var latest=Scanner.Scan(game,roots,warnings,pending);
         SteamWorkshopCache.AttachCompatibility(roots,latest);
         bool reliable=warnings.Count==0;
         HashSet<string> retired;
         lock(detachedLock)retired=new HashSet<string>(detachedItems);
+        SteamWorkshopCache.FindRemoved(roots,mods,latest,retired);
         var map=ReindexWorkshop(mods,latest,retired);
-        if(map==null)return new {status="review"};
+        if(map==null)return new {status="review",disk=before};
         var audit=new ResourceAudit(latest).Run();
         var covers=Workshop.Cached(latest,game);
-        var disk=WorkshopDisk.Stamp(roots);
-        if(Running()||disk!=before)return new {status="later"};
+        var disk=workshopFiles.Snapshot(roots);
+        if(Running()||disk!=before||workshopFiles.Settling)return new {status="later"};
         var changes=Changes.Record(game,latest,reliable,warnings);
         // Leave config, revision, studio, drafts, subscriptions and preferences intact.
         mods=latest;workshops=roots;
         lock(detachedLock){
             detachedItems.RemoveWhere(id=>!mods.Any(m=>m.workshop==id));
-            newlySubscribed.RemoveWhere(id=>mods.Any(m=>m.workshop==id));
+            newlySubscribed.RemoveWhere(id=>mods.Any(m=>m.workshop==id)||snapshot.items.Any(r=>r.id==id&&r.phase=="ok"));
+            deferredDownloads.Clear();deferredDownloads.UnionWith(pending);
         }
         return new{status="ready",release=InstalledRelease(new List<string>()),mods=mods,detached=DetachedForScan(),indexMap=map,workshops=roots,disk=disk,audit=audit,covers=covers,changes=changes,warnings=warnings};
     }

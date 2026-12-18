@@ -267,6 +267,7 @@ function rowMenu(el,i,e){
  }
  else if(ws){
    rows.splice(1,0,cmd(uiT('打开创意工坊'),'link','item','Shift + W'),cmd(uiT('在 Steam 客户端打开'),'steam','client'));
+   rows.splice(3,0,cmd(uiT('查询本版游戏审核'),'shield',()=>installedReview(i)));
    rows.push(tree(uiT('Steam 操作'),'steam',[cmd(uiT('更新我发布的作品…'),'upfile',()=>creator(i)),isUnsubscribed(m)?cmd(uiT('工坊 MOD 更新'),'downfile','workshopUpdates'):cmd(uiT('下载订阅更新'),'downfile',()=>steamItem('download',[m.workshop])),cmd(uiT('复制工坊链接'),'copy',()=>copyText(wsUrl(m.workshop),uiT('工坊链接'))),cmd(uiT('复制工坊编号'),'copy',()=>copyText(m.workshop,uiT('工坊编号'))),cmd(uiT('查看工坊封面'),'image',()=>seeModImage(i)),cmd(uiT('刷新此项封面与资料'),'reload',()=>refreshCovers(m.workshop)),null,isUnsubscribed(m)?cmd(uiT('重新订阅…'),'plus',()=>steamItem('subscribe',[m.workshop])):cmd(uiT('取消订阅…'),'minus',()=>steamItem('unsubscribe',[m.workshop]),'',true)]));
  }else rows.push(cmd(uiT('工坊搜索'),'search','shopSearch'),tree(uiT('发布或更新到工坊…'),'upfile',[cmd(uiT('上传新 MOD…'),'upfile',()=>creator(i,'new')),cmd(uiT('更新我的 MOD…'),'reload',()=>creator(i,'update')),cmd(uiT('继续编辑草稿…'),'edit',()=>creator(i))]));
  const pairs=related(i);

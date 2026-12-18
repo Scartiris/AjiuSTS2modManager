@@ -131,9 +131,15 @@ sealed partial class Desk
     void Discover(Map paths,List<string> warnings)
     {
         List<string> libs=Libraries();
+        workshopLibraries=libs;
         game=Text(paths,"game");
-        if(game==""&&IsGame(Application.StartupPath))game=Application.StartupPath;
-        if(game=="")
+        if(!IsGame(game)&&IsGame(Application.StartupPath))game=Application.StartupPath;
+        if(!IsGame(game)){
+            var parent=Directory.GetParent(Application.StartupPath.TrimEnd('\\'));
+            if(parent!=null&&Names.Equals(parent.Name,"Mods")&&parent.Parent!=null&&IsGame(parent.Parent.FullName))
+                game=parent.Parent.FullName;
+        }
+        if(!IsGame(game))
         {
             game=libs.Select(x=>Path.Combine(x,"common","Slay the Spire 2")).FirstOrDefault(IsGame) ?? "";
         }
@@ -177,6 +183,7 @@ sealed partial class Desk
             catch(Exception ex) { warnings.Add(ex.Message); }
         }
         int oldWarnings=warnings.Count;
+        var startDisk=workshopFiles.Snapshot(WorkshopRoots());
         mods=Scanner.Scan(game,workshops,warnings);
         SteamWorkshopCache.AttachCompatibility(workshops,mods);
         object changes=Changes.Record(game,mods,oldWarnings==warnings.Count,warnings);
@@ -184,7 +191,7 @@ sealed partial class Desk
         incoming=null;library=new FolderLibrary();
         localLibrary=FolderLibrary.Read(game==""?"":Path.Combine(game,"Mods"),mods);
         return new Map {{"game",game},{"version",release.version},{"release",release},{"localOnly",StartupAudit.LocalOnly},{"integrity",ExecutionSafety.Current().Report()},{"workshops",workshops},{"settings",settings},
-            {"detached",DetachedForScan()},{"alternateData",StartupStorage.OtherHome},{"alternateLoader",StartupStorage.OtherRuntime},{"alternateView",StartupStorage.OtherView},{"workshopDisk",WorkshopDisk.Stamp(workshops)},{"configNotes",warnings.Take(oldWarnings).ToArray()},{"config",cfg},{"mods",mods},{"warnings",warnings},{"running",Running()},
+            {"detached",DetachedForScan()},{"alternateData",StartupStorage.OtherHome},{"alternateLoader",StartupStorage.OtherRuntime},{"alternateView",StartupStorage.OtherView},{"workshopDisk",startDisk},{"configNotes",warnings.Take(oldWarnings).ToArray()},{"config",cfg},{"mods",mods},{"warnings",warnings},{"running",Running()},
             {"changes",changes},{"subscribed",CachedSubscriptions(warnings)},{"lastPublication",TryRead(LastPublished,warnings)},{"publicationHistory",Get(TryRead(Publications,warnings),"items") as object[]??new object[0]},{"localCandidates",localLibrary.Loose.Count},{"cover",Artwork.Read()},{"home",Entry.Home},{"prefs",TryRead(Prefs,warnings)},{"covers",Workshop.Cached(mods,game)},{"audit",new ResourceAudit(mods).Run()}};
     }
     void Verify(Map a)
@@ -259,6 +266,11 @@ sealed partial class Desk
                 using(var client=new SteamBridge(game,Progress))return client.Owned(Text(a,"id"));
             }
             case "uploadReview":return UploadReview.Check(Text(a,"id"),Text(a,"key"));
+            case "installedReview":{
+                var mod=mods[Index(Get(a,"index"),mods.Count)];
+                if(mod.workshop!=Text(a,"workshop"))throw new InvalidDataException("请重新扫描后再核对文件。");
+                return UploadReview.Installed(mod,workshops);
+            }
             case "coverSources":{
                 CheckClosed();
                 if(Object.Equals(Get(a,"background"),true)&&!SteamAccess.Connected)return 0;
