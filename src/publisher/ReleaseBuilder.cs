@@ -29,9 +29,9 @@ static class ReleaseBuilder {
         byte[] ticket=Sign(new UpdateTicket{product=UpdateFormat.Product,source=source,mirror=mirror},UpdateFormat.SignTicket,key);
         UpdateFormat.ReadTicket(ticket);return ticket;
     }
-    static void Entry(ZipArchive zip,string name,byte[] bytes){
+    static void Entry(ZipArchive zip,string name,byte[] bytes,DateTimeOffset timestamp){
         var entry=zip.CreateEntry(name,CompressionLevel.Optimal);
-        entry.LastWriteTime=new DateTimeOffset(2024,1,1,0,0,0,TimeSpan.Zero);
+        entry.LastWriteTime=timestamp;
         using(var f=entry.Open())f.Write(bytes,0,bytes.Length);
     }
     // Our single-volume archives always start with the Chinese executable, with no
@@ -50,8 +50,9 @@ static class ReleaseBuilder {
         using(var ms=new MemoryStream()){
             // .NET Framework only marks explicitly encoded entries for the canonical Encoding.UTF8.
             using(var zip=new ZipArchive(ms,ZipArchiveMode.Create,true,Encoding.UTF8)){
-                Entry(zip,UpdateFormat.AppName+".exe",bytes);
-                if(ticket!=null)Entry(zip,UpdateFormat.TicketName,ticket);
+                var timestamp=DateTimeOffset.Now;
+                Entry(zip,UpdateFormat.AppName+".exe",bytes,timestamp);
+                if(ticket!=null)Entry(zip,UpdateFormat.TicketName,ticket,timestamp);
             }
             byte[] archive=ms.ToArray();
             CheckFileNameEncoding(archive);

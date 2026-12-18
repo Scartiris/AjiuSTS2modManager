@@ -4,7 +4,7 @@
 
 ## 新用户
 
-下载并解压 **[Desktop-Starter 完整版](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.12/SpireModDesk-Desktop-Starter-1.0.12.zip)**。将中文名程序和 `SpireModDesk.channel` 保存在同一文件夹，首次启动时管理器会校验并识别更新源。完整版内置同一份签名配置。选择过其他更新源或主动断开后，请按下方步骤手动连接。
+下载并解压 **[Desktop-Starter 完整版](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.13/SpireModDesk-Desktop-Starter-1.0.13.zip)**。将中文名程序和 `SpireModDesk.channel` 保存在同一文件夹，首次启动时管理器会校验并识别更新源。完整版内置同一份签名配置。选择过其他更新源或主动断开后，请按下方步骤手动连接。
 
 ## v1.0.10 如何升级
 
@@ -14,8 +14,8 @@
 
 | 使用场景 | 选择的文件 |
 | --- | --- |
-| 新用户、希望自带 .NET 10 | `SpireModDesk-Desktop-Starter-1.0.12.zip` |
-| 使用 .NET Framework 4.8 | `SpireModDesk-Starter-1.0.12.zip` |
+| 新用户、希望自带 .NET 10 | `SpireModDesk-Desktop-Starter-1.0.13.zip` |
+| 使用 .NET Framework 4.8 | `SpireModDesk-Starter-1.0.13.zip` |
 | 已连接更新源 | 在管理器里检查更新，程序自动选择匹配通道 |
 | 开发与复核 | GitHub 的 Source code 或对应发布标签 |
 
@@ -30,7 +30,7 @@
 SMD1-eyJib2R5Ijoie1wicHJvZHVjdFwiOlwiU3BpcmVNb2REZXNrLndpbmRvd3MteDY0LzFcIixcInNvdXJjZVwiOlwiaHR0cHM6Ly9naXRodWIuY29tL1NjYXJ0aXJpcy9Baml1U1RTMm1vZE1hbmFnZXJcIixcIm1pcnJvclwiOlwiXCJ9Iiwic2lnbmF0dXJlIjoiRExFUHZ1eFI2M2ZVQi9UV2JSOVlvejlVelRmN1RETjRQN1RCQmFJTGVFTFNkZFl6NkdJV2pjR2FMWTh5ejB2eVV0cjVUUHpmSERsWjdyTnZxNG5ZNEx2WHUxcDBZTEZJUms0bW5BZHhCVTFnMUw3WWtxLy9Rajh5VEZ6VjhzZ0tUY0dKWGRxSkxuNVBnR0lhVkxmSlFxdG4zTDUvUzZUS1dOMTI2b094aU1tNVhyb1pYalpCK3VWYy92NXRTQy9YTGdmdDBjUzJ4bDhOR2NpZ3VNd05pY1pCLytCYmtYams4YkF6SXJNMnF4d1BpQjBEOVhTYXJpWE81OVc4THg0c1NMdEpLUTkyNXNXS0cwMm1BMWpBUWxLRi84QU5HcG85RnpKM0hUNUtta3dMV2Y2MkFCRi9Peklka3hHZWlWMUx5bmRqb1BSUzd3YlhuTU53S3dkK0tuN3lUQjEySitEcGUvdFFMdUtwdXJkL2tEMUR5RWxXTDdOQ1dHb2NJRDR6VkU4c1RQdC8xQ3pzdFgycmRYaUtRekREcmN1U2oyaXUyRForY09UQWJmOThTQUF5Y1dOL0FOTVl6anJxSWZYTTh5TTkydlRITlUwMnVPWjNFV2oydUhtVWpPM0M2VHFFZG9rUFFJYWJtVDVIQzdYMmdnaTJ0d3NzLzdhWUh4RWsifQ
 ```
 
-更新码只包含公开仓库地址、产品标识和签名，无须填写 GitHub 密码或访问令牌。可从 [v1.0.12 发行页](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.12)下载同一份 [更新码文本](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.12/SpireModDesk-update-code.txt)。
+更新码只包含公开仓库地址、产品标识和签名，无须填写 GitHub 密码或访问令牌。可从 [v1.0.13 发行页](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.13)下载同一份 [更新码文本](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.13/SpireModDesk-update-code.txt)。
 
 ## 常见问题
 
@@ -40,4 +40,3 @@ SMD1-eyJib2R5Ijoie1wicHJvZHVjdFwiOlwiU3BpcmVNb2REZXNrLndpbmRvd3MteDY0LzFcIixcInN
 - **升级前**　保存正在编辑的播放集，关闭游戏，并确认文件夹可写。保持两个文件在同一目录。Windows 可能会提示未知发布者，发行页提供下载文件的 SHA-256 校验值。
 - **安全位置**　管理器从工坊订阅或作者上传目录运行时不会自动改写本体。请解压到普通用户可写的独立目录。
 - **工坊 MOD 更新**　Steam 工坊订阅和管理器本体为两套更新流程。订阅内容由 Steam 负责下载。
-

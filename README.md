@@ -2,7 +2,7 @@
 
 为《杀戮尖塔 2》Steam 版制作的 Windows 桌面工具。管理本地与创意工坊 MOD，保存多套播放集，和朋友同步联机顺序。
 
-**[下载 v1.0.12 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.12/SpireModDesk-Desktop-Starter-1.0.12.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.12)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
+**[下载 v1.0.13 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.13/SpireModDesk-Desktop-Starter-1.0.13.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.13)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
 
 支持简体中文、English、日本語。完整版和兼容版均包含作者上传、更新作品和联机分享功能。按 `F1` 打开离线图解。
 
@@ -61,7 +61,7 @@
 
 首次使用 Desktop-Starter 包时会识别随附的签名更新配置。完整版也内置同一份签名配置。v1.0.10 自动更新会收到功能相同的兼容版，继续使用系统的 .NET Framework 4.8。默认自动检查并提醒，可在「设置 → 管理器更新」切换为「自动下载，下次启动安装」。已有用户可[复制作者更新码](docs/updates.md)连接本仓库。
 
-发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.12 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
+发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.13 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
 
 ## 源码和美术版权
 
@@ -74,5 +74,3 @@
 **English** — Download the **Desktop-Starter** ZIP from [Releases](https://github.com/Scartiris/AjiuSTS2modManager/releases/latest), extract both files together, then open the EXE. Use the globe icon to switch languages. The player build includes the Workshop upload and update tools. [Artwork rights](ARTWORK.md) are reserved separately from the MIT-licensed code.
 
 **日本語** — [リリース](https://github.com/Scartiris/AjiuSTS2modManager/releases/latest)から **Desktop-Starter** の ZIP をダウンロードし、2 つのファイルを同じフォルダーに展開して EXE を起動します。右上の地球アイコンで日本語を選択できます。プレイヤー版にはワークショップへの投稿と更新機能も含まれます。イラスト等の権利については[美術作品の著作権表示](ARTWORK.md)をご覧ください。
-
-
