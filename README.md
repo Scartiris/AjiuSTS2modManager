@@ -2,7 +2,7 @@
 
 为《杀戮尖塔 2》Steam 版制作的 Windows 桌面工具。管理本地与创意工坊 MOD，保存多套播放集，和朋友同步联机顺序。
 
-**[下载 v1.0.13 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.13/SpireModDesk-Desktop-Starter-1.0.13.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.13)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
+**[下载 v1.0.15 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.15/SpireModDesk-Desktop-Starter-1.0.15.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.13)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
 
 支持简体中文、English、日本語。完整版和兼容版均包含作者上传、更新作品和联机分享功能。按 `F1` 打开离线图解。
 
