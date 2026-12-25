@@ -61,13 +61,49 @@ static class Share {
     public static string Fingerprint(Map p){
         string sum=Sum(Pack(p,false),12);return sum.Substring(0,4)+"-"+sum.Substring(4,4)+"-"+sum.Substring(8);
     }
-    public static Map Encode(Map p){
-        byte[] raw=Pack(p,true);string data;
+    // Keep the v1 payload and list fingerprint byte-for-byte compatible. v1 readers
+    // stop at its checksum. Display names in the optional suffix never select an item.
+    const string NamesMark=".N1-";
+    static string Compress(byte[] raw){
         using(var ms=new MemoryStream()){
             using(var stream=new DeflateStream(ms,CompressionLevel.Optimal,true))stream.Write(raw,0,raw.Length);
-            data=Convert.ToBase64String(ms.ToArray()).TrimEnd('=').Replace('/','_').Replace('+','-');
+            return Convert.ToBase64String(ms.ToArray()).TrimEnd('=').Replace('/','_').Replace('+','-');
         }
-        string code=Prefix+data+"."+Sum(raw,12);
+    }
+    static byte[] Expand(string text){
+        string data=text.Replace('_','/').Replace('-','+');
+        byte[] compressed=Convert.FromBase64String(data.PadRight((data.Length+3)/4*4,'='));
+        using(var ms=new MemoryStream(compressed))using(var stream=new DeflateStream(ms,CompressionMode.Decompress))
+        using(var output=new MemoryStream()){
+            byte[] b=new byte[8192];int size;
+            while((size=stream.Read(b,0,b.Length))!=0){
+                if(output.Length+size>Max)throw new InvalidDataException();
+                output.Write(b,0,size);
+            }
+            return output.ToArray();
+        }
+    }
+    static byte[] Names(object[] rows,string binding){
+        bool any=false;
+        using(var ms=new MemoryStream())using(var w=new BinaryWriter(ms,Utf8)){
+            w.Write(binding);
+            foreach(Map m in rows){
+                string title=Str(m,"title").Trim();
+                if(title==Str(m,"id")||title.Length>192||title.Any(Char.IsControl))title="";
+                w.Write(title);any|=title.Length>0;
+                if(ms.Length>Max)return null;
+            }
+            w.Flush();return any?ms.ToArray():null;
+        }
+    }
+    public static Map Encode(Map p){
+        byte[] raw=Pack(p,true);
+        string binding=Sum(raw,12),code=Prefix+Compress(raw)+"."+binding;
+        var names=Names((object[])p["items"],binding);
+        if(names!=null){
+            string suffix=NamesMark+Compress(names)+"."+Sum(names,12);
+            if(code.Length+suffix.Length<1500000)code+=suffix;
+        }
         // Check the same decoder used by a friend, not merely the compressed buffer.
         if(!Pack(Decode(code),true).SequenceEqual(raw))
             throw new InvalidDataException("联机码自检未通过，请改用 JSON 文件。");
@@ -82,19 +118,9 @@ static class Share {
             int start=token.IndexOf(Prefix,StringComparison.OrdinalIgnoreCase);
             int end=start<0?-1:token.IndexOf('.',start);
             if(start<0||end<start+6||end+13>token.Length)throw new InvalidDataException();
-            string data=token.Substring(start+4,end-start-4).Replace('_','/').Replace('-','+');
-            byte[] compressed=Convert.FromBase64String(data.PadRight((data.Length+3)/4*4,'='));
-            byte[] raw;
-            using(var ms=new MemoryStream(compressed))using(var stream=new DeflateStream(ms,CompressionMode.Decompress))
-            using(var output=new MemoryStream()){
-                byte[] b=new byte[8192];int size;
-                while((size=stream.Read(b,0,b.Length))!=0){
-                    if(output.Length+size>Max)throw new InvalidDataException();
-                    output.Write(b,0,size);
-                }
-                raw=output.ToArray();
-            }
-            if(!Sum(raw,12).Equals(token.Substring(end+1,12),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
+            byte[] raw=Expand(token.Substring(start+4,end-start-4));
+            string binding=Sum(raw,12);
+            if(!binding.Equals(token.Substring(end+1,12),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
             using(var ms=new MemoryStream(raw))using(var reader=new BinaryReader(ms,Utf8)){
                 if(reader.ReadByte()!=1)throw new InvalidDataException();
                 var p=new Map{{"format","spire2/1"},{"name",Field(reader,48)},{"game",Field(reader,96)}};
@@ -114,6 +140,21 @@ static class Share {
                     items[i]=new Map{{"id",id},{"version",version},{"source",ws==0?"mods_directory":"steam_workshop"},{"workshop",ws==0?"":ws.ToString(CultureInfo.InvariantCulture)}};
                 }
                 if(ms.Position!=ms.Length)throw new InvalidDataException();
+                int tail=end+13;
+                if(token.IndexOf(NamesMark,tail,StringComparison.Ordinal)==tail){
+                    int at=tail+NamesMark.Length,stop=token.IndexOf('.',at);
+                    if(stop<=at||stop+13>token.Length)throw new InvalidDataException();
+                    byte[] names=Expand(token.Substring(at,stop-at));
+                    if(!Sum(names,12).Equals(token.Substring(stop+1,12),StringComparison.OrdinalIgnoreCase))throw new InvalidDataException();
+                    using(var data=new MemoryStream(names))using(var r=new BinaryReader(data,Utf8)){
+                        if(Field(r,12)!=binding)throw new InvalidDataException();
+                        foreach(Map m in items){
+                            string title=Field(r,192);
+                            if(!String.IsNullOrWhiteSpace(title))m["title"]=title;
+                        }
+                        if(data.Position!=data.Length)throw new InvalidDataException();
+                    }
+                }
                 p["items"]=items;
                 return p;
             }

@@ -33,6 +33,7 @@
     <NoWarn>$(NoWarn);SYSLIB0014;SYSLIB0057</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <EmbeddedResource Include="AutoApply.js" LogicalName="AutoApply.js" />
     <Compile Include="*.cs" Exclude=".build-*.cs"/>
     <Reference Include="Microsoft.Web.WebView2.Core">
       <HintPath>lib\WV\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll</HintPath>

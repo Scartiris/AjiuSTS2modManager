@@ -13,9 +13,9 @@ partial class DeskWindow
     CancellationTokenSource endSubscriptionWatch;
     bool checkingDisk;
     static readonly HashSet<string> sessionRequired=new HashSet<string>{
-        "scan","workshopRefresh","browse","apply","restore","installFolder","installZip",
+        "scan","workshopRefresh","browse","apply","applyFast","restore","installFolder","installZip",
         "removeLocal","returnLocal","published","ownedItem","coverSources","subscriptions",
-        "steamItem","publish","launch"
+        "steamItem","publish","launch","closeGame"
     };
     async Task StopSubscriptionWatch(){
         var run=subscriptionWatch;

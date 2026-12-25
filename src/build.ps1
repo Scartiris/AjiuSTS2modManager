@@ -1,4 +1,4 @@
-﻿param([string]$OutFile = (Join-Path $PSScriptRoot '阿九的尖塔Mod管理器.exe'),[string]$Version='',[switch]$LocalOnly)
+param([string]$OutFile = (Join-Path $PSScriptRoot '阿九的尖塔Mod管理器.exe'),[string]$Version='',[switch]$LocalOnly)
 $ErrorActionPreference = 'Stop'
 $here = $PSScriptRoot
 if(!$Version){$Version=[IO.File]::ReadAllText((Join-Path $here 'version.txt')).Trim()}
@@ -28,6 +28,7 @@ foreach ($part in @('Core','WinForms')) {
 $opts += "/resource:$lib\runtimes\win-x64\native\WebView2Loader.dll,WebView2Loader.dll"
 $opts += "/resource:$here\DefaultChannel.txt,DefaultChannel.txt"
 $opts += "/resource:$here\Guide.js,Guide.js"
+$opts += "/resource:$here\AutoApply.js,AutoApply.js"
 $opts += "/resource:$here\Guide.css,Guide.css"
 $shots=@(Get-ChildItem -LiteralPath "$here\lib\Guide" -File -Filter 'guide-*.png')
 if($shots.Count -ne 21){throw 'Missing localized guide images'}

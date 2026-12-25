@@ -20,7 +20,7 @@ sealed partial class Desk
     static readonly Encoding Utf8 = new UTF8Encoding(false,true);
     static readonly StringComparer Names = StringComparer.OrdinalIgnoreCase;
     const int Limit = 8 * 1024 * 1024;
-    string game = "", settings = "", revision = "";
+    string game = "", settings = "", revision = "", modRevision = "";
     public Action<string> Progress=delegate{};
     public Func<string,string> Translate=s=>s;
     readonly Studio studio=new Studio();
@@ -118,7 +118,7 @@ sealed partial class Desk
     {
         return !String.IsNullOrEmpty(dir) && Path.IsPathRooted(dir) && File.Exists(Path.Combine(dir,Exe));
     }
-    static bool Running()
+    internal static bool Running()
     {
         var processes=Process.GetProcessesByName("SlayTheSpire2");
         foreach(var p in processes) p.Dispose();
@@ -127,6 +127,39 @@ sealed partial class Desk
     static void CheckClosed()
     {
         if (Running()) throw new InvalidOperationException("《杀戮尖塔 2》正在运行，请先退出游戏。");
+    }
+    // The browser never chooses an executable, PID or window. Re-identify the same instance
+    // after the confirmation dialog, even if the user quit and restarted during the dialog.
+    internal static string GameWindow(string directory,string confirmToken=null)
+    {
+        if(!IsGame(directory))throw new InvalidOperationException("请先设置游戏目录。");
+        string expected=Path.GetFullPath(Path.Combine(directory,Exe));
+        var candidates=Process.GetProcessesByName("SlayTheSpire2");
+        try{
+            int session;
+            using(var me=Process.GetCurrentProcess())session=me.SessionId;
+            Process gameWindow=null;
+            foreach(var p in candidates){
+                if(p.HasExited||p.SessionId!=session)continue;
+                string file=p.MainModule.FileName;
+                if(!Names.Equals(Path.GetFullPath(file),expected))continue;
+                if(gameWindow!=null)throw new InvalidOperationException("检测到多个游戏实例，请在游戏中分别退出。");
+                gameWindow=p;
+            }
+            if(gameWindow==null){
+                if(candidates.Length==0)return "";
+                throw new InvalidOperationException("运行中的游戏与所选目录不一致，未发送关闭请求。");
+            }
+            var target=gameWindow;
+            string token=target.Id.ToString()+"/"+target.StartTime.ToUniversalTime().Ticks.ToString();
+            if(target.MainWindowHandle==IntPtr.Zero)throw new InvalidOperationException("找不到可关闭的游戏窗口，请稍后重试或在游戏中退出。");
+            if(confirmToken==null)return token;
+            if(confirmToken!=token||target.HasExited)throw new InvalidOperationException("游戏进程已变化，请重新确认。");
+            if(!target.CloseMainWindow())throw new InvalidOperationException("游戏未接受关闭请求，请在游戏内确认或退出。");
+            return token;
+        }catch(System.ComponentModel.Win32Exception){
+            throw new InvalidOperationException("无法访问游戏窗口，请在游戏内正常退出。");
+        }finally{foreach(var p in candidates)p.Dispose();}
     }
     void Discover(Map paths,List<string> warnings)
     {
@@ -173,8 +206,8 @@ sealed partial class Desk
     {
         revision="";studio.Clear();packages.Clear();chosenZip="";
         var warnings=new List<string>();
-        Discover(TryRead(Paths,warnings),warnings);
         if(SteamAppIdGuard.Warning!="")warnings.Add(SteamAppIdGuard.Warning);
+        Discover(TryRead(Paths,warnings),warnings);
         var release=InstalledRelease(warnings);
         var cfg=new Map {{"revision",""},{"enabled",false},{"items",new object[0]},
             {"hasPlan",false},{"planDiff",false},{"planItems",new object[0]}};
@@ -189,6 +222,7 @@ sealed partial class Desk
         SteamWorkshopCache.AttachCompatibility(workshops,mods);
         object changes=Changes.Record(game,mods,oldWarnings==warnings.Count,warnings);
         revision=Text(cfg,"revision");
+        modRevision=Text(cfg,"modRevision");
         incoming=null;library=new FolderLibrary();
         localLibrary=FolderLibrary.Read(game==""?"":Path.Combine(game,"Mods"),mods);
         return new Map {{"game",game},{"version",release.version},{"release",release},{"localOnly",StartupAudit.LocalOnly},{"integrity",ExecutionSafety.Current().Report()},{"workshops",workshops},{"settings",settings},
@@ -207,7 +241,7 @@ sealed partial class Desk
             throw new InvalidDataException("MOD 索引无效，请重新扫描。");
         return (int)value;
     }
-    void Apply(Map a)
+    void Apply(Map a,bool automatic=false)
     {
         Verify(a);
         object[] order=Get(a,"order") as object[];
@@ -230,7 +264,15 @@ sealed partial class Desk
             {"path",mods[i].path},{"enabled",on.Contains(i)}
         }).ToArray();
         CheckClosed();
-        Config.Apply(settings,revision,(bool)a["enabled"],items,Backups);
+        string expected=revision;
+        if(automatic&&modRevision!=""){
+            // The game can save audio/video settings on exit. Only rebase onto those
+            // changes if the MOD list and the launcher plan are both unchanged.
+            var disk=Config.Read(settings);
+            if(Text(disk,"modRevision")==modRevision)expected=Text(disk,"revision");
+        }
+        CheckClosed();
+        Config.Apply(settings,expected,(bool)a["enabled"],items,Backups);
     }
     // Capture scan data before starting the background request. Applying a playset can run concurrently.
     public Func<object> CoverJob(Map args,Action<int,int> progress)
@@ -386,12 +428,25 @@ sealed partial class Desk
                 var indices=raw.Select(x=>Index(x,mods.Count)).ToArray();
                 return CoreFiles.Compute(mods,indices,Progress);
             }
+            case "gameWindow":return GameWindow(game);
+            case "closeGame":{
+                string token=Text(a,"token");
+                if(token==""||!Object.Equals(Get(a,"confirm"),true))throw new InvalidOperationException("请先确认关闭游戏。");
+                return GameWindow(game,token)!="";
+            }
             case "share": return Share.Encode(Get(a,"value") as Map);
             case "decode": return Share.Decode(Text(a,"code"));
             case "logs": return LogReview.Load(Saves,mods);
             case "covers": return CoverJob(a,null)();
             case "save": Write(Prefs,Get(a,"prefs") as Map);return true;
             case "apply": Apply(a);return Scan();
+            case "applyFast":{
+                Apply(a,true);
+                var saved=Config.Read(settings);
+                revision=Text(saved,"revision");
+                modRevision=Text(saved,"modRevision");
+                return saved;
+            }
             case "history": return Config.History(settings,Backups);
             case "restore":
                 Verify(a);

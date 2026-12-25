@@ -25,6 +25,7 @@ sealed class PublishDraft
     static readonly Encoding U8=new UTF8Encoding(false,true);
     public readonly ulong Id;
     public readonly string Title,Description,Note;
+    public readonly string Language;
     public readonly int Visibility;
     public readonly string[] Tags;
     public readonly ulong[] Dependencies;
@@ -52,6 +53,10 @@ sealed class PublishDraft
         Descriptors=labels.Cast<int>().Distinct().ToArray();
         Title=Field(data,"title",128);
         Description=Field(data,"description",7999);Note=Field(data,"note",7999);
+        Language=Field(data,"language",32).ToLowerInvariant();
+        if(Language=="")Language="english";
+        if(!new[]{"english","schinese","tchinese","japanese","koreana","thai","bulgarian","czech","danish","dutch","finnish","french","german","greek","hungarian","italian","norwegian","polish","portuguese","brazilian","romanian","russian","spanish","latam","swedish","turkish","ukrainian","vietnamese"}.Contains(Language))
+            throw new InvalidDataException("作品语言无效，请从语言分类中选择。");
         if(Id==0&&Title=="")throw new InvalidDataException("新作品需要填写标题。");
         if(Title.Any(Char.IsControl))throw new InvalidDataException("标题含有无法支持的字符。");
         if(Note=="")throw new InvalidDataException("请写一段简短的更新说明。");
@@ -105,10 +110,16 @@ sealed class Studio
             if(autoImage=="")autoImage=new[]{"image.png","image.jpg","image.jpeg","cover.png","preview.png","mod_image.png"}
                 .Select(s=>Path.Combine(workspace.Content,s)).FirstOrDefault(File.Exists)??"";
             var m=files.Mod;
+            var members=files.Members;
+            var bundledIds=new HashSet<string>(members.Select(x=>x.id),StringComparer.OrdinalIgnoreCase);
+            var required=members.SelectMany(x=>x.deps).Where(d=>!d.optional&&!bundledIds.Contains(d.id))
+                .Select(d=>d.id).Distinct(StringComparer.OrdinalIgnoreCase).ToArray();
             return new {root=Folder,id=m.id,name=m.name,version=m.version,description=m.description,dll=m.dll,bytes=files.Size,
-                files=files.Items,excluded=files.Excluded+excluded,omitted=files.Omitted,warnings=m.warnings.Concat(workspace.Notes).ToArray(),
+                members=members.Select(x=>new{x.id,x.name,x.version,folder=x==m?"":x.path.Substring(files.Root.Length+1)}).ToArray(),
+                files=files.Items,excluded=files.Excluded+excluded,omitted=files.Omitted,
+                warnings=members.SelectMany(x=>x.warnings.Select(w=>x==m?w:x.id+" · "+w)).Concat(workspace.Notes).ToArray(),
                 key=files.ContentKey,source=archive!=""?"zip":workspace.Official?"workspace":"folder",official=workspace.Official,hasImage=autoImage!="",
-                hints=workspace.Hints,linked=workspace.Id,lastKey=workspace.LastKey,requires=m.deps.Where(d=>!d.optional).Select(d=>d.id).ToArray()};
+                hints=workspace.Hints,linked=workspace.Id,lastKey=workspace.LastKey,requires=required};
         }
         catch{Clear();throw;}
     }
@@ -182,6 +193,8 @@ sealed class Studio
     {
         if(files==null)throw new InvalidOperationException("请先重新选择作品目录或 ZIP。");
         var d=new PublishDraft(args);
+        if(files.Members.Length>1&&(!args.ContainsKey("bundle")||!Object.Equals(args["bundle"],true)))
+            throw new InvalidDataException("请核对主 MOD 与子 MOD 后再一起提交。");
         if(d.Id==0&&cover==null)throw new InvalidDataException("请为新作品选择一张预览图。");
         if(createdId!=""&&d.Id.ToString(CultureInfo.InvariantCulture)!=createdId)
             throw new PublishIssue("created",createdId,new InvalidOperationException("请使用已创建的工坊编号继续上传。"));
@@ -211,6 +224,7 @@ sealed class Studio
                 Map result=api.Publish(d,content,preview,id=>{createdId=id;remember(id);});
                 result["hash"]=files.ContentKey;result["mod"]=files.Mod.id;result["version"]=files.Mod.version;
                 result["files"]=files.Items.Count;result["bytes"]=files.Size;result["name"]=files.Mod.name;
+                result["members"]=files.Members.Select(x=>x.id).ToArray();
                 Clear();return result;
             }
         }

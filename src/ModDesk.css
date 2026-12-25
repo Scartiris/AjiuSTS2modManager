@@ -105,3 +105,32 @@ html[lang=en] #detail .detailFoot button[data-do=item]{font-size:12px}
  .grip .rank{font-size:12px}
 }
 
+/* Author previews and Workshop metadata follow the burgundy / brass palette. */
+.pubBundle,.workshopDates{
+ border:1px solid #805343a8;border-radius:8px;
+ background:linear-gradient(105deg,#49302d84,#21191dba);padding:10px 13px;margin:8px 0
+}
+.pubBundle>div:first-child,.workshopDates .dateHead>span{display:flex;align-items:center;gap:7px;color:#f2cb93}
+.pubBundle .bundleRows{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(295px,100%),1fr));gap:5px 14px;max-height:148px;overflow:auto;margin:8px 0}
+.bundleRows>div{display:flex;gap:8px;align-items:center;background:#180f144a;padding:7px 9px;border-radius:5px;min-width:0;overflow-wrap:anywhere}
+.bundleRows>div>span{font-size:11.5px;line-height:1.6;border:1px solid #8b5060;border-radius:4px;color:#f4c2d0;padding-inline:5px;flex:none}
+.bundleRows>div:first-child>span{color:#f2cb93;border-color:#986448}
+.bundleRows b,.inviteItem b{font-size:14px;font-weight:600;color:#f5e3d4}
+.bundleRows small,.pubBundle>small,.diffRow .inviteItem small{display:block;color:#c9b4b4;font-size:12px;line-height:1.55;overflow-wrap:anywhere;white-space:normal}
+.diffRow .inviteItem{display:block;min-width:0;overflow-wrap:anywhere;white-space:normal}
+.diffRow .inviteItem b{display:block;line-height:1.55;overflow-wrap:anywhere}
+#detail .workshopDates{padding:7px 11px 9px;margin:11px 0;font-size:12.5px}
+.workshopDates>div{display:flex;justify-content:space-between;align-items:center;column-gap:6px;line-height:1.75;flex-wrap:wrap}
+.workshopDates>.dateHead{font-weight:600;border-bottom:1px solid #78514970;padding-bottom:4px;margin-bottom:5px}
+.workshopDates .dateHead button{min-height:23px;height:23px;font-size:11px;color:#d4bda8;padding:0 5px;gap:4px}
+.workshopDates button svg{width:13px;height:13px}
+.workshopDates>div>span{color:#cbb5b5}
+.workshopDates time{color:#f1dfcb;font-variant-numeric:tabular-nums;font-family:inherit}
+footer #apply.autoSaved:disabled{opacity:1;color:#a7dbba;background:#23383080;border-color:#45765f88;box-shadow:none}
+footer #gameAction.closingGame{background:linear-gradient(#873849,#672537);border-color:#d48179ab;box-shadow:inset 0 1px #f9ccae24}
+footer #gameAction.closingGame:hover{filter:brightness(1.17)}
+@media(max-width:1120px){
+ footer #gameAction,footer #apply{padding-inline:7px;font-size:12px}
+ footer #gameAction svg,footer #apply svg{width:14px;height:14px}
+}
+

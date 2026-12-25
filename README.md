@@ -2,7 +2,7 @@
 
 为《杀戮尖塔 2》Steam 版制作的 Windows 桌面工具。管理本地与创意工坊 MOD，保存多套播放集，和朋友同步联机顺序。
 
-**[下载 v1.0.16 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.16/SpireModDesk-Desktop-Starter-1.0.16.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.16)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
+**[下载 v1.0.17 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.17/SpireModDesk-Desktop-Starter-1.0.17.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.17)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
 
 支持简体中文、English、日本語。完整版和兼容版均包含作者上传、更新作品和联机分享功能。按 `F1` 打开离线图解。
 
@@ -15,7 +15,7 @@
 1. 首次使用请选 **Desktop-Starter** 压缩包。解压到当前用户可写的独立文件夹，例如「文档」下的新文件夹。将 `阿九的尖塔Mod管理器.exe` 和 `SpireModDesk.channel` 放在一起。
 2. 双击中文名程序。如果未找到游戏，请先运行一次游戏并正常退出，再到「设置」核对游戏路径和对应账号的配置。管理器可独立放置，无需放入游戏的 Mods 目录。
 3. 在顶部新建播放集，保留当前搭配。拖动 MOD 到右栏即可启用，拖回中栏可停用。右栏数字表示实际加载顺序。
-4. 退出游戏，检查冲突并确认「应用更改」。保存播放集只会记录搭配，应用时才会备份并写入游戏配置。
+4. 开关、排序和播放集默认自动应用并备份。启动游戏前会自动写入，设置中可以切回手动模式。
 
 完整版在 Windows 10 / 11 x64 上运行，自带 .NET 10 桌面运行时，无需另装 .NET SDK。界面需要 [Microsoft Edge WebView2 Runtime](https://developer.microsoft.com/microsoft-edge/webview2/)。完整版发现缺少 WebView2 时，会询问是否联网运行微软安装助手。遇到权限提示，请把程序移到普通用户可写的文件夹，避免从压缩包或受限的下载目录直接运行。
 
@@ -61,7 +61,7 @@
 
 首次使用 Desktop-Starter 包时会识别随附的签名更新配置。完整版也内置同一份签名配置。v1.0.10 自动更新会收到功能相同的兼容版，继续使用系统的 .NET Framework 4.8。默认自动检查并提醒，可在「设置 → 管理器更新」切换为「自动下载，下次启动安装」。已有用户可[复制作者更新码](docs/updates.md)连接本仓库。
 
-发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.16 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
+发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.17 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
 
 ## 源码和美术版权
 

@@ -117,7 +117,7 @@ async function restoreHistory(back){
    if(list.at(-1)!==last)return;
    target.push([master,order.slice(),snapshot])
  }else target.push([master,order.slice()]);
- resetSelection();[master,order]=list.pop();draw()
+ resetSelection();[master,order]=list.pop();draw();scheduleLayout()
 }
 function bindModDrag(){
  let hold=null,ghost=null,marker=null,frame=0,oldTime=0,suppress=false;

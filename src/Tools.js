@@ -63,7 +63,7 @@ function tagMods(){
   m.kinds=m.manual?custom.filter(x=>typeNames.includes(x)):t.list;
   m.typeSource=m.manual?uiT('手动标注'):t.official.length&&((m.online?.tags||[]).length||(subscription(m)?.tags||[]).length)?uiT('工坊标签 + 本地推断'):uiT('本地推断');
   m.kind=typeNames.indexOf(m.kinds[0]);
-  m.search=[m.name,m.id,m.author,m.workshop,m.online?.title,subscription(m)?.title,...(m.online?.tags||[]),...(subscription(m)?.tags||[]),...(m.manifestTags||[]),...m.kinds.flatMap(uiAliases)].join(' ').toLowerCase()
+  m.search=[m.name,m.id,m.author,m.workshop,m.online?.title,subscription(m)?.title,workshopFacts.get(m.workshop)?.title,...(m.online?.tags||[]),...(subscription(m)?.tags||[]),...(m.manifestTags||[]),...m.kinds.flatMap(uiAliases)].join(' ').toLowerCase()
  }
 }
 function tag(m,t){return '<span class="type" style="--th:'+typeColor[typeNames.indexOf(t)]+'" title="'+esc(m.typeSource+' · '+m.kinds.map(uiT).join(' / '))+'">'+esc(uiT(t))+'</span>'}
@@ -182,7 +182,7 @@ async function reportBox(tab='active',focus=-1){
     body+=uiT('<p class="sub">这些组合当前没有同时启用。仅在尝试一起启用时提醒。</p>')+others.map(pairHtml).join('')||uiT('未发现重叠资源。')
   }else if(tab==='setup'){
     body+=duplicateSummary()+statusText()+uiT('<h3>新增 · 尚未写入游戏配置</h3><div class="chips">')+(newItems.map(i=>choice('go'+i,M[i].name)).join('')||uiT('无'))+'</div>'+
-      (newItems.length?uiT('<p class="sub">游戏可能在首次启动时自动加载未记录项目。点击“应用更改”可明确写入启停状态。</p>'):'')+
+      (newItems.length?uiT('<p class="sub">')+(autoApplyOn()?uiT('新增项目会在启动游戏前自动写入配置，也可以点击“自动应用”立即写入。'):uiT('游戏可能在首次启动时自动加载未记录项目。点击“应用更改”可明确写入启停状态。'))+uiT('</p>'):'')+
       uiT('<h3>旧记录 · 未找到文件</h3><p>')+esc(missing.map(x=>x.id).join(uiT('、'))||uiT('无'))+'</p>'+
       (state.config.hasPlan?'<h3>Mod Launch Manager</h3><p>'+(state.config.planDiff?uiT('游戏与启动器方案有差异，可用顶部播放集切换查看。'):uiT('方案与游戏列表相符。'))+uiT('总开关开启且已启用该 MOD 时，应用会同步两份配置。</p>'):'')+
       uiT('<h3>已忽略的资源重叠</h3><div class="chips">')+(state.audit.pairs.map((p,j)=>mutedPair(p)?choice('unmute'+j,uiT('恢复 · ')+M[p.a].name+' / '+M[p.b].name,'small'): '').join('')||uiT('无'))+'</div>'+

@@ -14,7 +14,7 @@ function preflightData(){
  function push(title,body,severity='info',goto=''){checks.push({title,body,severity,goto})}
  if(!master)push(uiT('MOD 总开关关闭'),uiT('分享码也会保留关闭状态。想带 MOD 联机时，请先打开。'),'warning');
  if(!state.config.revision)push(uiT('没有可写的游戏配置'),uiT('在设置里确认游戏路径和账号，然后重新扫描。'),'error','settings');
- if(changed())push(uiT('尚未应用当前列表'),uiT('分享码会使用你正在编辑的顺序。进游戏前先应用。'),'warning','apply');
+ if(changed()&&(!autoApplyOn()||layoutError))push(uiT('尚未应用当前列表'),uiT('分享码会使用你正在编辑的顺序。进游戏前先应用。'),'warning','apply');
  if(mismatch)push(uiT('启动器加载方案有差异'),uiT('Mod Launch Manager 的已选顺序与当前列表不同。应用时会同步。'),'warning','apply');
  if(newItems.length)push(uiT('新增 MOD 尚未写入 · ')+newItems.length,uiT('首次启动时游戏可能加载这些项目。应用列表可明确指定状态。'),'warning','setup');
  if(absent.length)push(uiT('当前播放集缺少 ')+absent.length+uiT(' 项'),uiT('当前列表联机码只含已安装的项目。需要完整列表可在播放集里复制。'),'error','saved');

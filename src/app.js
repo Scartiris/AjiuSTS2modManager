@@ -26,6 +26,8 @@ function icon(name,size=16){return '<svg width="'+size+'" height="'+size+'" view
 function btn(action,label,ic='',cls='',title='',extra=''){return '<button data-do="'+action+'" class="'+cls+'" '+(title?'title="'+esc(title)+'" aria-label="'+esc(title)+'"':'')+' '+extra+'>'+(ic?icon(ic):'')+esc(label)+'</button>'}
 let requests=new Map(),seq=0;
 function api(op,data={}){
+ if(layoutWrite&&!['gameStatus','workshopInfo','covers','workshopDisk','workshopStop','applyFast'].includes(op))
+   return layoutWrite.catch(()=>{}).then(()=>api(op,data));
  const request=new Promise((resolve,reject)=>{let id=String(++seq);requests.set(id,{op,resolve,reject});window.chrome.webview.postMessage({id,op,data})});
  return op==='open'?request.then(openResult):request
 }
@@ -38,7 +40,7 @@ async function openResult(result){
  return result
 }
 window.chrome.webview.addEventListener('message',e=>{let {id,data,error}=e.data,q=requests.get(id);if(q){requests.delete(id);error?q.reject(Object.assign(Error(uiNative(error)),{native:error,details:data})):q.resolve(data)}});
-function dirty(value){window.chrome.webview.postMessage({id:'',op:'dirty',data:{value}})}
+function dirty(value){window.chrome.webview.postMessage({id:'',op:'dirty',data:{value,auto:autoApplyOn()}})}
 let toastTimer;
 function notify(msg,bad=false,duration=3000){let el=$('#toast');el.textContent=msg;el.className=bad?'show bad':'show';clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.className='',bad?6500:duration)}
 function report(e){$('#veil').hidden=true;notify(e?.message||String(e),true)}
@@ -57,7 +59,7 @@ function change(list,on=master){
  list=pin([...new Set(list)]);
  if(JSON.stringify([on,...list])===current())return;
  resetSelection();undo.push([master,order.slice()]);if(undo.length>100)undo.shift();redo=[];
- master=on;order=list;draw();
+ master=on;order=list;draw();scheduleLayout()
 }
 function compare(a,b){
  const A=String(a||'').match(/\d+(\.\d+)*/)?.[0].split('.'),B=String(b||'').match(/\d+(\.\d+)*/)?.[0].split('.');
@@ -200,7 +202,7 @@ function row(i,on,err){
  const c=compatibility(m),hint=lock?uiT('Mod Launch Manager 启用时固定排在首位'):uiT('拖动排序，Ctrl 多选，Shift 连选，右键更多操作');
  return '<div tabindex="0" title="'+esc(hint)+'" data-i="'+i+'" class="row '+(lock?'anchored ':'')+(selected===i?'selected ':'')+(isCopy(i)?'duplicateRow ':'')+(isUnsubscribed(m)?'wsRetired ':'')+(err?'error ':'')+(c.warn?'compatRow '+(c.hard?'danger ':'caution ')+c.kind:'')+'" draggable="false">'+
  dragGrip(lock,on,n)+thumb(m)+'<div class="desc">'+
- '<div class="name" title="'+esc(m.name)+'">'+(favs.includes(modKey(m))?icon('star',13):'')+(pins.includes(modKey(m))?icon('pin',13):'')+esc(m.name)+'</div><div class="id" title="'+esc(m.id)+'">'+esc(m.id)+(m.version?' · '+version(m):'')+'</div>'+
+ '<div class="name" title="'+esc([displayModName(m),m.name].filter((v,i,a)=>i===a.indexOf(v)).join(' · '))+'">'+(favs.includes(modKey(m))?icon('star',13):'')+(pins.includes(modKey(m))?icon('pin',13):'')+esc(displayModName(m))+'</div><div class="id" title="'+esc(m.id)+'">'+esc(m.id)+(m.version?' · '+version(m):'')+'</div>'+
  '<div class="tags">'+compatibilityBadge(m)+detachedBadge(m)+duplicateBadge(i)+workshopBadge(m)+tag(m,m.kinds[0])+(m.workshop?state.localOnly?'<span class="source">'+uiT('工坊')+'</span>':btn('item',uiT('工坊'),'steam','wsShort',uiT('打开此 MOD 的创意工坊页面')):uiT('<span class="source">本地</span>'))+(newItems.includes(i)?uiT('<span class="new">新增</span>'):'')+(err&&!isCopy(i)&&(!c.warn||m.warnings.length||issues.some(x=>x.i===i&&!x.edition))?uiT('<span class="issue">请检查</span>'):on&&related(i).some(x=>!mutedPair(x)&&x.level===2&&order.includes(x.a)&&order.includes(x.b))?uiT('<span class="gameplay">覆盖</span>'):'')+sortHint(i,on?'on':'off')+'<small>'+esc(m.author||uiT('作者未注明'))+'</small></div></div><div class="controls">'+action+'</div></div>'
 }
 function drawDeck(side,problems){
@@ -244,19 +246,20 @@ function details(){
  let dependents=requiredBy(selected);
  el.innerHTML='<div class="selectedArt">'+modHero(selected)+btn('clearFocus',uiT('取消选中'),'close','clearFocus',uiT('取消选中，回到书房 (Esc)'))+'</div>'+
  '<div class="inset"><div class="detailTop"><div class="kicker">'+(m.workshop?uiT('STEAM 创意工坊'):uiT('本地 MOD'))+'</div><span class="pill '+(on?'green':'')+'"><i></i>'+(on?uiF('已启用 · 第 {0} 位',order.indexOf(selected)+1):newItems.includes(selected)?uiT('新增 · 未写入配置'):uiT('未启用'))+'</span></div>'+
- '<h2 class="modTitle" title="'+esc(m.name)+'">'+esc(m.name)+'</h2><div class="identity">'+esc(m.id)+'</div>'+detachedDetails(m)+duplicateDetails(selected)+compatibilityDetails(m)+decorate(m,selected)+
+ '<h2 class="modTitle" title="'+esc(m.name)+'">'+esc(displayModName(m))+'</h2><div class="identity">'+esc(m.id)+'</div>'+workshopDates(m)+detachedDetails(m)+duplicateDetails(selected)+compatibilityDetails(m)+decorate(m,selected)+
  '<dl>'+pair(uiT('作者'),m.author)+pair(uiT('版本'),m.version)+pair(uiT('影响玩法'),m.gameplay==null?uiT('未注明'):m.gameplay?uiT('是'):uiT('否'))+pair(m.workshop?uiT('创意工坊 ID'):uiT('安装来源'),m.workshop||uiT('本地目录'))+'</dl>'+ 
  (alerts.length?'<p class="red">'+esc([...new Set(alerts)].join('\n'))+'</p>':'')+
  uiT('<h3>简介</h3><p class="description">')+esc(m.description||uiT('作者没有提供简介。'))+'</p>'+
- (m.online?.title?uiT('<details><summary>创意工坊详情</summary><h3>')+esc(m.online.title)+'</h3><div class="sub">'+esc(m.online.updated)+'</div><p>'+esc(m.online.description)+'</p></details>':'')+
+ (m.workshop&&(m.online?.title||subscription(m)?.title||workshopFacts.has(m.workshop))?uiT('<details><summary>创意工坊详情</summary><h3>')+esc(itemTitle(m))+'</h3><p>'+esc(m.online?.description||'')+'</p></details>':'')+
  uiT('<h3>前置 MOD <small>')+m.deps.length+'</small></h3><div class="chips">'+(links||uiT('<span class="sub">无前置要求</span>'))+'</div>'+
  (dependents.length?uiT('<h3>依赖此 MOD <small>')+dependents.length+'</small></h3><div class="chips">'+dependents.map(n=>btn('goto',M[n].name,'','','','data-index="'+n+'"')).join('')+'</div>':'')+
  (groupsOf(m).length?uiT('<h3>文件夹</h3><p>')+esc(groupsOf(m).map(g=>g.name).join(uiT('、')))+'</p>':'')+
- uiT('<h3>本地位置</h3><p class="path">')+esc(m.path)+uiT('</p><div class="sub">文件更新于 ')+esc(m.updated)+(subscription(m)?.subscribed?uiT('<br>订阅于 ')+esc(subscription(m).subscribed):'')+'　·　'+humanBytes(m.bytes)+'</div></div>'+
+ uiT('<h3>本地位置</h3><p class="path">')+esc(m.path)+uiT('</p><div class="sub">文件更新于 ')+esc(m.updated)+'　·　'+humanBytes(m.bytes)+'</div></div>'+
  '<div class="detailFoot">'+btn('dir',uiT('目录'),'folder')+(state.localOnly?'':m.workshop?btn('item',uiT('Steam 工坊'),'link','',uiT('在浏览器中打开此 MOD 的创意工坊页面（Shift + W）')):btn('shopSearch',uiT('工坊搜索'),'search'))+btn('toggle',on?uiT('停用'):uiT('启用'),on?'minus':'plus',on?'':'gold')+'</div>';
  watchHero(selected);if(!m.image)showProgress()
 }
 function draw(){
+ paintGameAction();
  let problems=validate();
  $('#playlist').innerHTML=uiT('<option value="-1">当前游戏配置</option>')+(state.config.hasPlan?uiT('<option value="-2">启动器方案</option>'):'')+setOrder().map(i=>'<option value="'+i+'">'+(profiles[i].favorite?'★ ':'')+esc(profiles[i].name)+'</option>').join('');
  $('#playlist').value=active;
@@ -270,17 +273,15 @@ function draw(){
  s.className=warn||sharedInstalls.size?'red':hi?'amber':'green';
  s.innerHTML=icon(warn||hi||sharedInstalls.size?'shield':'ok',18)+uiT('冲突检查 <b>')+(sharedInstalls.size?uiT('重复')+' '+sharedInstalls.size:warn?language==='en'&&warn===1?'1 alert':warn+uiT(' 项提示'):hi?hi+uiT(' 组覆盖'):uiT('正常'))+'</b>';
  s.title=uiT('检查冲突、依赖和资源覆盖 · ')+M.length+uiT(' 个 MOD');
- $('#apply').innerHTML=icon('check',17)+(c?uiT('应用更改'):uiT('应用列表'));
  $('#playlist').classList.toggle('edited',current()!==baseline&&c);
  $('#save').classList.toggle('unsaved',current()!==baseline&&c);
  $('#master').className=master?'enabled':'';$('#master').setAttribute('aria-checked',master);
  $('#master').innerHTML=uiT('<span></span>MOD 总开关');
- $('#apply').disabled=!state.config.revision||!state.game||!M.length;
- $('#apply').classList.toggle('pending',c||!!newItems.length);
  $('#save').title=active<0?uiT('另存当前配置为播放集 (Ctrl+S)'):uiT('更新当前播放集 (Ctrl+S)');
- dirty(current()!==baseline&&changed())
+ paintLayout()
 }
 function adopt(data){
+ clearTimeout(layoutTimer);layoutError='';
  const sameGame=state?.game===data.game&&state?.settings===data.settings;
  const priorMod=sameGame&&M[selected]?identity(M[selected]):'';
  resetSelection();state=data;M=data.mods;workshopDetached=new Set(data.detached||[]);
@@ -347,8 +348,8 @@ function menu(el,options,ev=null){
 
 async function settingsBox(){
  let lines=[[uiT('游戏目录'),state.game,'game'],[uiT('游戏配置'),state.settings,'settings'],[uiT('工坊目录'),state.workshops.join('\n')],[uiT('管理器数据'),state.home,'home']];
- let ans=await box(uiT('设置'),'<div class="sub">阿九的尖塔Mod管理器 v'+esc(MANAGER_VERSION)+'　·　'+uiT('杀戮尖塔 2')+' '+esc(releaseCaption())+'</div>'+(state.alternateData?'<p class="amber">'+uiT('原数据目录不可写，已使用备用数据目录。原目录中的资料保持原样。')+'</p>':state.alternateLoader||state.alternateView?'<p class="sub">'+uiT('已自动切换界面缓存目录，管理器资料仍在原处。')+'</p>':'')+startupChoice()+(state.localOnly?'':updateSettingRow()+workshopSetting())+'<div class="setting"><div><h3>'+uiT('界面语言')+'</h3></div>'+choice('language',languages[language],'','globe')+'</div>'+lines.map(([l,v,k])=>'<div class="setting"><div><h3>'+l+'</h3><div class="path">'+esc(v||uiT('未找到'))+'</div></div>'+(k?'<button data-choice="'+k+'">'+(k==='home'?uiT('打开'):uiT('更改'))+'</button>':'')+'</div>').join('')+
- (state.localOnly?'':uiT('<div class="setting"><div><b>后台识别工坊封面与标签</b><p class="sub">按编号从 Steam 读取公开资料，缓存 48 小时。关闭后只显示已有缓存与随包预览。</p></div>')+choice('autoCovers',prefs.autoCovers===false?uiT('已关闭'):uiT('已开启'),prefs.autoCovers===false?'':'gold')+'</div>'+
+ let ans=await box(uiT('设置'),'<div class="sub">阿九的尖塔Mod管理器 v'+esc(MANAGER_VERSION)+'　·　'+uiT('杀戮尖塔 2')+' '+esc(releaseCaption())+'</div>'+(state.alternateData?'<p class="amber">'+uiT('原数据目录不可写，已使用备用数据目录。原目录中的资料保持原样。')+'</p>':state.alternateLoader||state.alternateView?'<p class="sub">'+uiT('已自动切换界面缓存目录，管理器资料仍在原处。')+'</p>':'')+autoApplySetting()+startupChoice()+(state.localOnly?'':updateSettingRow()+workshopSetting())+'<div class="setting"><div><h3>'+uiT('界面语言')+'</h3></div>'+choice('language',languages[language],'','globe')+'</div>'+lines.map(([l,v,k])=>'<div class="setting"><div><h3>'+l+'</h3><div class="path">'+esc(v||uiT('未找到'))+'</div></div>'+(k?'<button data-choice="'+k+'">'+(k==='home'?uiT('打开'):uiT('更改'))+'</button>':'')+'</div>').join('')+
+ (state.localOnly?'':uiT('<div class="setting"><div><b>后台读取工坊资料</b><p class="sub">按编号读取公开名称、时间、封面和标签。通常 12 小时后刷新，关闭后仍可手动读取。</p></div>')+choice('autoCovers',prefs.autoCovers===false?uiT('已关闭'):uiT('已开启'),prefs.autoCovers===false?'':'gold')+'</div>'+
  uiT('<div class="setting"><div><b>连接 Steam 后自动补全缺图</b><p class="sub">先用公开资料和缓存。连接客户端后再查询缺图，Steam 可能短暂显示游戏运行中。</p></div>')+choice('clientAuto',prefs.clientAuto===true&&prefs.autoCovers!==false?uiT('已开启'):uiT('已关闭'),prefs.clientAuto===true&&prefs.autoCovers!==false?'gold':'')+'</div>')+uiT('<p class="sub">游戏配置请选对应账号的 settings.save。按 F5 重新扫描，Ctrl+S 保存播放集，Ctrl+Z 撤销，按住 Shift 点击排序箭头可置顶或置底。</p>'),[['art',uiT('更换封面')],['auto',uiT('恢复自动检测')],['close',uiT('完成'),'gold']]);
  if(state.localOnly&&['autoCovers','clientAuto'].includes(ans))return startupReport();
  if(ans==='startupInfo')return startupReport();
@@ -356,6 +357,13 @@ async function settingsBox(){
  if(ans==='manager'){await managerUpdates();return}
  if(ans==='workshopUpdates'){await workshopPanel();return}
  if(ans==='language'){await selectLanguage();return settingsBox()}
+ if(ans==='autoApply'){
+    clearTimeout(layoutTimer);
+    if(layoutTask)await layoutTask;
+    await persist(profiles,hidden,{autoApply:!autoApplyOn()});
+    paintLayout();if(autoApplyOn()&&changed())scheduleLayout();
+    return settingsBox()
+ }
  if(ans==='autoCovers'){await persist(profiles,hidden,{autoCovers:prefs.autoCovers===false,clientAuto:false});planCovers();return settingsBox()}
  if(ans==='clientAuto'){
    const enable=prefs.clientAuto!==true||prefs.autoCovers===false;
@@ -379,8 +387,63 @@ async function history(){
  }
 }
 
+let gamePoll=0,gameProbe=false,gameTransition='',gameDeadline=0,launchRequested=false;
+function paintGameAction(){
+ const el=$('#gameAction');if(!el||!state||state.localOnly)return;
+ const stopping=gameTransition==='closing',pending=!!gameTransition||launchRequested;
+ const text=uiT(stopping?'等待退出':pending?'正在启动':state.running?'关闭游戏':'启动游戏');
+ el.dataset.do=state.running?'closeGame':'launch';
+ el.disabled=pending;
+ el.classList.toggle('closingGame',!!state.running);
+ el.innerHTML=icon(state.running?'close':'play',17)+esc(text);
+ el.title=state.running?uiT('请求当前游戏正常退出，不会关闭 Steam。'):text;
+ el.setAttribute('aria-label',text)
+}
+function gameStatus(running){
+ if(!state||state.localOnly)return;
+ const prior=state.running;state.running=!!running;
+ if(gameTransition&&((gameTransition==='closing')!==state.running||Date.now()>=gameDeadline)){
+   if(gameTransition==='closing')notify(state.running?uiT('游戏仍在运行，请在游戏窗口确认退出。'):uiT('游戏已退出。'),state.running);
+   else if(!state.running)notify(uiT('还未检测到游戏进程，请检查 Steam 的启动提示。'),true);
+   gameTransition=''
+ }
+ if(prior!==state.running||$('#gameAction').disabled!==!!gameTransition)paintGameAction();
+ if(prior!==state.running){
+   paintLayout();
+   if(!state.running&&changed())scheduleLayout()
+ }
+}
+// Independent of Workshop sync, including when automatic checks are switched off.
+async function pollGame(){
+ clearTimeout(gamePoll);
+ if(gameProbe)return;
+ if(state&&!state.localOnly&&state.game&&(!document.hidden||gameTransition)){
+  gameProbe=true;const snapshot=state,transition=gameTransition;
+  try{let running=await api('gameStatus');if(snapshot===state&&transition===gameTransition&&typeof running==='boolean')gameStatus(running)}
+  catch{}finally{gameProbe=false}
+ }
+ gamePoll=setTimeout(pollGame,gameTransition?1000:3500)
+}
+async function startGame(){
+ await api('launch');
+ gameTransition='starting';gameDeadline=Date.now()+25000;
+ paintGameAction();pollGame();notify(uiT('启动请求已发送至 Steam'))
+}
+async function closeRunningGame(){
+ if(gameTransition)return;
+ const token=await api('gameWindow');
+ if(!token){gameStatus(false);return notify(uiT('游戏已退出。'))}
+ if(!await confirmBox(uiT('关闭《杀戮尖塔 2》？'),uiT('<p>请先保存进度。联机时退出会断开连接。管理器只请求游戏正常退出，不会强制结束进程或关闭 Steam。</p>'),uiT('关闭游戏')))return;
+ if(!await api('closeGame',{token,confirm:true})){gameStatus(false);return notify(uiT('游戏已退出。'))}
+ gameTransition='closing';gameDeadline=Date.now()+13000;
+ paintGameAction();pollGame();notify(uiT('已请求关闭，请留意游戏内的退出提示。'))
+}
 async function apply(launch=false){
- if(!state.config.revision||!state.game||!M.length){if(launch&&!changed())return api('launch');return settingsBox()}
+ if(autoApplyOn()){
+    if(await flushLayout(true)&&launch)await startGame();
+    return
+ }
+ if(!state.config.revision||!state.game||!M.length){if(launch&&!changed())return startGame();return settingsBox()}
  const sync=master&&hasMLM()&&state.config.hasPlan;
  let extra=newItems.filter(i=>!order.includes(i)),before=indexList(state.config.items.filter(x=>x.enabled)),enable=order.filter(i=>!before.includes(i)),disable=before.filter(i=>!order.includes(i));
  let html='<strong>'+(master?uiT('启用 ')+order.length+uiT(' 个 MOD · 停用 ')+(M.length-order.length)+uiT(' 个'):uiT('关闭 MOD 总开关，保留所选列表'))+'</strong>'+
@@ -397,7 +460,7 @@ async function apply(launch=false){
  let saved=keep>=0&&profiles[keep];
  if(saved&&JSON.stringify([saved.enabled,...pin(available(saved))])===current()){active=keep;draw()}
  notify(uiT('配置已应用，原配置已备份')+(saved&&active<0?uiT('。原播放集未覆盖'):''));
- if(launch)await api('launch')
+ if(launch)await startGame()
 }
 function jump(i){
  if(!M[i])return;
@@ -437,22 +500,31 @@ async function act(a,el,e={}){
  case 'revert':return useProfile(-1);
  case 'master':change(order,!master);return;
  case 'apply':return apply();
+ case 'closeGame':return closeRunningGame();
  case 'launch':
+  if(gameTransition||launchRequested)return;
+  launchRequested=true;paintGameAction();
+  try{
+  if(await api('gameStatus')===true){gameStatus(true);return notify(uiT('游戏正在运行，可点击「关闭游戏」。'))}
   if(!await workshopBeforeLaunch())return;
-  if(changed()||newItems.length||hasMLM()&&state.config.planDiff){
+  if(autoApplyOn()){
+   if(!await flushLayout(true))return
+  }else if(changed()||newItems.length||hasMLM()&&state.config.planDiff){
    let ans=await box(uiT('启动游戏'),changed()?uiT('当前调整尚未应用。选择直接启动时，游戏沿用磁盘中的配置。'):uiT('检测到新增 MOD 或启动器方案差异。直接启动将由游戏和已有启动器处理。'),[['close',uiT('取消')],['now',uiT('直接启动')],['sync',uiT('应用并启动'),'primary']]);
-   if(ans==='sync')return apply(true);if(ans!=='now')return
+   if(ans==='sync')return await apply(true);if(ans!=='now')return
   }
   if(!changed()&&master&&issues.some(x=>x.edition)&&!await confirmBox(uiT('已启用的 MOD 有版本冲突'),issues.filter(x=>x.edition).map(x=>'<p>'+esc(M[x.i].name)+' · '+esc(x.s)+'</p>').join(''),uiT('直接启动')))return;
-  await api('launch');notify(uiT('启动请求已发送至 Steam'));return;
+  return await startGame();
+  }finally{launchRequested=false;paintGameAction()}
  case 'history':return history();
  case 'status':case 'audit':return reportBox();
  case 'files':return menu(el,[['open-game',uiT('游戏目录'),'folder'],['open-mods',uiT('本地 MOD 目录'),'folder'],['open-settings',uiT('游戏配置目录'),'folder'],['open-logs',uiT('游戏日志'),'folder'],['open-home',uiT('管理器数据'),'folder']]);
- case 'refresh':if(await mayLeave()){adopt(await job(uiT('正在扫描 MOD…'),'scan'));notify(uiT('扫描完成 · ')+M.length+uiT(' 个 MOD')+(state.changes.pending?'　'+state.changes.history[0].total+uiT(' 项变化，可在工具中查看'):'') )}return;
+ case 'refresh':return refreshWithEdits();
  case 'order':return sortMenu(el);
  case 'clearFocus':return clearFocus();
  case 'viewArt':return viewArt();
  case 'fetchArt':if(M[i]?.workshop)return refreshCovers(M[i].workshop);return;
+ case 'refreshDates':return refreshDates(i,el);
  case 'clientArt':if(M[i]?.workshop)return clientArtwork(M[i].workshop);return;
  case 'clientArtAll':return clientArtwork();
  case 'modPhoto':return seeModImage(i);
@@ -496,6 +568,9 @@ async function act(a,el,e={}){
 }
 function boot(){
  setLanguageLabels();
+ window.addEventListener('focus',pollGame);
+ document.addEventListener('visibilitychange',pollGame);
+ gamePoll=setTimeout(pollGame,1800);
  $$('[data-icon]').forEach(el=>el.insertAdjacentHTML('afterbegin',icon(el.dataset.icon,17)));
  document.addEventListener('click',e=>{
    const button=e.target.closest('[data-do]'),row=e.target.closest('.row');

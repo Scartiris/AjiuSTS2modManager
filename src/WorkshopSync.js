@@ -143,6 +143,7 @@ function workshopDelay(ms){
 function workshopAfterScan(){
  const at=state.game+'\n'+state.settings;
  if(at!==workshopSession){
+   workshopFacts.clear();downloadLabels.clear();
    connectedForArt=false;workshopLocalUntil=0;workshopPausedUntil=0;
    workshopSession=at;workshopNotice='';workshopRows.clear();workshopReport=null;workshopLast=0;workshopNext=0
  }
@@ -189,7 +190,7 @@ async function watchWorkshop(){
    if(Date.now()<workshopLocalUntil&&!probe.running&&probe.disk&&probe.disk!==state.workshopDisk)workshopRefresh=true;
    return workshopDelay(22000)
  }
- state.running=probe.running;
+ if(!gameTransition)gameStatus(probe.running);
  if(!probe.running&&!probe.steam&&!probe.settling&&probe.disk&&probe.disk!==state.workshopDisk&&!workshopReview){
    await checkWorkshop('background');return
  }
@@ -286,6 +287,7 @@ function rebaseWorkshop(result){
  if(focus!==undefined)$('.row[data-i="'+map[+focus]+'"]')?.focus({preventScroll:true});
  ['#off .scroll','#on .scroll','#detail .inset'].forEach((k,i)=>{if($(k))$(k).scrollTop=tops[i]});
  planCovers();
+ if(changed()&&autoApplyOn())scheduleLayout();
 }
 async function refreshWorkshopFiles(){
  if(workshopReading||workshopRun||!workshopRefresh||workshopReview)return;
@@ -296,7 +298,7 @@ async function refreshWorkshopFiles(){
    const result=await job(uiT('正在刷新已更新的工坊 MOD…'),'workshopRefresh');
    if(result.status==='later'||result.status==='game'){workshopNext=0;workshopRefresh=false;return}
    if(result.status!=='ready'){
-     workshopReview=true;workshopReviewDisk=result.disk||'';notify(uiT('有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。'),true);return
+     workshopReview=true;workshopReviewDisk=result.disk||'';notify(uiT(autoApplyOn()?'有 MOD 改名或移除。已先保留当前调整，请稍后再刷新核对。':'有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。'),true);return
    }
    const priorIds=new Set(M.map(m=>m.workshop).filter(Boolean));
    const added=new Set(result.mods.map(m=>m.workshop).filter(id=>id&&!priorIds.has(id))).size;
@@ -307,7 +309,7 @@ async function refreshWorkshopFiles(){
    else if(n||result.changes?.pending)notify(n?uiF('Steam 已更新 {0} 个项目，已保留加载顺序。',n):uiT('已刷新工坊文件，加载顺序已保留。'),false,5200)
  }catch(e){
    workshopReview=true;
-   notify(uiT('自动刷新未完成，请保存当前列表后按 F5。'),true)
+   notify(uiT(autoApplyOn()?'自动刷新未完成，当前调整已保留。请稍后重试。':'自动刷新未完成，请保存当前列表后按 F5。'),true)
  }finally{workshopReading=false;paintWorkshop()}
 }
 async function stopWorkshop(){
@@ -352,7 +354,7 @@ async function workshopBeforeLaunch(){
 
 function workshopCard(r){
  const rows=M.filter(m=>m.workshop===r.id),m=rows.find(m=>m.image)||rows[0];
- const name=m?.online?.title||state.subscribed?.[r.id]?.title||m?.name||uiF('工坊项目 {0}',r.id);
+ const name=bestTitle(workshopFacts.get(r.id)?.title,m?.online?.title,state.subscribed?.[r.id]?.title,downloadLabels.get(r.id),m?.name)||uiF('工坊项目 {0}',r.id);
  const iconBox=m?thumb(m):'<div class="wsPlaceholder">'+icon('steam',19)+'</div>';
  const stage=workshopStage(r);
  const size=(workshopInFlight(r)&&r.total>0)?humanBytes(r.done)+' / '+humanBytes(r.total):'';
@@ -367,7 +369,7 @@ function workshopCard(r){
 }
 function workshopHint(){
  const k=workshopReport?.status;
- if(workshopReview)return uiT('有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。');
+ if(workshopReview)return uiT(autoApplyOn()?'有 MOD 改名或移除。当前调整已保留，请稍后刷新核对。':'有 MOD 改名或移除。已保留当前列表，请保存后按 F5 核对。');
  if(k==='offline')return uiT('请保持 Steam 登录并联网。离线时仍能管理本地列表。');
  if(k==='game')return uiT('游戏运行期间不发起下载请求。退出游戏后将继续自动检查。');
  if(k==='missing')return uiT('请先在设置中选择游戏。');
@@ -405,7 +407,7 @@ function fillWorkshopPanel(){
  }
  const grid=$('#wsResults'),top=grid.scrollTop,term=$('#wsFilter').value.toLowerCase().trim();
  const priority={downloading:0,queued:1,finishing:2,failed:3,retry:4,available:5,waiting:6,updated:7,ok:8};
- const results=online?[...workshopRows.values()].filter(i=>!term||i.id.includes(term)||String(state.subscribed?.[i.id]?.title||'').toLowerCase().includes(term)||
+ const results=online?[...workshopRows.values()].filter(i=>!term||i.id.includes(term)||[state.subscribed?.[i.id]?.title,workshopFacts.get(i.id)?.title,downloadLabels.get(i.id)].join(' ').toLowerCase().includes(term)||
      M.some(m=>m.workshop===i.id&&[m.name,m.id,m.online?.title].join(' ').toLowerCase().includes(term)))
     .sort((a,b)=>priority[a.phase]-priority[b.phase]):[];
  grid.innerHTML=results.length?results.map(workshopCard).join(''):'<div class="wsEmpty">'+icon('steam',24)+esc(online&&term?uiT('没有匹配的 MOD'):workshopSummary(summary))+'</div>';

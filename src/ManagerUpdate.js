@@ -120,6 +120,7 @@ function releaseInfo(x){
  return '<div class="releasePage">'+top+info+mode+origin+bottom+'</div>'
 }
 async function saveForRestart(){
+ if(autoApplyOn())return preserveLayout();
  if(current()===baseline||!changed())return true;
  let ok=await box(uiT('请先保存加载顺序'),uiT('当前列表还有未保存的调整。另存一份播放集后可以继续更新，游戏配置保持原样。'),[['close',uiT('稍后再说')],['save',uiT('另存并继续'),'gold']]);
  if(ok!=='save')return false;

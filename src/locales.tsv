@@ -2085,3 +2085,84 @@ Steam 接收后，在「提交记录与审核」里查询游戏审核结果。	A
 查询本版游戏审核	Check game review status	ゲーム側の審査結果
 已发现 {0} 个新工坊项目。可在未启用列表查看。	Found {0} new Workshop item(s). See the disabled list.	新しいワークショップアイテムが {0} 件見つかりました。無効リストをご確認ください。
 Steam 已移除工坊文件，其他 MOD 的顺序已保留。	Steam removed Workshop files. The order of the remaining mods was preserved.	Steam がワークショップのファイルを削除しました。ほかの MOD の順序は維持されています。
+常用工坊标签	Common Workshop tags	よく使うワークショップタグ
+可多选；修改后将替换原标签	You can select multiple; changes replace the current tags	複数選択できます。変更すると現在のタグを置き換えます
+可多选，或输入自定义标签并用逗号分隔	Select multiple, or enter custom tags separated by commas	複数選択、またはカンマ区切りでカスタムタグを入力
+可同时勾选多个标签。自定义标签请在上方输入框中用逗号分隔。	You can select multiple tags at once. Enter custom tags above, separated by commas.	複数のタグを同時に選択できます。カスタムタグは上の入力欄にカンマ区切りで入力します。
+ 个标签	 tags	 個のタグ
+后台读取工坊资料	Fetch Workshop details in the background	ワークショップの情報をバックグラウンドで取得
+按编号读取公开名称、时间、封面和标签。通常 12 小时后刷新，关闭后仍可手动读取。	Get public titles, dates, covers and tags by ID. Usually refreshed after 12 hours. Manual refresh stays available when disabled.	作品 ID から公開された名前、日時、画像、タグを取得します。通常は 12 時間後に再取得します。オフでも手動で更新できます。
+等待退出	Exiting	終了待ち
+正在启动	Starting	起動中
+关闭游戏	Close game	ゲームを終了
+请求当前游戏正常退出，不会关闭 Steam。	Ask the game to exit normally. Steam stays open.	ゲームに通常の終了を要求します。Steam は開いたままです。
+游戏仍在运行，请在游戏窗口确认退出。	The game is still running. Confirm exit in the game window.	ゲーム内で終了の確認を行ってください。
+游戏已退出。	The game has closed.	ゲームが終了しました。
+还未检测到游戏进程，请检查 Steam 的启动提示。	The game has not started yet. Check for a launch prompt in Steam.	ゲームの起動を検出できません。Steam の起動確認画面をご確認ください。
+关闭《杀戮尖塔 2》？	Close Slay the Spire 2?	Slay the Spire 2 を終了しますか？
+请先保存进度。联机时退出会断开连接。管理器只请求游戏正常退出，不会强制结束进程或关闭 Steam。	Save your progress first. Quitting disconnects co-op. The manager requests a normal exit and leaves Steam running.	先に進行状況を保存してください。協力プレイ中は接続が切れます。ゲームに通常の終了を要求します。強制終了は行わず、Steam も開いたままです。
+已请求关闭，请留意游戏内的退出提示。	Exit requested. Check the game for a confirmation prompt.	終了を要求しました。ゲーム内の確認画面をご確認ください。
+游戏正在运行，可点击「关闭游戏」。	The game is running. Use “Close game” to exit.	ゲームが起動中です。「ゲームを終了」から終了できます。
+自动应用 MOD 调整	Apply MOD changes automatically	MOD の変更を自動で適用
+开关、排序和切换播放集后自动写入游戏配置。写入前会备份，已命名的播放集单独保存。	Toggling, reordering or switching playsets updates the game configuration after a backup. Save named playsets separately.	MOD の切り替え、並べ替え、プレイセットの変更時にゲーム設定をバックアップして適用します。名前付きプレイセットは別途保存してください。
+应用中	Applying	適用中
+重试应用	Retry	再試行
+退出后应用	On exit	終了後に適用
+待应用	Pending	適用待ち
+自动应用	Auto-apply	自動適用
+已应用	Applied	適用済み
+新增项目会在启动游戏前写入配置，也可以点击立即应用。	New items are saved before launch. Click to apply now.	新しい項目はゲームの起動前に保存されます。今すぐ適用するにはクリックします。
+开关和排序会自动应用，可在设置中关闭。	Toggles and order changes apply automatically. You can turn this off in Settings.	有効状態や順序の変更は自動で適用されます。設定でオフにできます。
+游戏退出后将自动应用调整。	Changes will be applied when the game closes.	ゲーム終了後に変更を自動適用します。
+请在设置中确认游戏目录和游戏配置。	Check the game folder and configuration in Settings.	設定でゲームフォルダーと設定ファイルをご確認ください。
+列表已变化，请重新扫描后核对。	The list has changed. Scan again and review the changes.	リストが変わりました。再スキャンして内容をご確認ください。
+写入后的列表与目标不一致，请重新扫描后核对。	The saved list differs from your selection. Rescan and check the order.	保存したリストが選択内容と一致しません。再スキャンして順序をご確認ください。
+写入游戏配置失败。	Could not save the game configuration.	ゲーム設定を保存できませんでした。
+自动保留的调整	Recovered changes	自動保存した変更
+调整已保留在播放集中，游戏配置未覆盖。	Changes were saved as a playset. Your game settings were left intact.	変更をプレイセットに保存しました。ゲーム設定は上書きしていません。
+请核对主 MOD 与子 MOD 后再一起提交。	Review the main MOD and its submods before submitting them together.	メイン MOD とサブ MOD を確認してからまとめて送信してください。
+首次上传	Published	初回公開
+最近更新	Last updated	最終更新
+当前选中的是子 MOD。更新会替换整个工坊作品，请选择包含主 MOD 和子 MOD 的完整目录。	You selected a submod. Updating replaces the entire Workshop item. Choose the folder with the main MOD and all submods.	サブ MOD が選ばれています。更新すると作品全体が置き換わります。メイン MOD と全サブ MOD を含むフォルダーを選択してください。
+选择主 MOD 目录、分发 ZIP 或官方工作目录，子 MOD 可随主 MOD 一起上传。	Choose the main MOD folder, distribution ZIP or official workspace. You can include submods.	メイン MOD のフォルダー、配布用 ZIP、公式の作業フォルダーを選択してください。サブ MOD も含められます。
+主清单放在首层，每个子 MOD 各放一个子目录。一起上传时只创建一个工坊作品。也可选择含 workshop.json 和 content 的工作目录。	Put the main manifest at the top level and each submod in its own subfolder. They share one Workshop item. You can also use a workspace with workshop.json and content.	最上位にメインのマニフェストを置き、各サブ MOD を別のサブフォルダーに入れると、1 件の作品として投稿できます。workshop.json と content を含む作業フォルダーも使用できます。
+合并上传 · {0} 个 MOD，共用一个工坊编号	Bundle · {0} MODs in one Workshop item	一括投稿 · {0} 個の MOD を 1 件の作品として投稿
+子 MOD	Submod	サブ MOD
+主 MOD	Main MOD	メイン MOD
+订阅后一起下载，游戏内可分别启用。包内依赖无需填写工坊前置。	A single subscription downloads them together. Each can be enabled separately. Omit dependencies included in this bundle.	まとめてダウンロードし、個別に有効にできます。パッケージ内の依存関係を必須アイテムに追加する必要はありません。
+标题与简介语言	Title and description language	タイトルと説明の言語
+标题与简介语言单独选择，工坊标签可多选。	Choose the listing language separately. Multiple Workshop tags are supported.	タイトルと説明の言語は別に選びます。ワークショップのタグは複数選択できます。
+个标签	tags	個のタグ
+语言	Language	言語
+确认将以上主 MOD 和子 MOD 一起提交到同一个作品	Submit the main MOD and listed submods together as one item	メイン MOD と上記のサブ MOD を 1 件の作品として投稿する
+检测到多个游戏实例，请在游戏中分别退出。	More than one game instance is running. Exit each one in the game.	ゲームが複数起動しています。各ゲーム内で終了してください。
+运行中的游戏与所选目录不一致，未发送关闭请求。	The running game is in a different folder. No exit request was sent.	実行中のゲームが選択したフォルダーと異なるため、終了を要求していません。
+找不到可关闭的游戏窗口，请稍后重试或在游戏中退出。	Game window not found. Try again shortly or exit in the game.	ゲーム画面が見つかりません。しばらくしてから再試行するか、ゲーム内で終了してください。
+游戏进程已变化，请重新确认。	The game process has changed. Confirm again.	ゲームのプロセスが変わりました。もう一度確認してください。
+游戏未接受关闭请求，请在游戏内确认或退出。	The game declined the exit request. Confirm or quit in the game.	終了要求が受理されませんでした。ゲーム内で確認または終了してください。
+无法访问游戏窗口，请在游戏内正常退出。	Cannot access the game window. Exit in the game.	ゲーム画面にアクセスできません。ゲーム内で終了してください。
+请先确认关闭游戏。	Please confirm closing the game.	ゲームの終了を確認してください。
+无法完整检查上传目录，请先处理以下问题。	Some files could not be checked. Resolve the following issues before uploading.	アップロード先に含めるファイルを確認できませんでした。次の問題を解決してください。
+请选择主 MOD 所在的文件夹。首层需有一份主清单，每个子 MOD 放在独立子目录中。	Select the main MOD folder with one manifest at the top level and each submod in its own subfolder.	最上位にマニフェストが 1 件あり、サブ MOD ごとに個別のサブフォルダーがあるメイン MOD のフォルダーを選択してください。
+上传包内有重复的 MOD ID。	Duplicate MOD IDs in this upload.	アップロードする MOD の ID が重複しています。
+每个子 MOD 需使用独立目录。	Each submod needs a separate folder.	サブ MOD ごとに別のフォルダーを使用してください。
+开关和拖动排序默认自动应用。点击「启动游戏」会先保存再启动。游戏运行时，同一按钮改为「关闭游戏」。	Toggles and drag sorting apply automatically by default. Launching saves changes first. The same button lets you close the running game.	有効状態やドラッグによる並べ替えは標準で自動適用されます。ゲーム起動前に保存し、起動中は同じボタンからゲームを終了できます。
+按住 Ctrl 多选，Shift 连选。也可以点右栏的「依赖排序」，按前置关系调整顺序。	Ctrl selects multiple entries. Shift selects a range. Use dependency sorting on the right to put required MODs first.	Ctrl で複数、Shift で範囲を選択できます。右側の依存関係順の並べ替えで前提 MOD を先に読み込めます。
+载入播放集后默认自动应用。只想留存好友的搭配时，选择「仅存为播放集」。	Loading a playset applies it by default. To keep a friend's list for later, choose to save it as a playset only.	プレイセットを読み込むと標準で自動適用されます。フレンドの構成を保存だけしたい場合は、プレイセットとしての保存のみを選んでください。
+合并上传时选主 MOD 的目录或 ZIP，每个子 MOD 放入独立子目录。提交前请核对所有清单、封面和可见性。	For a bundle, choose the main MOD folder or ZIP. Use a separate folder for each submod. Review the manifests, cover and visibility before submitting.	一括投稿ではメイン MOD のフォルダーまたは ZIP を選び、サブ MOD を個別のフォルダーに入れます。送信前にマニフェスト、画像、公開範囲を確認してください。
+作品语言	Item language	作品の言語
+暂无资料	Unavailable	情報なし
+工坊时间	Workshop dates	投稿日時
+刷新	Refresh	更新
+刷新工坊标题与时间	Refresh Workshop title and dates	作品名と日時を更新
+已刷新工坊资料。	Workshop details refreshed.	ワークショップの情報を更新しました。
+暂时无法读取公开资料。可以在排序菜单中读取 Steam 订阅时间。	Public details are unavailable. You can read subscription details from Steam in the sort menu.	公開情報を取得できません。並べ替えメニューから Steam の購読情報を取得できます。
+工坊更新时间	Workshop update	作品の更新日時
+工坊上传时间	Workshop publication	作品の投稿日時
+本地修改时间	Local modification	ローカル更新日時
+本地创建时间	Local creation	ローカル作成日時
+
+有 MOD 改名或移除。已先保留当前调整，请稍后再刷新核对。	Some MODs were renamed or removed. Your current changes were kept. Refresh again later.	一部の MOD が変更または削除されました。現在の変更を保持しました。後で再更新してください。
+自动刷新未完成，当前调整已保留。请稍后重试。	Automatic refresh did not finish. Your current changes were kept. Try again later.	自動更新を完了できませんでした。現在の変更を保持しました。後で再試行してください。
+有 MOD 改名或移除。当前调整已保留，请稍后刷新核对。	Some MODs were renamed or removed. Your current changes were kept. Refresh later to review.	一部の MOD が変更または削除されました。現在の変更を保持しました。後で更新して確認してください。
+新增项目会在启动游戏前自动写入配置，也可以点击“自动应用”立即写入。	New items are saved before launch. You can also click “Auto-apply” to save them now.	新しい項目はゲーム起動前に自動保存されます。「自動適用」をクリックして今すぐ保存することもできます。

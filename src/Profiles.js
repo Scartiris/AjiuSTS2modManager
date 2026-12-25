@@ -2,7 +2,74 @@
 const choice=(id,label,style='',ic='',attr='')=>'<button data-choice="'+esc(id)+'" class="'+style+'" '+attr+'>'+(ic?icon(ic):'')+esc(label)+'</button>';
 const wsUrl=id=>'https://steamcommunity.com/sharedfiles/filedetails/?id='+id;
 const dateStr=v=>Number.isFinite(+v)&&+v>0?new Date(+v).toLocaleString(languageTags[language],{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'';
-const compact=p=>({format:'spire2/1',name:p.name,game:p.game||'',enabled:p.enabled,items:p.items.map(({id,workshop,source,version})=>({id,workshop,source,version}))});
+// Labels are display-only. Source, mod ID and Workshop ID remain the matching key.
+const workshopFacts=new Map(),downloadLabels=new Map();
+let multiWorkshop=new Set();
+function countBundles(){
+ const seen=new Set();multiWorkshop.clear();
+ for(const m of M)if(m.workshop){
+   if(seen.has(m.workshop))multiWorkshop.add(m.workshop);
+   seen.add(m.workshop)
+ }
+}
+const cleanTitle=s=>typeof s==='string'?s.replace(/[\0-\x1f\x7f-\x9f\u202a-\u202e\u2066-\u2069]/g,' ').trim().slice(0,192).replace(/[\ud800-\udbff]$/,''):'';
+function bestTitle(...values){
+ const names=values.map(cleanTitle).filter(Boolean);
+ const native=language==='zh'?/[\u3400-\u9fff]/:language==='ja'?/[\u3040-\u30ff]/:null;
+ return (native&&names.find(s=>native.test(s)))||names[0]||''
+}
+function itemTitle(m,local=null){
+ const id=m.workshop;
+ const installed=local||m;
+ const candidates=[...(multiWorkshop.has(id)?[installed.name,m.title]:[]),!installed.name&&m.title,workshopFacts.get(id)?.title,state?.subscribed?.[id]?.title,installed.online?.title,state?.covers?.items?.[id]?.title,
+   installed.name,m.title,downloadLabels.get(id)].filter(name=>name!==m.id);
+ if(multiWorkshop.has(id)&&installed.name)return cleanTitle(installed.name)||m.id;
+ return bestTitle(...candidates)||m.id
+}
+function displayModName(m){
+ if(!m.workshop||multiWorkshop.has(m.workshop))return m.name;
+ const title=itemTitle(m);
+ return m.name===m.id?title:bestTitle(m.name,title)||m.name
+}
+function compact(p){
+ const installed=new Map(M.map(m=>[identity(m),m]));
+ return {format:'spire2/1',name:p.name,game:p.game||'',enabled:p.enabled,items:p.items.map(m=>{
+   const {id,workshop,source,version}=m,title=itemTitle(m,installed.get(identity(m)));
+   return {id,workshop,source,version,...(title!==id?{title}:{})}
+ })}
+}
+function portableLabel(m){
+ const title=itemTitle(m);
+ return title===m.id?m.id:title+' ['+m.id+']'
+}
+function profileEntry(m,index=''){
+ const title=itemTitle(m),meta=[m.id,m.version,m.workshop?'#'+m.workshop:''].filter(Boolean).join(' · ');
+ return '<span class="inviteItem"><b>'+esc(index)+'<span data-invite-title="'+esc(m.workshop)+'" data-invite-mod="'+esc(m.id)+'">'+esc(title)+'</span></b><small>'+esc(meta)+'</small></span>'
+}
+let lookupQueue=Promise.resolve();
+function lookupInfo(ids,force=false,visible=()=>true){
+ const selected=[...new Set(ids.filter(validItemId))];
+ lookupQueue=lookupQueue.catch(()=>{}).then(async()=>{
+   const todo=selected.filter(id=>force||!workshopFacts.has(id));
+   for(let i=0;i<todo.length&&visible()&&!state.localOnly;i+=100){
+     const batch=todo.slice(i,i+100);
+     const facts=await api('workshopInfo',{ids:batch,allowCache:!force});
+     for(const id of batch)if(facts?.[id]?.title)workshopFacts.set(id,facts[id]);
+     for(const el of $$('[data-invite-title]')){
+       const {inviteTitle:id,inviteMod:mod}=el.dataset;
+       if(batch.includes(id)&&workshopFacts.has(id))el.textContent=itemTitle({id:mod,workshop:id,title:el.textContent})
+     }
+   }
+ });
+ return lookupQueue
+}
+function fillMissingNames(list){
+ if(state.localOnly||prefs.autoCovers===false)return;
+ const scope=$('#modal .inviteItem');if(!scope)return;
+ const ids=list.filter(m=>m.workshop&&!workshopFacts.has(m.workshop)&&
+   (!m.title||m.title===m.id||language==='zh'&&!/[\u3400-\u9fff]/.test(m.title)||language==='ja'&&!/[\u3040-\u30ff]/.test(m.title))).map(m=>m.workshop);
+ if(ids.length)lookupInfo(ids,false,()=>scope.isConnected).catch(()=>{})
+}
 const identity=m=>JSON.stringify([m.source,m.id,m.workshop]);
 const shortNames=arr=>arr.slice(0,6).map(i=>esc(M[i].name)).join(uiT('、'))+(arr.length>6?uiT(' 等 ')+arr.length+uiT(' 个'):'');
 function valid(p){
@@ -84,6 +151,7 @@ async function editProfile(i,rename=false){
  await persist(next);draw();notify(uiT('播放集资料已更新'))
 }
 async function mayLeave(){
+ if(autoApplyOn())return preserveLayout();
  if(current()===baseline||!changed())return true;
  let a=await box(uiT('保留未保存的调整？'),uiT('当前有 ')+order.length+uiT(' 个已选 MOD。可以另存为播放集，之后再回来编辑。'),[['close',uiT('取消')],['drop',uiT('放弃调整')],['save',uiT('另存并继续'),'gold']]);
  if(a==='drop')return true;if(a!=='save')return false;
@@ -116,11 +184,12 @@ function diff(p,base=activeDraft()){
  x+='<div class="numbers">'+stat(uiT('本机缺少'),d.absent.length)+stat(uiT('版本差异'),d.wrong.length)+stat(uiT('将启用'),d.add.length)+stat(uiT('将停用'),d.extra.length)+stat(uiT('相对顺序不同'),d.moved.length)+'</div>';
  if(d.exact)x+=uiT('<p class="green">列表中的项目、顺序、总开关和已提供的版本信息一致。</p>');
  if(d.wrong.length||d.versions)x+=uiT('<p class="amber">同步不能更换游戏或 MOD 版本。进入联机房间前请核对版本。</p>');
- x+=group(uiT('本机缺少'),d.absent,(m,n)=>'<span>'+esc(m.id)+'　'+esc(m.version)+'</span>'+(m.workshop?choice('ws'+n,uiT('打开工坊'),'small','link'):uiT('<small>本地 MOD · 需单独安装</small>')),'red');
- x+=group(uiT('版本不同'),d.wrong,(m,n)=>'<span>'+esc(m.id)+'　'+esc(M[indexList([m])[0]].version)+' → '+esc(m.version)+'</span>'+(m.workshop?choice('version'+n,uiT('打开工坊'),'small','link'):''),'amber');
- x+=group(uiT('将启用'),d.add,i=>esc(M[i].name))+group(uiT('将停用'),d.extra,i=>esc(M[i].name));
- x+=group(uiT('共同项目的相对顺序不同'),d.moved,i=>'<span>'+esc(M[i].name)+'</span><b>'+uiF('第 {0} 位 → 第 {1} 位',d.ref.indexOf(i)+1,d.avail.indexOf(i)+1)+'</b>');
- x+=uiT('<details class="diffGroup"><summary>完整目标顺序 · ')+p.items.length+'</summary>'+p.items.map((m,n)=>'<div class="diffRow"><span>'+(n+1)+'　'+esc(m.id)+'</span><small>'+esc(m.version)+'</small></div>').join('')+'</details>';
+ x+=group(uiT('本机缺少'),d.absent,(m,n)=>profileEntry(m)+(m.workshop?choice('ws'+n,uiT('打开工坊'),'small','link'):uiT('<small>本地 MOD · 需单独安装</small>')),'red');
+ x+=group(uiT('版本不同'),d.wrong,(m,n)=>profileEntry({...m,version:M[indexList([m])[0]].version+' → '+m.version})+(m.workshop?choice('version'+n,uiT('打开工坊'),'small','link'):''),'amber');
+ x+=group(uiT('将启用'),d.add,i=>esc(displayModName(M[i])))+group(uiT('将停用'),d.extra,i=>esc(displayModName(M[i])));
+ x+=group(uiT('共同项目的相对顺序不同'),d.moved,i=>'<span>'+esc(displayModName(M[i]))+'</span><b>'+uiF('第 {0} 位 → 第 {1} 位',d.ref.indexOf(i)+1,d.avail.indexOf(i)+1)+'</b>');
+ x+=uiT('<details class="diffGroup"><summary>完整目标顺序 · ')+p.items.length+'</summary>'+p.items.map((m,n)=>'<div class="diffRow">'+profileEntry(m,(n+1)+'　')+'</div>').join('')+'</details>';
+ if(d.absent.length)queueMicrotask(()=>fillMissingNames(d.absent));
  return x
 }
 async function useProfile(i,skip=false){
@@ -138,7 +207,7 @@ async function useProfile(i,skip=false){
  resetSelection();active=i;master=p?p.enabled:cfg.enabled;order=list;
  baseline=current();undo=[];redo=[];selected=-1;
  for(let panel of ['#off','#on']){$(panel+' input').value='';$(panel+' select').value='all';$(panel+' .types').value='';$(panel+' .scroll').scrollTop=0}
- draw();if(changed())notify(uiT('已载入，点击“应用更改”后写入游戏'));return true
+ draw();scheduleLayout();if(changed()&&!autoApplyOn())notify(uiT('已载入，点击“应用更改”后写入游戏'));return true
 }
 
 function setOrder(){
@@ -188,7 +257,7 @@ async function library(){
 async function copyMissing(p){
  let absent=missingItems(p);
  if(!absent.length)return notify(uiT('没有缺失的 MOD'));
- await api('copy',{text:absent.map(m=>m.id+' '+m.version+'　'+(m.workshop?wsUrl(m.workshop):uiT('本地 MOD'))).join('\r\n')});notify(uiT('已复制缺失项目和工坊链接'))
+ await api('copy',{text:absent.map(m=>portableLabel(m)+' '+m.version+'　'+(m.workshop?wsUrl(m.workshop):uiT('本地 MOD'))).join('\r\n')});notify(uiT('已复制缺失项目和工坊链接'))
 }
 async function openDiffLink(p,key){
  let r=key.startsWith('ws')?missingItems(p)[+key.slice(2)]:comparison(p).wrong[+key.slice(7)];
@@ -211,14 +280,14 @@ async function compareAndUse(p,i=-1,hashes=null){
    if(absent){controls.push(['links',uiT('缺失清单')],['again',uiT('重新检测')]);if(!state.localOnly&&d.absent.some(x=>x.workshop))controls.push(['subscribe',uiT('订阅缺少项')])}
    if(hashes&&d.avail.length)controls.push(['verify',proof?uiT('重新核对文件'):uiT('核对主文件')]);
    if(i<0)controls.push(['store',uiT('仅存为播放集')]);
-   controls.push(['load',absent?uiT('载入已有项目'):uiT('同步到列表'),'gold']);
-   if(!absent&&(!d.exact||changed()||newItems.length))controls.push(['apply',uiT('同步并应用'),'primary']);
+   controls.push(['load',absent?uiT('载入已有项目'):autoApplyOn()?uiT('同步并应用'):uiT('同步到列表'),'gold']);
+   if(!autoApplyOn()&&!absent&&(!d.exact||changed()||newItems.length))controls.push(['apply',uiT('同步并应用'),'primary']);
    const x=await box(i<0?uiT('联机配置对比'):uiT('播放集对比'),(fingerprint?uiT('<div class="targetCode">目标校验码　<b>')+esc(fingerprint)+'</b></div>':'')+(proof||(hashes?uiT('<p class="amber">附带主文件校验值。点“核对主文件”检查内容一致性，预计读取 ')+humanBytes(d.avail.reduce((v,n)=>v+M[n].bytes,0))+uiT('。</p>'):''))+diff(p)+uiT('<p class="sub">同步会按目标顺序排列已安装项目，并停用多余项目。不会下载、换版本或删除 MOD。')+(absent?uiT('可单独订阅缺少的工坊项目。点击“订阅缺少项”可批量处理，下载完成后点重新检测。'):'')+'</p>',controls);
    if(x==='close')return;
    if(x.startsWith('ws')||x.startsWith('version')){await openDiffLink(p,x);continue}
    if(x==='links'){await copyMissing(p);continue}
    if(x==='verify'){try{proof=await verifyProof(p,hashes)}catch(e){proof='<p class="red">'+esc(e.message)+'</p>'}continue}
-   if(x==='subscribe'){try{await steamItem('subscribe',d.absent.map(m=>m.workshop))}catch(e){await box(uiT('未完成订阅'),esc(e.message)+uiT('<p>也可用缺失清单里的工坊链接手动订阅。</p>'))}continue}
+   if(x==='subscribe'){try{await steamItem('subscribe',d.absent.map(m=>m.workshop),d.absent)}catch(e){await box(uiT('未完成订阅'),esc(e.message)+uiT('<p>也可用缺失清单里的工坊链接手动订阅。</p>'))}continue}
    if(x==='again'){
      if(!await mayLeave())continue;
      adopt(await job(uiT('重新扫描已安装项目…'),'scan'));proof='';continue
@@ -231,7 +300,7 @@ async function compareAndUse(p,i=-1,hashes=null){
      if(x==='store'){notify(uiT('已保存完整播放集，可在“我的播放集”中继续对比'));return}
    }
    await useProfile(i,true);
-   if(x==='apply')await apply();
+   if(x==='apply'||autoApplyOn()&&!absent&&!state.running)await apply();
    return
  }
 }
@@ -273,7 +342,7 @@ async function sharing(value=''){
   if(ans==='hash')return exportProof();
   if(ans==='file')return sendFile(p);
   if(ans==='list'){
-   await api('copy',{text:[uiT('阿九的尖塔Mod管理器 · ')+p.name,'Slay the Spire 2  '+p.game+' · '+(info?.fingerprint||'')+(master?'':uiT('（总开关已关闭）')),...p.items.map((m,i)=>(i+1)+'. '+m.id+' '+m.version+' '+(m.workshop?wsUrl(m.workshop):uiT('本地 MOD')))].join('\r\n')});
+   await api('copy',{text:[uiT('阿九的尖塔Mod管理器 · ')+p.name,'Slay the Spire 2  '+p.game+' · '+(info?.fingerprint||'')+(master?'':uiT('（总开关已关闭）')),...p.items.map((m,i)=>(i+1)+'. '+portableLabel(m)+' '+m.version+' '+(m.workshop?wsUrl(m.workshop):uiT('本地 MOD')))].join('\r\n')});
    notify(uiT('已复制带工坊链接的加载顺序'));return
   }
   if(ans==='import'){let file=await api('import');if(!file)continue;return bringIn(file)}

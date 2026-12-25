@@ -17,6 +17,7 @@ function pictureUrl(bytes){
  return previewImages.get(bytes)
 }
 function setCovers(data){
+ countBundles();
  const keep=new Set();
  for(let m of M){
   if(m.localImage===undefined)m.localImage=m.image||'';

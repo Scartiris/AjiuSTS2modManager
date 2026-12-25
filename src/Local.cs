@@ -134,6 +134,7 @@ sealed class LocalMods
         }
         var json=new JavaScriptSerializer { MaxJsonLength=1024*1024,RecursionLimit=32 };
         Map manifest=null;string stem="",basePath="";
+        var manifestDirs=new HashSet<string>(Match);
         foreach(var pair in map.Where(x=>x.Key.EndsWith(".json",StringComparison.OrdinalIgnoreCase)))
         {
             if(pair.Value.Length>1024*1024)continue;
@@ -155,10 +156,15 @@ sealed class LocalMods
                 !data.ContainsKey("hasDll")&&!data.ContainsKey("hasPck")&&
                 !Match.Equals(file,"manifest")&&!Match.Equals(file,"mod_manifest")&&
                 !map.ContainsKey(pre+file+".dll")&&!map.ContainsKey(pre+file+".pck"))continue;
-            if(manifest!=null)throw Error("此 ZIP 含多个 MOD。请将每个 MOD 单独打包。");
-            manifest=data;stem=id;basePath=pre;
+            if(manifest!=null&&privateRoot==null)throw Error("此 ZIP 含多个 MOD。请将每个 MOD 单独打包。");
+            if(!manifestDirs.Add(pre))
+                throw Error("每个子 MOD 需使用独立目录。");
+            // Only the creator may unpack a tree. Determine the parent independently of ZIP entry order.
+            if(manifest==null||pre.Length<basePath.Length){manifest=data;stem=id;basePath=pre;}
         }
         if(manifest==null)throw Error("找不到有效的《杀戮尖塔 2》MOD 清单。请确认压缩包中包含对应 JSON。");
+        if(manifestDirs.Any(p=>!p.StartsWith(basePath,StringComparison.OrdinalIgnoreCase)))
+            throw Error("请选择主 MOD 所在的文件夹。首层需有一份主清单，每个子 MOD 放在独立子目录中。");
         SafePart(stem);
         if(existing.Any(m=>Match.Equals(m.id,stem)))throw Error("已有同名 MOD ID「"+stem+"」。请先检查重复订阅或移出旧版。");
         var pkg=new Package { Id=stem,Folder=stem,Target=privateRoot??Under(Root(game),stem) };

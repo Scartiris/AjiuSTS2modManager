@@ -454,8 +454,9 @@ dialog.authorDialog{width:min(788px,93vw);max-height:92vh}
 .previewActions{gap:6px;margin-left:auto;flex-wrap:wrap;flex:none}
 .pubPicture .sub{font-size:12px}.previewActions button{font-size:12px}
 .tagChoices,.pubChecks{gap:5px 6px;flex-wrap:wrap}
-.tagChoices{margin:8px 0}.tagChoices button{min-height:23px;height:auto;padding:2px 8px;font:12px/1.5 "Segoe UI",sans-serif;background:#31242b;color:#d7bdbe;border-radius:5px}
-.tagChoices button.in,.tagChoices button:hover{color:#f8d69c;background:#62372b;border-color:#98683e}
+.tagChoices{margin:8px 0}.tagPick{display:inline-flex!important;align-items:center;justify-content:center;gap:5px!important;min-height:25px;padding:2px 8px!important;margin:0!important;font:12px/1.5 "Segoe UI",sans-serif!important;background:#31242b;color:#d7bdbe;border:1px solid #54363f;border-radius:5px;cursor:pointer;transition:background .12s,color .12s,border-color .12s;user-select:none}
+.tagPick.selected,.tagPick:hover{color:#f8d69c;background:#62372b;border-color:#98683e}.tagPick:focus-visible{outline:2px solid #d99360;outline-offset:1px}
+.tagHelp{margin:2px 0 9px;font-size:12px}
 .pubMore>.sub{margin-top:10px}.pubChecks label{display:flex;align-items:center;gap:4px;color:#dec9bc;font-size:12px;margin:5px 4px 3px 0}
 .pubChecks input{accent-color:#d99360}
 .pubConfirm .agree{line-height:1.6;margin-top:13px;cursor:pointer}

@@ -99,6 +99,7 @@ sealed class ContentSet
     },Ignore);
     public readonly string Root;
     public readonly ModItem Mod;
+    public readonly ModItem[] Members;
     public readonly List<Part> Items=new List<Part>();
     public long Size;
     public int Excluded;
@@ -110,10 +111,24 @@ sealed class ContentSet
         if(!Directory.Exists(Root)||Root.Length<4||Path.GetFileName(Root).Equals("Mods",StringComparison.OrdinalIgnoreCase))
             throw new InvalidDataException("请选择单个 MOD 的独立目录。");
         var files=FolderLibrary.Files(Root,16000).ToList();
-        var entries=Scanner.ScanDirectory(Root,new List<string>());
-        if(entries.Count!=1||!Ignore.Equals(entries[0].path,Root))
+        var scanErrors=new List<string>();
+        var entries=Scanner.ScanDirectory(Root,scanErrors);
+        var top=entries.Where(m=>Ignore.Equals(m.path,Root)).ToArray();
+        if(!publisher&&(entries.Count!=1||top.Length!=1))
             throw new InvalidDataException("请直接选择仅含一个 MOD 的文件夹，清单应放在该文件夹首层。");
-        Mod=entries[0];LocalMods.SafePart(Mod.id);
+        if(publisher&&scanErrors.Count!=0)
+            throw new InvalidDataException("无法完整检查上传目录，请先处理以下问题。"+Environment.NewLine+scanErrors[0]);
+        if(top.Length!=1)
+            throw new InvalidDataException("请选择主 MOD 所在的文件夹。首层需有一份主清单，每个子 MOD 放在独立子目录中。");
+        Mod=top[0];
+        Members=entries.OrderBy(m=>m==Mod?0:1).ThenBy(m=>m.path,Ignore).ToArray();
+        var ids=new HashSet<string>(Ignore);
+        var paths=new HashSet<string>(Ignore);
+        foreach(var m in Members){
+            LocalMods.SafePart(m.id);
+            if(!ids.Add(m.id))throw new InvalidDataException("上传包内有重复的 MOD ID。"+Environment.NewLine+m.id);
+            if(!paths.Add(m.path))throw new InvalidDataException("每个子 MOD 需使用独立目录。"+Environment.NewLine+m.path);
+        }
         foreach(var f in files)
         {
             string relative=f.FullName.Substring(Root.Length+1);
@@ -122,7 +137,7 @@ sealed class ContentSet
                (f.Attributes&(FileAttributes.Hidden|FileAttributes.System))!=0||
                Ignore.Equals(f.Name,"SpireModDesk.latest.json")||Ignore.Equals(f.Name,"Thumbs.db")||Ignore.Equals(f.Name,"desktop.ini")||
                Ignore.Equals(f.Name,"steam_appid.txt")||Ignore.Equals(f.Name,"steam_api64.dll")||
-               (publisher&&Regex.IsMatch(f.Name,@"(?i)^(?:workshop\.json|mod_id\.txt|uploaded_content\.txt|steam_api\.dll|.*\.(?:userprefs|jse|wsh|scf|kdbx|snk|ppk|keystore))$"))||
+               (publisher&&Regex.IsMatch(f.Name,@"(?i)^(?:preferences\.cfg|workshop\.json|mod_id\.txt|uploaded_content\.txt|steam_api\.dll|.*\.(?:userprefs|jse|wsh|scf|kdbx|snk|ppk|keystore))$"))||
                Regex.IsMatch(f.Name,@"(?i)^(?:mod_launch_last_plan|credentials?|settings\.save|secrets?|tokens?|passwords?)(?:[.-]|$)"))
             { Excluded++;if(publisher&&Omitted.Count<100)Omitted.Add(relative);continue; }
             foreach(string p in parts)LocalMods.SafePart(p);
@@ -131,10 +146,14 @@ sealed class ContentSet
             Size+=f.Length;
             Items.Add(new Part{relative=relative,bytes=f.Length,stamp=f.LastWriteTimeUtc.Ticks});
         }
-        if(!Items.Any(x=>Ignore.Equals(x.relative,Path.GetFileName(Mod.manifest)))||
-           (Mod.dll&&!Items.Any(x=>Ignore.Equals(x.relative,Mod.id+".dll")&&x.bytes>0))||
-           (Mod.pck&&!Items.Any(x=>Ignore.Equals(x.relative,Mod.id+".pck")&&x.bytes>0)))
-             throw new InvalidDataException("缺少清单或清单要求的有效 DLL / PCK 文件。");
+        // Validate the distributable set, not just files that happened to be present before filtering.
+        var included=new HashSet<string>(Items.Where(x=>x.bytes>0).Select(x=>x.relative),Ignore);
+        foreach(var m in Members){
+            string prefix=m==Mod?"":m.path.Substring(Root.Length+1)+"\\";
+            foreach(string name in new[]{Path.GetFileName(m.manifest),m.dll?m.id+".dll":null,m.pck?m.id+".pck":null})
+                if(name!=null&&!included.Contains(prefix+name))
+                    throw new InvalidDataException("缺少清单或清单要求的有效 DLL / PCK 文件。"+Environment.NewLine+prefix+name);
+        }
         Items.Sort((a,b)=>Ignore.Compare(a.relative,b.relative));
         if(publisher&&fingerprint)ContentKey=UploadReview.Key(Items,Root);
     }

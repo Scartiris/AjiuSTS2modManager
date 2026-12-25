@@ -10,21 +10,38 @@ async function refreshSubscriptions(){
  fetchCovers('client').catch(report);
  let all=Object.values(state.subscribed),waiting=all.filter(p=>(p.state&8)&&!(p.state&112)),down=all.filter(p=>p.state&48);
  let ans=await box(uiT('Steam 订阅状态'),'<div data-room class="intro"><span class="hubCat"></span><div><strong>'+all.length+uiT(' 个订阅项目 · ')+waiting.length+uiT(' 个可更新</strong><p class="sub">')+down.length+uiT(' 个正在下载或排队中。时间由 Steam 返回，未提供的时间显示为未知。</p></div></div>')+
- (all.sort((a,b)=>(b.subscribed||'').localeCompare(a.subscribed||'')).map(p=>'<div class="diffRow"><span>'+esc(p.title||p.id)+(p.state&8?uiT(' <b class="amber">可更新</b>'):p.state&48?uiT(' <b>下载中</b>'):p.state&4?'':uiT(' <b>尚未安装</b>'))+'</span><small>'+esc(p.subscribed||uiT('未知'))+'</small></div>').join('')||uiT('<p>没有读取到订阅。请核对 Steam 账号。</p>')),[['close',uiT('完成')],...(waiting.length?[['update',uiT('更新这些项目'),'gold']]:[])]);
+ (all.sort((a,b)=>(b.subscribed||'').localeCompare(a.subscribed||'')).map(p=>'<div class="diffRow"><span class="inviteItem"><b>'+esc(p.title||p.id)+(p.state&8?uiT(' <b class="amber">可更新</b>'):p.state&48?uiT(' <b>下载中</b>'):p.state&4?'':uiT(' <b>尚未安装</b>'))+'</b><small>'+
+   [['首次上传',p.created],['最近更新',p.updated],['订阅时间',p.subscribed]].map(([k,v])=>uiT(k)+' '+esc(v||uiT('未知'))).join('　')+'</small></span></div>').join('')||uiT('<p>没有读取到订阅。请核对 Steam 账号。</p>')),[['close',uiT('完成')],...(waiting.length?[['update',uiT('更新这些项目'),'gold']]:[])]);
  if(ans==='update')return steamItem('download',waiting.map(p=>p.id))
 }
-async function steamItem(kind,ids){
+async function steamItem(kind,ids,items=[]){
  ids=[...new Set(ids.filter(validItemId))];
  if(!ids.length)return notify(uiT('没有需要处理的工坊项目'));
  const adding=kind==='subscribe',sub=kind==='unsubscribe';
  const action=adding?uiT('订阅'):sub?uiT('取消订阅'):uiT('请求更新');
- let body=uiT('<p>即将通过当前登录的 Steam 账号')+action+uiT('以下 ')+ids.length+uiT(' 个项目。</p><div class="fileList">')+ids.map(id=>'<div class="diffRow">'+esc(M.filter(m=>m.workshop===id).map(m=>m.name).join(uiT('、'))||state.subscribed?.[id]?.title||uiT('工坊项目'))+'　'+esc(id)+'</div>').join('')+'</div>';
+ const titleFor=id=>{
+   const match=items.filter(m=>m.workshop===id),local=M.filter(m=>m.workshop===id);
+   return bestTitle(workshopFacts.get(id)?.title,state.subscribed?.[id]?.title,local[0]?.online?.title,
+     ...match.map(m=>m.title),...local.map(m=>m.name),downloadLabels.get(id),match[0]?.id)||uiT('工坊项目')
+ };
+ let body=uiT('<p>即将通过当前登录的 Steam 账号')+action+uiT('以下 ')+ids.length+uiT(' 个项目。</p><div class="fileList">')+ids.map(id=>{
+    const mods=items.filter(m=>m.workshop===id).map(m=>m.id);
+    return '<div class="diffRow"><span class="inviteItem"><b data-invite-mod="" data-invite-title="'+esc(id)+'">'+esc(titleFor(id))+'</b><small>#'+esc(id)+(mods.length?' · '+esc(mods.join(' / ')):'')+'</small></span></div>'
+ }).join('')+'</div>';
  body+=sub?uiT('<p class="amber">Steam 会移除该工坊项目的全部文件，可能影响其他播放集或依赖它的 MOD。如需临时停用，直接使用列表的减号即可。</p>'):uiT('<p class="sub">将核对工坊项目属于本游戏。Steam 在后台下载，完成后自动刷新列表。不会自动应用配置。</p>');
  if(!await confirmBox(uiT('确认')+(language==='zh'?'':' ')+action+uiT('？'),body,action))return;
  const r=await job(uiT('正在连接 Steam…'),'steamItem',{kind,ids});
+ for(const id of ids){
+   if(r.info?.[id]?.title)workshopFacts.set(id,r.info[id]);
+   if(r.successful?.includes(id)){
+      if(sub)downloadLabels.delete(id);else downloadLabels.set(id,titleFor(id))
+   }
+ }
  if(r.ok)workshopAfterSteam(kind,r);
  if(r.ok===1&&sub&&!r.failed.length){notify(uiT('退订成功。Steam 清理文件后会自动移出列表。'),false,6000);return}
- await box(uiT('Steam 操作结果'),uiT('<p>Steam 已接受 ')+r.ok+uiT(' 项')+action+uiT('请求。')+(sub?uiT('Steam 清理文件后会自动移出列表。'):uiT('Steam 下载完成后将自动刷新列表。'))+'</p>'+r.failed.map(uiNative).map(x=>'<p class="red">'+esc(x)+'</p>').join(''))
+ await box(uiT('Steam 操作结果'),uiT('<p>Steam 已接受 ')+r.ok+uiT(' 项')+action+uiT('请求。')+(sub?uiT('Steam 清理文件后会自动移出列表。'):uiT('Steam 下载完成后将自动刷新列表。'))+'</p>'+
+   '<div class="fileList">'+(r.successful||[]).map(id=>'<div class="diffRow"><b>'+esc(titleFor(id))+'</b><small>#'+esc(id)+'</small></div>').join('')+'</div>'+
+   r.failed.map(x=>'<p class="red">'+esc(ids.some(id=>x.startsWith(id+'　'))?titleFor(x.split('　')[0])+' · ':'')+esc(uiNative(x))+'</p>').join(''))
 }
 const visibilityOptions=['公开','仅好友','仅自己','不公开列出'];
 const visibilityText=x=>+x<0?uiT('保持原可见性'):uiT(visibilityOptions[+x]);
@@ -32,6 +49,17 @@ const byteCount=v=>new TextEncoder().encode(v).length;
 const fieldText=id=>$('#'+id).value.trim();
 const publicMark=['','裸露或性内容','频繁暴力或血腥','仅限成人','露骨性内容','其他成人内容'];
 const pubRecord=id=>(state.publicationHistory||[]).find(p=>p.id===id);
+// Steam replaces the entire content directory. A nested MOD picked on its
+// own must not be allowed to silently replace the parent and its siblings.
+function originalMod(pkg,id){
+ const historic=pubRecord(id),installed=M.filter(m=>m.workshop===id);
+ const members=new Set([...(historic?.members||[]),...installed.map(m=>m.id)]);
+ const wasChild=members.size>1&&members.has(pkg.id)&&
+   (historic?.mod&&historic.mod!==pkg.id||installed.some(m=>m.id===pkg.id&&installed.some(p=>
+       p!==m&&m.path&&p.path&&m.path.toLowerCase().startsWith(p.path.toLowerCase()+'\\'))));
+ if(wasChild)throw Error(uiT('当前选中的是子 MOD。更新会替换整个工坊作品，请选择包含主 MOD 和子 MOD 的完整目录。'));
+ return historic?.mod||installed.find(m=>m.id===pkg.id)?.id||installed[0]?.id
+}
 const validItemId=value=>typeof value==='string'&&/^[1-9]\d{0,19}$/.test(value)&&BigInt(value)<18446744073709551615n;
 function readWorkshopId(text){
  text=String(text||'').trim();if(validItemId(text))return text;
@@ -128,7 +156,7 @@ function authorHome(){
   authorTile('mine','reload',uiT('更新我的 MOD'),uiT('选择原作品，保留链接与订阅'))+'</div>'+
   '<div class="authorShort">'+choice('manual',uiT('粘贴工坊链接或编号'),'plain','link')+choice('workspace',uiT('读取已有工作目录'),'plain','folder')+choice('records',uiT('提交记录与审核'),'plain','history')+'</div>'+
   (has?'<div class="setting recentPub"><div class="grow"><b>'+esc(last.pending?uiT('继续上次未完成的上传'):uiT('最近的作品'))+' · '+esc(last.title||last.name||last.mod)+'</b><div class="sub">#'+esc(last.id)+'　'+esc(last.time||'')+'</div></div>'+choice('last',uiT('工坊页面'),'small')+choice('resume',last.pending?uiT('继续上传'):uiT('更新'),'small gold')+'</div>':'')+
-  '<div class="authorGuide"><div>'+icon('folder',17)+uiT('<span>支持单个 MOD 文件夹、分发 ZIP、官方上传工具工作目录')+(local.length?uiT('和已安装的本地 MOD'):'')+uiT('。</span></div><div>')+icon('steam',17)+uiT('<span>请先登录 Steam。读取作品时可能短暂显示游戏运行中，提交前会再核对账号和文件。</span></div></div></div>')
+  '<div class="authorGuide"><div>'+icon('folder',17)+uiT('<span>选择主 MOD 目录、分发 ZIP 或官方工作目录，子 MOD 可随主 MOD 一起上传。</span></div><div>')+icon('steam',17)+uiT('<span>请先登录 Steam。读取作品时可能短暂显示游戏运行中，提交前会再核对账号和文件。</span></div></div></div>')
 }
 async function creator(i=-1,mode='home'){
  const picked=M[i];
@@ -165,7 +193,7 @@ async function sourceForPublication(target,i=-1,mode='update'){
     const html='<div data-room>'+authorStage(0)+(target?'<div class="pubTarget"><div class="grow"><strong>'+esc(target.title||uiT('未命名作品'))+uiT('</strong><div class="sub">作者已核对 · #')+esc(target.id)+' · '+esc(visibilityText(target.visibility))+'</div></div>'+choice('page',uiT('查看原作品'),'small','steam')+'</div>':'')+
       '<div class="pickSource">'+choice('dir',uiT('选择 MOD 文件夹或官方工作目录'),'','folder')+choice('zip',uiT('选择分发 ZIP，无需安装'),'','upfile')+'</div>'+
       (local.length?uiT('<h3>或选择已安装的本地 MOD</h3><div class="fileList">')+local.map(({m,i})=>'<div class="setting"><div class="grow"><b>'+esc(m.name)+'</b><div class="sub">'+esc(m.id+' '+m.version)+'</div></div>'+choice('pick'+i,uiT('选用'),'small gold')+'</div>').join('')+'</div>':'')+
-      uiT('<p class="sub">请选择包含一个 MOD 清单的分发包，或含 workshop.json 与 content 的工作目录。不会直接上传订阅文件。</p></div>');
+      uiT('<p class="sub">主清单放在首层，每个子 MOD 各放一个子目录。一起上传时只创建一个工坊作品。也可选择含 workshop.json 和 content 的工作目录。</p></div>');
     a=await box(target?uiT('选择新版本文件'):uiT('上传新 MOD'),html,[['close',uiT('返回')]]);
     if(a==='close')return false;
     if(a==='page'){await api('open',{kind:'externalWorkshop',id:target.id});continue}
@@ -194,8 +222,7 @@ async function sourceForPublication(target,i=-1,mode='update'){
      if(a==='linked')target=await readOwner(link);else separate=true
    }
    if(target){
-     const prev=pubRecord(target.id);
-     const prior=prev?.mod||M.find(m=>m.workshop===target.id)?.id;
+     const prior=originalMod(pkg,target.id);
      if(prior&&prior!==pkg.id&&!await confirmBox(uiT('MOD 标识发生变化'),uiT('原作品的 MOD ID 为 ')+esc(prior)+uiT('，本次为 ')+esc(pkg.id)+uiT('。可能会影响旧存档、订阅或前置关系。请确认这是同一作品的新版本。'),uiT('确认为同一作品')))return false
    }
    await editPublication(pkg,target,separate);return true
@@ -211,9 +238,15 @@ function checkPublication(d,preview){
  if(deps.length>50||deps.some(x=>!validItemId(x)||x===d.workshop))return uiT('请填写最多 50 个工坊前置编号，用逗号分隔，不能包含本作品编号。');
  return ''
 }
+function bundleSummary(pkg){
+ if(!(pkg.members?.length>1))return '';
+ return '<section class="pubBundle"><div>'+icon('layers',17)+'<strong>'+esc(uiF('合并上传 · {0} 个 MOD，共用一个工坊编号',pkg.members.length))+'</strong></div>'+
+  '<div class="bundleRows">'+pkg.members.map((m,i)=>'<div><span>'+uiT(i?'子 MOD':'主 MOD')+'</span><div><b>'+esc(m.name)+'</b><small>'+esc(m.id+(m.version?' · '+m.version:''))+'</small></div></div>').join('')+'</div>'+
+  '<small>'+esc(uiT('订阅后一起下载，游戏内可分别启用。包内依赖无需填写工坊前置。'))+'</small></section>'
+}
 function publicationFiles(pkg){
  const kind={zip:uiT('ZIP 分发包'),folder:uiT('本地分发目录'),workspace:uiT('官方工作目录')}[pkg.source]||uiT('本地 MOD');
- return '<details class="pubFiles"><summary><span>'+icon('folder')+esc(pkg.name)+'　'+esc(pkg.version)+'</span><small>'+esc(kind)+' · '+pkg.files.length+uiT(' 个文件 · ')+humanBytes(pkg.bytes)+uiT('　查看清单</small></summary><div class="path">')+esc(pkg.root)+'</div>'+
+ return bundleSummary(pkg)+'<details class="pubFiles"><summary><span>'+icon('folder')+esc(pkg.name)+'　'+esc(pkg.version)+'</span><small>'+esc(kind)+' · '+pkg.files.length+uiT(' 个文件 · ')+humanBytes(pkg.bytes)+uiT('　查看清单</small></summary><div class="path">')+esc(pkg.root)+'</div>'+
   '<div class="fileList">'+pkg.files.map(f=>'<div class="diffRow"><span>'+esc(f.relative)+'</span><small>'+humanBytes(f.bytes)+'</small></div>').join('')+'</div>'+
   (pkg.excluded?uiT('<p class="amber">已跳过 ')+pkg.excluded+uiT(' 个文件。')+esc(pkg.omitted.join(uiT('、')))+'</p>':'')+
   '<p class="path">SHA-256　'+esc(pkg.key)+'</p></details>'+
@@ -223,9 +256,20 @@ function targetHeader(target){
  return target?'<div class="pubTarget"><div class="grow"><b>'+esc(target.title||uiT('未命名'))+'</b><div class="sub">#'+esc(target.id)+' · '+esc(visibilityText(target.visibility))+' · '+esc(target.updated)+'</div></div><span class="authorOk">'+(target.mine?icon('ok',15)+uiT('已核对作者'):icon('history',15)+uiT('待复核'))+'</span>'+choice('page',uiT('查看原作品'),'small')+'</div>':
   uiT('<div class="pubTarget"><div class="grow"><b>创建新的 Steam 工坊作品</b><div class="sub">默认为仅自己可见，发布后可在同一个编号继续更新。</div></div>')+choice('mine',uiT('改为更新作品'),'small','steam')+'</div>'
 }
+function defaultPubLanguage(title){
+ if(/[\u3040-\u30ff]/.test(title))return 'japanese';
+ if(/[\u3400-\u9fff]/.test(title))return language==='ja'?'japanese':'schinese';
+ return 'english'
+}
+const pubLanguages=
+
+  [['english','English'],['schinese','简体中文'],['tchinese','繁體中文'],['japanese','日本語'],['koreana','한국어'],['french','Français'],['german','Deutsch'],['spanish','Español'],['russian','Русский'],['portuguese','Português'],['brazilian','Português - Brasil'],['italian','Italiano'],['polish','Polski'],['dutch','Nederlands'],['turkish','Türkçe'],['thai','ไทย'],['vietnamese','Tiếng Việt'],['ukrainian','Українська'],['bulgarian','Български'],['czech','Čeština'],['danish','Dansk'],['finnish','Suomi'],['greek','Ελληνικά'],['hungarian','Magyar'],['norwegian','Norsk'],['romanian','Română'],['latam','Español - Latinoamérica'],['swedish','Svenska']];
 function pubEditor(pkg,target,d,preview,expanded){
  const isUpdate=!!target;
- const common=['Characters','Cards','Relics','Monsters','Potions','Cosmetics','Expansion','QoL','Utility','Multiplayer','Tools & APIs','Simplified Chinese'];
+ // Keep this list aligned with the tags observed in the local Steam Workshop
+ // cache. Buttons avoid hidden-checkbox click issues in WebView2 and keep the
+ // actual pubTags value synchronized with the visible selection.
+ const common=['Acts','Ancients','Animation','Arts','Astral Party','Audio','card','Card Portraits','Cards','Characters','Chaos Zero Nightmare','Chinese','Co-op','Core','Cosmetics','DefectCard','Effects','Emote','English','Events','Expansion','Fool','French','German','Humor','ironclad','Japanese','Korean','library','localization','Misc','mod','Modifiers','Monsters','Multiplayer','Necromancer','ping','Potions','QoL','Regent','Relics','Russian','Silent','Simplified Chinese','skins','spanish','tchinese','The Fool','Tools','Tools & APIs','Traditional Chinese','translate','ui','Utility','VFX','Visuals'];
  const prior=pubRecord(d.workshop);
  const deps=[...new Set(pkg.requires.map(id=>M.find(m=>m.id===id&&m.workshop)?.workshop).filter(x=>x&&x!==d.workshop))];
  const mk=publicMark.map((s,n)=>!n?'':'<label><input type="checkbox" value="'+n+'" '+(d.descriptors.includes(n)||target?.descriptors?.includes(n)?'checked ':'')+(target?.descriptors?.includes(n)?'disabled':'')+'>'+esc(uiT(s))+'</label>').join('');
@@ -235,13 +279,15 @@ function pubEditor(pkg,target,d,preview,expanded){
    (prior?uiT('<p class="sub">上次提交 ')+esc(prior.version||uiT('未标版本'))+'　·　'+esc(prior.time)+(prior.hash===pkg.key?uiT('　·　文件内容未变化'):'')+'</p>':'')+
    (isUpdate?uiT('<div class="pubHelper"><span>只填更新日志即可替换文件，留空的资料保持原样。</span>')+choice('original',uiT('载入工坊资料'),'plain')+(pkg.official||pkg.source==='workspace'?choice('workspace',uiT('载入工作区资料'),'plain'):'')+'</div>':'')+
    uiT('<div class="pairFields"><label>工坊标题 <small id="titleCount"></small><input id="pubTitle" maxlength="128" placeholder="')+esc(isUpdate?target.title||uiT('保留原名'):uiT('作品标题'))+'" value="'+esc(d.title)+'"></label>'+
+   uiT('<label>标题与简介语言<select id="pubLanguage">')+pubLanguages.map(x=>'<option value="'+x[0]+'" '+(d.language===x[0]?'selected':'')+'>'+x[1]+'</option>').join('')+'</select></label>'+
    uiT('<label>可见性<select id="pubVisibility">')+(isUpdate?uiT('<option value="-1">保持原有设置</option>'):'')+visibilityOptions.map((s,n)=>'<option value="'+n+'">'+uiT(s)+'</option>').join('')+'</select></label></div>'+
    uiT('<label>本次更新日志 <small id="noteCount"></small><textarea id="pubNote" maxlength="7999" placeholder="本次增加了什么？修复了哪些问题？">')+esc(d.note)+'</textarea></label>'+
    '<div class="pubPicture">'+source+'<div class="previewActions">'+(pkg.hasImage?choice('bundle',uiT('用随包图'),'small'):'')+choice('image',uiT('选择图片'),'small')+(preview?choice('clear',isUpdate?uiT('保留原图'):uiT('移除'),'small'):'')+'</div></div>'+
    '<details class="pubMore" '+(!isUpdate||expanded?'open':'')+uiT('><summary>作品简介、标签与前置')+(isUpdate?uiT('　·　选填'):'')+'</summary>'+
    uiT('<label>作品简介 <small id="descCount"></small><textarea id="pubDesc" maxlength="7999" placeholder="')+(isUpdate?uiT('留空保留工坊原说明'):uiT('介绍你的 MOD、前置和兼容性'))+'">'+esc(d.description)+'</textarea></label>'+
-   uiT('<label>工坊标签<input id="pubTags" maxlength="1024" placeholder="')+(isUpdate?uiT('留空保留原标签，填写将替换原标签'):uiT('多个标签用逗号分隔'))+'" value="'+esc(d.tags)+'"></label>'+
-   '<div class="tagChoices">'+common.map(x=>'<button type="button" data-tag="'+esc(x)+'">'+esc(x)+'</button>').join('')+'</div>'+
+   uiT('<label>工坊标签 <small id="tagCount"></small><input id="pubTags" maxlength="1024" placeholder="')+(isUpdate?uiT('可多选；修改后将替换原标签'):uiT('可多选，或输入自定义标签并用逗号分隔'))+'" value="'+esc(d.tags)+'"></label>'+
+   '<div class="tagChoices" role="group" aria-label="'+uiT('常用工坊标签')+'">'+common.map(x=>'<button type="button" class="tagPick" data-tag="'+esc(x)+'" aria-pressed="false">'+esc(x)+'</button>').join('')+'</div>'+
+   '<p class="sub tagHelp">'+uiT('标题与简介语言单独选择，工坊标签可多选。')+'</p>'+
    uiT('<label>新增工坊前置 <small>填写作品编号，用逗号分隔，保留已有前置</small><input id="pubDeps" maxlength="2048" value="')+esc(d.dependencies)+uiT('" placeholder="可选，填写数字工坊编号"></label>')+
    (target?.dependencies?.length?uiT('<div class="sub">已有前置　')+esc(target.dependencies.join(uiT('、')))+'</div>':'')+
    (deps.length?uiT('<div class="sub">已找到本机对应的前置　')+esc(deps.join(uiT('、')))+'　<button class="small" id="addRequired" data-ids="'+esc(deps.join(','))+uiT('">填入前置</button></div>'):'')+
@@ -253,15 +299,17 @@ function wireEditor(d){
   for(const [id,k,max] of [['pubTitle','title',128],['pubDesc','desc',7999],['pubNote','note',7999]]){
     const size=byteCount(fieldText(id)),out=$('#'+k+'Count');out.textContent=size+' / '+max+uiT(' 字节');out.className=size>max?'red':''
   }
-  const tags=fieldText('pubTags').split(/[,，]/).map(t=>t.trim().toLowerCase());
-  for(const b of $$('.tagChoices button'))b.classList.toggle('in',tags.includes(b.dataset.tag.toLowerCase()))
+  const raw=fieldText('pubTags').split(/[,，]/).map(t=>t.trim()).filter(Boolean);
+  const tags=raw.map(t=>t.toLowerCase());
+  for(const b of $$('.tagChoices button[data-tag]')){const on=tags.includes(b.dataset.tag.toLowerCase());b.setAttribute('aria-pressed',String(on));b.classList.toggle('selected',on)}
+  const out=$('#tagCount');if(out)out.textContent=raw.length+uiT(' 个标签');
  };
  $('.studio').oninput=counter;counter();
- for(const b of $$('.tagChoices button'))b.onclick=()=>{
+ for(const b of $$('.tagChoices button[data-tag]'))b.onclick=()=>{
    let list=fieldText('pubTags').split(/[,，]/).map(x=>x.trim()).filter(Boolean);
    const value=b.dataset.tag,found=list.findIndex(x=>x.toLowerCase()===value.toLowerCase());
    if(found<0)list.push(value);else list.splice(found,1);
-   $('#pubTags').value=list.join(', ');counter()
+   $('#pubTags').value=[...new Map(list.map(x=>[x.toLowerCase(),x])).values()].join(', ');counter()
  };
  if($('#addRequired'))$('#addRequired').onclick=e=>{$('#pubDeps').value=[...new Set([...fieldText('pubDeps').split(/[,，\s]+/),...e.currentTarget.dataset.ids.split(',')].filter(Boolean))].join(', ')};
 }
@@ -271,9 +319,10 @@ function confirmation(pkg,target,d,preview){
  return '<div data-room class="pubConfirm">'+authorStage(2)+'<div class="hubTitle"><div><strong>'+esc(d.title||original||d.workshop)+'</strong><p>'+esc(updating?uiT('更新工坊 #')+d.workshop:uiT('创建新工坊作品'))+'　·　'+esc(visibility)+'</p></div>'+(preview?'<img class="previewSm" src="'+esc(preview.data)+uiT('" alt="工坊主封面">'):'')+'</div>'+
    '<div class="setting"><div class="grow"><b>'+esc(pkg.id)+'　'+esc(pkg.version)+'</b><div class="path">'+esc(pkg.root)+'</div></div><b>'+humanBytes(pkg.bytes)+'</b></div>'+publicationFiles(pkg)+
    (updating&&d.title&&original!==d.title?uiT('<p>原标题　')+esc(original)+'</p>':'')+
-   uiT('<p>更新日志　')+esc(d.note)+'</p><p class="sub">'+esc((d.description?uiT('已填写说明'):updating?uiT('保留原说明'):uiT('未填说明'))+'　·　'+(d.tags?uiT('标签 ')+d.tags:updating?uiT('保留原标签'):uiT('未添加标签'))+'　·　'+(preview?uiT('上传主封面'):uiT('保留原图')))+'</p>'+
+   uiT('<p>更新日志　')+esc(d.note)+'</p><p class="sub">'+esc(uiT('语言')+' '+(pubLanguages.find(x=>x[0]===d.language)?.[1]||'English')+'　·　'+(d.description?uiT('已填写说明'):updating?uiT('保留原说明'):uiT('未填说明'))+'　·　'+(d.tags?uiT('标签 ')+d.tags:updating?uiT('保留原标签'):uiT('未添加标签'))+'　·　'+(preview?uiT('上传主封面'):uiT('保留原图')))+'</p>'+
    additions.map(a=>'<p class="sub">'+esc(a)+'</p>').join('')+
    '<p class="amber">'+(updating?uiT('本次将替换原项目的全部分发文件，沿用原工坊编号。'):uiT('提交后 Steam 将创建新条目。'))+(language==='en'?' ':'')+uiT('请确保清单内没有私人文件。</p>')+
+   (pkg.members?.length>1?uiT('<label class="agree"><input type="checkbox" id="bundleOk"> 确认将以上主 MOD 和子 MOD 一起提交到同一个作品</label>'):'')+
    uiT('<label class="agree"><input type="checkbox" id="own"> 我有权发布这些内容，已核对目标、文件与可见性，并同意 Steam 工坊协议</label></div>')
 }
 async function publicationProblem(error,stage,createdId,d,saved){
@@ -300,7 +349,7 @@ async function publicationProblem(error,stage,createdId,d,saved){
 async function editPublication(pkg,target=null,separate=false){
  const hints=pkg.hints||{}, old=Object.prototype.hasOwnProperty.call(prefs.publications||{},pkg.id)?prefs.publications[pkg.id]:null;
  const save=data=>persist(profiles,hidden,{publications:{...(prefs.publications||{}),[pkg.id]:data}});
- const defaults=p=>({workshop:p?.id||'',title:p?'':hints.title||pkg.name,description:p?'':hints.description||pkg.description,note:hints.note||(p?'':(uiT('首次发布 ')+pkg.version).trim()),tags:p?'':hints.tags||'',visibility:p?-1:2,dependencies:p?'':hints.dependencies||'',descriptors:p?[]:hints.descriptors||[]});
+ const defaults=p=>({workshop:p?.id||'',title:p?'':hints.title||pkg.name,description:p?'':hints.description||pkg.description,note:hints.note||(p?'':(uiT('首次发布 ')+pkg.version).trim()),language:hints.language||(p?'english':defaultPubLanguage(hints.title||pkg.name)),tags:p?(Array.isArray(p.tags)?p.tags.join(', '):String(p.tags||'')):hints.tags||'',visibility:p?-1:2,dependencies:p?'':hints.dependencies||'',descriptors:p?(Array.isArray(p.descriptors)?p.descriptors:[]):hints.descriptors||[]});
  let d=defaults(target),preview=null,expanded=false,scroll=0;
  if(old&&old.workshop===d.workshop&&old.draft!==false&&!separate){
    d={...d,...old,workshop:d.workshop};
@@ -317,7 +366,7 @@ async function editPublication(pkg,target=null,separate=false){
     let cursor=0;$('.modalBody').onscroll=e=>{cursor=e.target.scrollTop};
     let a=await prompt;
     scroll=cursor;expanded=$('.pubMore').open;
-    d={pendingReceipt:d.pendingReceipt||'',workshop:target?.id||'',title:fieldText('pubTitle'),description:fieldText('pubDesc'),note:fieldText('pubNote'),tags:fieldText('pubTags'),visibility:+$('#pubVisibility').value,dependencies:fieldText('pubDeps'),descriptors:$$('.pubChecks input:checked:not(:disabled)').map(el=>+el.value)};
+    d={pendingReceipt:d.pendingReceipt||'',workshop:target?.id||'',title:fieldText('pubTitle'),description:fieldText('pubDesc'),note:fieldText('pubNote'),language:$('#pubLanguage').value,tags:fieldText('pubTags'),visibility:+$('#pubVisibility').value,dependencies:fieldText('pubDeps'),descriptors:$$('.pubChecks input:checked:not(:disabled)').map(el=>+el.value)};
     if(a==='close')return;
     if(a==='draft'){await save({...d,draft:true});notify(uiT('已保存本机草稿，下次选择同一个 MOD 时可继续。请重新核对主封面。'),false,4800);return}
     if(a==='page'){await api('open',{kind:'externalWorkshop',id:target.id});continue}
@@ -326,7 +375,7 @@ async function editPublication(pkg,target=null,separate=false){
         let p=await authorItems();
         if(p){
           if(pkg.linked&&p.id!==pkg.linked){await box(uiT('编号不匹配'),uiT('工作目录已关联作品 #')+esc(pkg.linked)+uiT('，请重新选择。'));continue}
-          const ref=pubRecord(p.id)?.mod||M.find(m=>m.workshop===p.id)?.id;
+          const ref=originalMod(pkg,p.id);
           if(ref&&ref!==pkg.id&&!await confirmBox(uiT('MOD 标识发生变化'),uiT('请确认 ')+esc(pkg.id)+uiT(' 是 ')+esc(ref)+uiT(' 的新版本。'),uiT('确认')))continue;
           target=p;d=defaults(p);separate=false;await api('clearPreview');preview=null;expanded=false;scroll=0
         }
@@ -336,7 +385,7 @@ async function editPublication(pkg,target=null,separate=false){
     if(a==='original'||a==='workspace'){
       const fromSteam=a==='original',from=fromSteam?target:hints;
       if((d.title||d.description||d.tags||d.dependencies)&&!await confirmBox(uiT('替换已填的项目资料？'),uiT('将覆盖编辑框里的标题、简介和标签，保留这次的更新日志、可见性及主封面。'),uiT('填入资料')))continue;
-      d.title=from.title||'';d.description=from.description||'';d.tags=fromSteam?(from.tags||[]).join(', '):from.tags||'';
+      d.title=from.title||'';d.description=from.description||'';d.tags=fromSteam?(Array.isArray(from.tags)?from.tags.join(', '):String(from.tags||'')):from.tags||'';
       if(!fromSteam){d.dependencies=from.dependencies||'';d.descriptors=from.descriptors||[]}
       expanded=true;continue
     }
@@ -367,16 +416,19 @@ async function editPublication(pkg,target=null,separate=false){
     const confirm=box(updating?uiT('确认更新原作品'):uiT('确认上传新 MOD'),confirmation(pkg,target,d,preview),[['close',uiT('返回修改')],['legal',uiT('工坊协议')],['go',updating?uiT('提交更新'):uiT('发布到 Steam'),'primary']]);
     modal.classList.add('authorDialog');
     const go=$('#modal [data-choice=go]');go.disabled=true;
-    $('#own').onchange=e=>{go.disabled=!e.target.checked};
+    const own=$('#own'),bundleOk=$('#bundleOk');
+    const ready=()=>own.checked&&(!(pkg.members?.length>1)||bundleOk?.checked);
+    own.onchange=()=>{go.disabled=!ready()};
+    if(bundleOk)bundleOk.onchange=own.onchange;
     const ans=await confirm;
     if(ans==='legal'){await openFolder('agreement');continue}
-    if(ans!=='go'||!$('#own').checked)continue;
+    if(ans!=='go'||!ready())continue;
     let r,saved=false;
     try{
        // If the process exits during a Steam call, require a Workshop check on the next try.
        await save({...d,draft:true,pendingReceipt:updating?'submitting':'creating'});
        saved=true;
-       r=await job(uiT('准备向 Steam 提交…'),'publish',{...d,mod:pkg.id,intent:updating?'update':'new',separate,key:pkg.key,expected:target?.updated||'',originalTitle:target?.title||'',confirm:true})
+       r=await job(uiT('准备向 Steam 提交…'),'publish',{...d,mod:pkg.id,bundle:!!bundleOk?.checked,intent:updating?'update':'new',separate,key:pkg.key,expected:target?.updated||'',originalTitle:target?.title||'',confirm:true})
     }catch(e){
        const stage=e.details?.stage||'before',num=validItemId(e.details?.createdId)?e.details.createdId:'';
        if(num){

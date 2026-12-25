@@ -17,7 +17,7 @@ static class StartupAudit{
     static int when=-1,atRegistry,atNative,atLinks,atArt,atWeb,atRefused;
     static bool initial;
     static readonly HashSet<string> remote=new HashSet<string>(StringComparer.Ordinal){
-        "covers","published","ownedItem","coverSources","subscriptions","steamItem","publish","uploadReview","launch",
+        "covers","published","ownedItem","coverSources","subscriptions","steamItem","publish","uploadReview","launch","gameWindow","closeGame","workshopInfo",
         "workshopCheck","workshopRefresh","workshopDisk","installedReview","managerFolder","managerPreview","managerCheck","managerBind","managerInstall","managerDownload"
     };
 #if LOCAL_ONLY

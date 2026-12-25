@@ -140,7 +140,7 @@ static class UiLanguage {
 partial class DeskWindow:Form {
     WebView2 view=new WebView2();
     Desk desk=new Desk();
-    bool busy,changed;
+    bool busy,changed,autoApply,preparingClose;
     bool coverBusy,updateBusy,handoff;
     CancellationTokenSource updateCancel;
     async Task UpdateMessage(string id,string op,Map a){
@@ -215,6 +215,14 @@ partial class DeskWindow:Form {
         FormClosed+=delegate{if(endSubscriptionWatch!=null)endSubscriptionWatch.Cancel();if(updateCancel!=null)updateCancel.Cancel();desk.CloseWorkshop();desk.CloseStudio();};
         FormClosing+=delegate(object s,FormClosingEventArgs e){
             if(handoff||e.CloseReason!=CloseReason.UserClosing)return;
+            if(changed&&autoApply&&view.CoreWebView2!=null){
+                e.Cancel=true;
+                if(!preparingClose){
+                    preparingClose=true;
+                    Reply("flushOnClose",true,null);
+                }
+                return;
+            }
             if(busy){e.Cancel=true;return;}
             if(changed)e.Cancel=MessageBox.Show(this,UiLanguage.T("仍有未保存的调整。确定放弃这些调整并退出吗？"),UiLanguage.T("关闭管理器"),MessageBoxButtons.YesNo,MessageBoxIcon.Question,MessageBoxDefaultButton.Button2)!=DialogResult.Yes;
         };
@@ -239,7 +247,7 @@ partial class DeskWindow:Form {
             core.NavigationStarting+=(s,e)=>{e.Cancel=!initial;initial=false;};
             core.WebMessageReceived+=Message;
             var html=Entry.Asset("ui.html").Replace("Mod Manager v1.0","Mod Manager "+Entry.DisplayVersion).Replace("@css",Entry.Asset("style.css")+"\n"+Entry.Asset("Theme.css")+"\n"+Entry.Asset("ManagerUpdate.css")+"\n"+Entry.Asset("WorkshopSync.css")+"\n"+Entry.Asset("ModDesk.css")+"\n"+Entry.Asset("Guide.css"))
-                .Replace("@script","'use strict';\nconst DESK_LOCALE='"+UiLanguage.Current+"', MANAGER_VERSION='"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3)+"', DESK_WORDS="+Json().Serialize(Entry.Asset("locales.tsv"))+";\n"+Entry.Asset("Language.js")+"\n"+Entry.Asset("app.js")+"\n"+Entry.Asset("Profiles.js")+"\n"+Entry.Asset("Tools.js")+"\n"+Entry.Asset("Workspace.js")+"\n"+Entry.Asset("Creator.js")+"\n"+Entry.Asset("Advanced.js")+"\n"+Entry.Asset("Gallery.js")+"\n"+Entry.Asset("Coop.js")+"\n"+Entry.Asset("Duplicates.js")+"\n"+Entry.Asset("ManagerUpdate.js")+"\n"+Entry.Asset("StartupAudit.js")+"\n"+Entry.Asset("WorkshopSync.js")+"\n"+Entry.Asset("Compatibility.js")+"\n"+Entry.Asset("ModDrag.js")+"\n"+Entry.Asset("Guide.js")+"\nboot();");
+                .Replace("@script","'use strict';\nconst DESK_LOCALE='"+UiLanguage.Current+"', MANAGER_VERSION='"+Assembly.GetExecutingAssembly().GetName().Version.ToString(3)+"', DESK_WORDS="+Json().Serialize(Entry.Asset("locales.tsv"))+";\n"+Entry.Asset("Language.js")+"\n"+Entry.Asset("app.js")+"\n"+Entry.Asset("AutoApply.js")+"\n"+Entry.Asset("Profiles.js")+"\n"+Entry.Asset("Tools.js")+"\n"+Entry.Asset("Workspace.js")+"\n"+Entry.Asset("Creator.js")+"\n"+Entry.Asset("Advanced.js")+"\n"+Entry.Asset("Gallery.js")+"\n"+Entry.Asset("Coop.js")+"\n"+Entry.Asset("Duplicates.js")+"\n"+Entry.Asset("ManagerUpdate.js")+"\n"+Entry.Asset("StartupAudit.js")+"\n"+Entry.Asset("WorkshopSync.js")+"\n"+Entry.Asset("Compatibility.js")+"\n"+Entry.Asset("ModDrag.js")+"\n"+Entry.Asset("Guide.js")+"\nboot();");
             const string local="https://assets.spire.invalid/";
             var images=new Dictionary<string,byte[]>(StringComparer.Ordinal);
             foreach(var res in new[]{"sky.jpg","logo.png","plush.png","shy.png","fierce.png"}){
@@ -308,6 +316,7 @@ partial class DeskWindow:Form {
         }
     }
     static JavaScriptSerializer Json(){return new JavaScriptSerializer{MaxJsonLength=64*1024*1024,RecursionLimit=65};}
+    bool infoBusy;
     async void Message(object sender,CoreWebView2WebMessageReceivedEventArgs e){
         if(e.Source!="about:blank")return;
         string id="";
@@ -325,6 +334,20 @@ partial class DeskWindow:Form {
                 var checks=await Task.Run(()=>SteamAccess.Diagnose());Reply(id,checks,null);return;
             }
             StartupAudit.Check(op);
+            if(op=="workshopInfo"){
+                if(infoBusy){Reply(id,null,"上一项操作还未完成，请稍后再试。");return;}
+                infoBusy=true;
+                try{
+                    bool cached=a.ContainsKey("allowCache")&&Object.Equals(a["allowCache"],true);
+                    var result=await Task.Run(()=>Workshop.Info(a["ids"] as object[],cached));
+                    Reply(id,result,null);
+                }finally{infoBusy=false;}
+                return;
+            }
+            if(op=="gameStatus"){
+                var status=await Task.Run(()=>Desk.Running());
+                Reply(id,status,null);return;
+            }
             if(op=="workshopCheck"||op=="workshopStop"||op=="workshopDisk"){await WorkshopMessage(id,op,a);return;}
             if(op.StartsWith("manager",StringComparison.Ordinal)){await UpdateMessage(id,op,a);return;}
             if(op=="license"){
@@ -336,7 +359,13 @@ partial class DeskWindow:Form {
                 Reply(id,terms,null);return;
             }
             if(op=="language"){Reply(id,UiLanguage.Save((string)a["code"]),null);return;}
-            if(op=="dirty"){changed=(bool)a["value"];return;}
+            if(op=="dirty"){changed=(bool)a["value"];autoApply=a.ContainsKey("auto")&&Object.Equals(a["auto"],true);return;}
+            if(op=="closeReady"){
+                if(!preparingClose)return;
+                preparingClose=false;
+                if(!busy&&!changed&&Object.Equals(a["ready"],true))BeginInvoke(new Action(Close));
+                return;
+            }
             if(op=="covers"){
                 if(coverBusy){Reply(id,null,"正在更新工坊封面，请稍候。");return;}
                 coverBusy=true;

@@ -211,12 +211,17 @@ sealed partial class SteamBridge:IDisposable
             {"visibility",BitConverter.ToInt32(buf,8180)},{"tags",StringAt(buf,8187,1025).Split(new[]{','},StringSplitOptions.RemoveEmptyEntries)}
         };
     }
-    List<Map> Query(ulong handle,out uint total,bool extended=false)
+    List<Map> Query(ulong handle,out uint total,bool extended=false,bool localized=false)
     {
         if(handle==Invalid||handle==0)throw new InvalidOperationException("无法创建 Steam 工坊查询。");
         try
         {
             Api<BoolOpt>("SetReturnLongDescription")(ugc,handle,1);
+            if(localized){
+                var lang=UiLanguage.Current;
+                try{Api<Change>("SetLanguage")(ugc,handle,Bytes(lang=="zh"?"schinese":lang=="ja"?"japanese":"english"));}
+                catch(NotSupportedException){} // Older clients can still return the default title.
+            }
             if(extended)Accepted(Api<BoolOpt>("SetReturnChildren")(ugc,handle,1),"读取工坊前置的请求");
             byte[] q=Await(Api<IdCall>("SendQueryUGCRequest")(ugc,handle),3401,280);
             Require(BitConverter.ToInt32(q,8));uint count=BitConverter.ToUInt32(q,12);
@@ -261,19 +266,19 @@ sealed partial class SteamBridge:IDisposable
         {
             progress((published?"正在读取已发布作品":"正在读取 Steam 订阅")+" · 第 "+page+" 页");
             uint total;
-            var rows=Query(Api<ByUser>("CreateQueryUserUGCRequest")(ugc,(uint)user,published?0:6,0,published?3:4,0,App,page),out total);
+            var rows=Query(Api<ByUser>("CreateQueryUserUGCRequest")(ugc,(uint)user,published?0:6,0,published?3:4,0,App,page),out total,false,!published);
             result.AddRange(rows.Where(m=>!published||(bool)m["mine"]));
             if(page*50>=total)break;
         }
         return result;
     }
-    Dictionary<ulong,Map> Find(ulong[] ids,bool extended=false)
+    Dictionary<ulong,Map> Find(ulong[] ids,bool extended=false,bool localized=false)
     {
         var known=new Dictionary<ulong,Map>();
         for(int n=0;n<ids.Length;n+=50)
         {
             uint total;ulong[] part=ids.Skip(n).Take(50).ToArray();
-            var items=Query(Api<ById>("CreateQueryUGCDetailsRequest")(ugc,part,(uint)part.Length),out total,extended);
+            var items=Query(Api<ById>("CreateQueryUGCDetailsRequest")(ugc,part,(uint)part.Length),out total,extended,localized);
             foreach(Map m in items)known[UInt64.Parse((string)m["id"],CultureInfo.InvariantCulture)]=m;
         }
         return known;
@@ -294,7 +299,7 @@ sealed partial class SteamBridge:IDisposable
         {
             progress("正在向 Steam 查询封面 · "+Math.Min(n+50,numbers.Length)+" / "+numbers.Length);
             ulong[] part=numbers.Skip(n).Take(50).ToArray();
-            foreach(var pair in Find(part))
+            foreach(var pair in Find(part,false,true))
             {
                 if(!part.Contains(pair.Key))continue;
                 var item=pair.Value;
@@ -318,11 +323,17 @@ sealed partial class SteamBridge:IDisposable
         if(action!="subscribe"&&action!="unsubscribe"&&action!="download")throw new InvalidDataException("无效的 Steam 操作。");
         if(ids==null||ids.Length<1||ids.Length>500)throw new InvalidDataException("单次请操作 1 至 500 个工坊项目。");
         var numbers=ids.Select(Identifier).Distinct().ToArray();
-        var known=Find(numbers);
+        var known=Find(numbers,false,true);
+        var info=new Map();
+        foreach(var row in known){
+            var item=row.Value;
+            info[row.Key.ToString(CultureInfo.InvariantCulture)]=new Map{{"title",item["title"]},{"created",item["created"]},{"updated",item["updated"]}};
+        }
         var failed=new List<string>();var successful=new List<string>();int n=0;
         foreach(ulong id in numbers)
         {
-            progress("正在处理工坊项目 "+(++n)+" / "+numbers.Length);
+            string name=known.ContainsKey(id)?(string)known[id]["title"]:"";
+            progress("正在处理工坊项目 "+(++n)+" / "+numbers.Length+" · "+(name==""?id.ToString():name));
             try
             {
                 if(!known.ContainsKey(id))throw new InvalidDataException("此项目不可用，或不属于《杀戮尖塔 2》。");
@@ -344,15 +355,14 @@ sealed partial class SteamBridge:IDisposable
             }
             catch(Exception ex){failed.Add(id+"　"+ex.Message);}
         }
-        return new Map{{"ok",successful.Count},{"successful",successful.ToArray()},{"failed",failed}};
+        return new Map{{"ok",successful.Count},{"successful",successful.ToArray()},{"failed",failed},{"info",info}};
     }
     static byte[] Bytes(string s){return U8.GetBytes(s+"\0");}
     static void Accepted(byte ok,string what){if(ok==0)throw new InvalidOperationException("Steam 未接受"+what+"，请检查内容和权限。");}
     void SetTags(ulong update,string[] labels)
     {
-        if(labels.Length==0)return;
         var vals=new List<IntPtr>();
-        var data=new TagArray{values=Marshal.AllocHGlobal(labels.Length*IntPtr.Size),length=labels.Length};
+        var data=new TagArray{values=labels.Length==0?IntPtr.Zero:Marshal.AllocHGlobal(labels.Length*IntPtr.Size),length=labels.Length};
         try
         {
             for(int i=0;i<labels.Length;i++)
@@ -362,7 +372,7 @@ sealed partial class SteamBridge:IDisposable
             }
             Accepted(Api<TagCall>("SetItemTags")(ugc,update,ref data,0),"项目标签");
         }
-        finally{foreach(var ptr in vals)Marshal.FreeHGlobal(ptr);Marshal.FreeHGlobal(data.values);}
+        finally{foreach(var ptr in vals)Marshal.FreeHGlobal(ptr);if(data.values!=IntPtr.Zero)Marshal.FreeHGlobal(data.values);}
     }
     public Map Publish(PublishDraft d,string content,string preview,Action<string> remember)
     {
@@ -392,6 +402,7 @@ sealed partial class SteamBridge:IDisposable
         if(preview!=null)Api<Change>("SetItemPreview");
         if(d.Title!="")Api<Change>("SetItemTitle");
         if(d.Description!="")Api<Change>("SetItemDescription");
+        if(d.Title!=""||d.Description!="")Api<Change>("SetItemUpdateLanguage");
         if(d.Tags.Length>0)Api<TagCall>("SetItemTags");
         if(d.Visibility>=0)Api<Visible>("SetItemVisibility");
         string stage="before",newId="";
@@ -412,6 +423,7 @@ sealed partial class SteamBridge:IDisposable
             }
             ulong update=Api<Start>("StartItemUpdate")(ugc,App,id);
             if(update==Invalid||update==0)throw new InvalidOperationException("无法创建工坊更新任务。");
+            if(d.Title!=""||d.Description!="")Accepted(Api<Change>("SetItemUpdateLanguage")(ugc,update,Bytes(d.Language)),"作品语言");
             if(d.Title!="")Accepted(Api<Change>("SetItemTitle")(ugc,update,Bytes(d.Title)),"标题");
             if(d.Description!="")Accepted(Api<Change>("SetItemDescription")(ugc,update,Bytes(d.Description)),"说明");
             if(d.Visibility>=0)Accepted(Api<Visible>("SetItemVisibility")(ugc,update,d.Visibility),"可见性");

@@ -91,7 +91,33 @@ async function installReview(pkg,folder){
  let i=M.findIndex(m=>m.source==='mods_directory'&&m.id===pkg.id);if(i>=0)jump(i);
  notify(uiT('已安装 ')+pkg.id+uiT('，请确认启停状态'))
 }
-const sortFields={priority:'优先级',kind:'类型',file:'文件名',name:'模组名',id:'MOD ID',author:'作者',updated:'更新时间',created:'创建时间',subscribed:'订阅时间',size:'文件大小'};
+// Workshop publication timestamps are independent of the local file system.
+function workshopTime(m,field){
+ if(!m.workshop)return '';
+ const candidates=[workshopFacts.get(m.workshop),subscription(m),m.online]
+  .map(v=>v?.[field]).filter(s=>typeof s==='string'&&/^\d{4}-\d\d-\d\d \d\d:\d\d(:\d\d)?$/.test(s)).sort();
+ return candidates.at(-1)||''
+}
+function workshopDates(m){
+ if(!m.workshop)return '';
+ const when=(k,label)=>'<div><span>'+uiT(label)+'</span><time>'+esc(workshopTime(m,k)||uiT('暂无资料'))+'</time></div>';
+ return '<div class="workshopDates"><div class="dateHead"><span>'+icon('steam',14)+uiT('工坊时间')+'</span>'+
+  (state.localOnly?'':btn('refreshDates',uiT('刷新'),'reload','small plain',uiT('刷新工坊标题与时间')))+
+  '</div>'+when('created','首次上传')+when('updated','最近更新')+(subscription(m)?.subscribed?when('subscribed','订阅时间'):'')+'</div>'
+}
+async function refreshDates(i,el){
+ const m=M[i];if(!m?.workshop||state.localOnly)return;
+ el.disabled=true;
+ try{
+  const facts=await api('workshopInfo',{ids:[m.workshop]});
+  if(!facts?.[m.workshop]?.created&&!facts?.[m.workshop]?.updated)throw Error();
+  workshopFacts.set(m.workshop,facts[m.workshop]);
+  if(M.includes(m)){const y=$('#detail .inset')?.scrollTop||0;tagMods();draw();if($('#detail .inset'))$('#detail .inset').scrollTop=y}
+  notify(uiT('已刷新工坊资料。'))
+ }catch{notify(uiT('暂时无法读取公开资料。可以在排序菜单中读取 Steam 订阅时间。'),true)}
+ finally{el.disabled=false}
+}
+const sortFields={priority:'优先级',kind:'类型',file:'文件名',name:'模组名',id:'MOD ID',author:'作者',updated:'工坊更新时间',created:'工坊上传时间',subscribed:'订阅时间',fileUpdated:'本地修改时间',fileCreated:'本地创建时间',size:'文件大小'};
 const displaySort=side=>({field:'priority',desc:false,...(prefs.sort?.[side]||{})});
 const atPriority=side=>displaySort(side).field==='priority'&&!displaySort(side).desc;
 const collation=new Intl.Collator('zh-CN',{sensitivity:'base',numeric:true});
@@ -103,11 +129,13 @@ function sortList(list,side){
    switch(key){
     case 'priority':return priorities.get(i)??(100000+i);
     case 'file':return m.manifest.split(/[\\/]/).at(-1);
+    case 'name':return displayModName(m);
     case 'kind':return m.kind;
     case 'size':return m.bytes;
     case 'subscribed':return q?.subscribed||'';
-    case 'updated':return q?.updated||m.online?.updated||m.updated;
-    case 'created':return q?.created||m.online?.created||m.created;
+    case 'updated':case 'created':return workshopTime(m,key);
+    case 'fileUpdated':return m.updated;
+    case 'fileCreated':return m.created;
     default:return String(m[key]??'')
    }
  };
@@ -137,8 +165,9 @@ async function setDisplay(side,changes){
 }
 function sortHint(i,side){
  const m=M[i],k=displaySort(side).field,q=subscription(m);
- let t=k==='file'?m.manifest.split(/[\\/]/).at(-1):k==='size'?humanBytes(m.bytes):k==='created'?q?.created||m.online?.created||m.created:k==='updated'?q?.updated||m.online?.updated||m.updated:k==='subscribed'?q?.subscribed||uiT('未知'):'';
- return t?'<span class="sortHint">'+esc(t)+'</span>':''
+ let t=k==='file'?m.manifest.split(/[\\/]/).at(-1):k==='size'?humanBytes(m.bytes):k==='fileUpdated'?m.updated:k==='fileCreated'?m.created:
+  ['created','updated','subscribed'].includes(k)&&m.workshop?workshopTime(m,k)||uiT('未知'):'';
+ return t?'<span class="sortHint" title="'+esc(uiT(sortFields[k])+' · '+t)+'">'+esc(t)+'</span>':''
 }
 const folders=()=>Array.isArray(prefs.folders)?prefs.folders.filter(g=>g&&typeof g.name==='string'&&Array.isArray(g.items)):[];
 const groupsOf=m=>folders().filter(g=>g.items.includes(modKey(m)));

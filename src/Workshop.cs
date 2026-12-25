@@ -425,14 +425,43 @@ static class Workshop
         }
         return byId;
     }
+    // A recipient may not be subscribed yet. Only send numeric Workshop IDs to
+    // Steam's public endpoint, never the invite, playset, local names or files.
+    public static Map Info(object[] requested,bool allowCache=false){
+        if(requested==null||requested.Length==0||requested.Length>MaxItems||requested.Any(x=>!(x is string)))
+            throw new InvalidDataException("无效的工坊列表。");
+        string[] ids=requested.Cast<string>().Distinct().ToArray();
+        foreach(string id in ids)SteamBridge.Identifier(id);
+        var result=new Map();
+        var fetch=new List<string>();
+        foreach(string id in ids){
+            var cached=allowCache?Load(id):null;
+            if(cached!=null&&!String.IsNullOrWhiteSpace(Field(cached,"title",384))){
+                result[id]=new Map{{"title",Field(cached,"title",384)},{"created",Field(cached,"created",32)},{"updated",Field(cached,"updated",32)}};
+                if(DateTime.UtcNow-LastCheck(id)<TimeSpan.FromHours(12))continue;
+            }
+            fetch.Add(id);
+        }
+        if(fetch.Count==0)return result;
+        Map details;
+        try{details=Details(new Session(),fetch.ToArray());}
+        catch(Exception)when(allowCache&&result.Count>0){return result;}
+        foreach(var pair in details){
+            var row=(Map)pair.Value;
+            result[pair.Key]=new Map{{"title",Field(row,"title",384)},
+                {"created",Date(Field(row,"time_created",16))},{"updated",Date(Field(row,"time_updated",16))}};
+        }
+        return result;
+    }
     static bool Stale(string id)
     {
         try
         {
             Map cached=Load(id);
             if(cached==null || cached.ContainsKey("fallback"))return true;
+            bool incomplete=Field(cached,"created",32)==""||Field(cached,"updated",32)=="";
             return DateTime.UtcNow-File.GetLastWriteTimeUtc(PathFor(id))>
-                TimeSpan.FromHours(Field(cached,"image",100000)==""?3:48);
+                TimeSpan.FromHours(incomplete||Field(cached,"image",100000)==""?3:12);
         }
         catch{return true;}
     }
@@ -491,7 +520,7 @@ static class Workshop
                          Preview(Field((Map)row,"preview_url",2048))!=null)details[id]=row;
                     // A valid CDN path can still work when Steam's public metadata service is unavailable.
                     bool direct=Field(old,"image",100000)==""&&(KnownPreview(old)!=null||details.ContainsKey(id));
-                    if(mode!="client"&&!(direct&&(mode=="missing"||mode=="auto")))query.Add(id);
+                    if(mode!="client"&&(!direct||mode=="all"||Field(old,"created",32)==""||Field(old,"updated",32)==""))query.Add(id);
                 }
                 if(!unavailable&&query.Count!=0)
                 {
@@ -545,6 +574,8 @@ static class Workshop
                         if(String.IsNullOrWhiteSpace(title))title=mods.First(m=>m.workshop==id).name;
                         string updated=row==null?Field(old,"updated",32):fromClient?Field(row,"updated",32):Date(Field(row,"time_updated",16));
                         string created=row==null?Field(old,"created",32):fromClient?Field(row,"created",32):Date(Field(row,"time_created",16));
+                        if(updated=="")updated=Field(old,"updated",32);
+                        if(created=="")created=Field(old,"created",32);
                         var rec=new Map {{"title",title},{"tags",Tags(row??old)},{"description",Field(fromClient||row==null?old:row,"description",12288)},
                             {"image",image},{"preview",prevKey},{"updated",updated},{"created",created}};
                         try{Save(id,rec);}

@@ -183,6 +183,7 @@ public static class Config
             State s = new State(settingsPath,null);
             return new Map {
                 {"revision",s.Revision}, {"enabled",s.Enabled}, {"items",s.Items},
+                {"modRevision",Hash(Utf8.GetBytes(Json().Serialize(s.Mods)))+"."+Hash(s.Plan)},
                 {"hasPlan",s.Plan != null}, {"planDiff",s.Plan != null && Diff(s.Items,s.PlanItems)}, {"planItems",s.PlanItems}
             };
         }
