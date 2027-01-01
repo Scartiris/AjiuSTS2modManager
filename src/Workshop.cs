@@ -445,7 +445,7 @@ static class Workshop
         if(fetch.Count==0)return result;
         Map details;
         try{details=Details(new Session(),fetch.ToArray());}
-        catch(Exception)when(allowCache&&result.Count>0){return result;}
+        catch(Exception){if(allowCache&&result.Count>0)return result;throw;}
         foreach(var pair in details){
             var row=(Map)pair.Value;
             result[pair.Key]=new Map{{"title",Field(row,"title",384)},

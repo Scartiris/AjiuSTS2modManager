@@ -8,6 +8,9 @@ using System.Linq;
 using System.Collections.Generic;
 using System.Text;
 using System.Text.RegularExpressions;
+#if FULL_DESKTOP
+using PhotoSauce.MagicScaler;
+#endif
 using Map=System.Collections.Generic.Dictionary<string,object>;
 
 // The UI uses the actual Steamworks call boundary, never translated error
@@ -106,6 +109,8 @@ sealed class Studio
             workspace=new AuthorWorkspace(source);
             files=new ContentSet(workspace.Content,true);Folder=Path.GetFullPath(folder);
             autoImage=workspace.Image;
+            if(autoImage=="")autoImage=AuthorWorkspace.AnimatedCovers
+                .Select(s=>Path.Combine(workspace.Content,s)).FirstOrDefault(File.Exists)??"";
             if(autoImage=="")autoImage=files.Mod.cover;
             if(autoImage=="")autoImage=new[]{"image.png","image.jpg","image.jpeg","cover.png","preview.png","mod_image.png"}
                 .Select(s=>Path.Combine(workspace.Content,s)).FirstOrDefault(File.Exists)??"";
@@ -161,33 +166,91 @@ sealed class Studio
         }
         throw new InvalidDataException("预览图太大，请换一张更小的图片。");
     }
+    // Re-encode from the original on each attempt. The static photo encoder
+    // draws a single frame, so a GIF must never fall back to that path.
+    static byte[] CompressGif(byte[] source,int frames,ref int width,ref int height)
+    {
+#if FULL_DESKTOP
+        // Bound the work for highly compressed animations. Start with an
+        // estimate, then use the actual encoded size for the next scale.
+        long pixels=(long)width*height*frames;
+        if(pixels>240000000L||frames>1200)
+            throw new InvalidDataException("GIF 太长或分辨率过高，请缩短动画或降低分辨率后再试。");
+        double scale=Math.Min(1,Math.Min(1800.0/Math.Max(width,height),Math.Sqrt(12000000.0/pixels)));
+        scale=Math.Min(scale,Math.Sqrt((double)PhotoLimit/source.Length));
+        for(int attempt=0;attempt<5;attempt++){
+            var settings=new ProcessImageSettings{
+                Width=Math.Max(1,(int)Math.Round(width*scale)),
+                Height=Math.Max(1,(int)Math.Round(height*scale)),
+                ResizeMode=CropScaleMode.Max,
+                DecoderOptions=new GifDecoderOptions(Range.All,false),
+                EncoderOptions=new GifEncoderOptions(attempt<2?256:128,null,DitherMode.None)
+            };
+            if(!settings.TrySetEncoderFormat("image/gif"))break;
+            using(var output=new MemoryStream()){
+                MagicImageProcessor.ProcessImage(source,output,settings);
+                if(output.Length>=PhotoLimit){
+                    scale*=Math.Min(.85,.93*Math.Sqrt((double)PhotoLimit/output.Length));
+                    continue;
+                }
+                output.Position=0;
+                using(var check=Image.FromStream(output,false,true)){
+                    if(check.RawFormat.Guid!=ImageFormat.Gif.Guid||check.GetFrameCount(FrameDimension.Time)!=frames)break;
+                    width=check.Width;height=check.Height;
+                    return output.ToArray();
+                }
+            }
+        }
+#endif
+        throw new InvalidDataException("无法在保留动画的情况下压缩封面，请选用小于 1 MB 的 GIF。");
+    }
     public object SetCover(string file)
     {
         if(file==""){cover=null;coverExt="";return null;}
         if(files==null)throw new InvalidOperationException("请先选择作品。");
         var f=new FileInfo(file);LocalMods.CheckParents(f.DirectoryName);
         if(!f.Exists||f.Length<12||f.Length>48L*1024*1024||(f.Attributes&FileAttributes.ReparsePoint)!=0)
-            throw new InvalidDataException("请选择不超过 48 MB 的 JPG 或 PNG 普通图片文件。");
+            throw new InvalidDataException("请选择不超过 48 MB 的 JPG、PNG 或 GIF 普通图片文件。");
         byte[] bytes;
-        using(var input=File.OpenRead(f.FullName)){
+        using(var input=File.OpenRead(f.FullName))
+        using(var reader=new BinaryReader(input)){
             if(input.Length!=f.Length)throw new IOException("图片已变更，请重新选择。");
-            using(var temp=new MemoryStream()){input.CopyTo(temp);bytes=temp.ToArray();}
+            bytes=reader.ReadBytes((int)f.Length);
+            if(bytes.Length!=f.Length)throw new IOException("图片已变更，请重新选择。");
         }
         bool jpeg=bytes[0]==255&&bytes[1]==216,png=bytes[0]==137&&bytes[1]==80&&bytes[2]==78&&bytes[3]==71;
-        if(!jpeg&&!png)throw new InvalidDataException("请选择 JPG 或 PNG 图片。");
-        using(var m=new MemoryStream(bytes))using(var image=Image.FromStream(m,false,false))
-        {
-            int width=image.Width,height=image.Height;
-            if(width<1||height<1||(long)width*height>48000000||!(image.RawFormat.Guid==ImageFormat.Jpeg.Guid||image.RawFormat.Guid==ImageFormat.Png.Guid))
-                throw new InvalidDataException("请使用 JPG 或 PNG 预览图，尺寸不超过 4800 万像素。");
-            string ext=image.RawFormat.Guid==ImageFormat.Jpeg.Guid?"jpeg":"png";
-            bool compressed=bytes.Length>=PhotoLimit||Math.Max(width,height)>8192;
-            if(compressed)bytes=Compress(image,out width,out height,out ext);
-            else using(var probe=new Bitmap(image,16,16)){probe.GetPixel(0,0);}
-            coverExt=ext=="jpeg"?".jpg":".png";cover=bytes;
-            return new {name=f.Name,width=width,height=height,bytes=bytes.Length,compressed=compressed,format=ext,
-                data="data:image/"+ext+";base64,"+Convert.ToBase64String(bytes)};
-        }
+        string header=Encoding.ASCII.GetString(bytes,0,6);
+        bool gif=header=="GIF87a"||header=="GIF89a";
+        if(!jpeg&&!png&&!gif)throw new InvalidDataException("请选择 JPG、PNG 或 GIF 图片。");
+        // Check the GIF logical screen before the decoder allocates a canvas.
+        if(gif&&(long)BitConverter.ToUInt16(bytes,6)*BitConverter.ToUInt16(bytes,8)>48000000)
+            throw new InvalidDataException("封面尺寸无效或超过 4800 万像素。");
+        int width,height,frames=1;
+        string ext=gif?"gif":jpeg?"jpeg":"png";
+        bool compressed;
+        try{
+            using(var m=new MemoryStream(bytes,false))
+            using(var image=Image.FromStream(m,false,gif)){
+                width=image.Width;height=image.Height;
+                if(width<1||height<1||(long)width*height>48000000)
+                    throw new InvalidDataException("封面尺寸无效或超过 4800 万像素。");
+                if(image.RawFormat.Guid!=(gif?ImageFormat.Gif:jpeg?ImageFormat.Jpeg:ImageFormat.Png).Guid)
+                    throw new InvalidDataException("请选择 JPG、PNG 或 GIF 图片。");
+                compressed=bytes.Length>=PhotoLimit||Math.Max(width,height)>8192;
+                if(gif){
+                    frames=image.GetFrameCount(FrameDimension.Time);
+                    if(compressed)bytes=CompressGif(bytes,frames,ref width,ref height);
+                }else if(compressed)bytes=Compress(image,out width,out height,out ext);
+                else using(var probe=new Bitmap(image,16,16)){probe.GetPixel(0,0);}
+            }
+        }catch(InvalidDataException){throw;}
+        catch(Exception ex){throw new InvalidDataException("封面无法解码，请重新导出 JPG、PNG 或 GIF 后再试。",ex);}
+        // Commit only after validation so cancelling or failing to replace a
+        // picture cannot desynchronize the editor and the upload.
+        var result=new {name=f.Name,width,height,frames,bytes=bytes.Length,compressed,format=ext,
+            data="data:image/"+ext+";base64,"+Convert.ToBase64String(bytes)};
+        coverExt=ext=="jpeg"?".jpg":"."+ext;cover=bytes;
+        return result;
     }
     public object Publish(string game,Map args,Action<string> progress,Action<string> remember)
     {

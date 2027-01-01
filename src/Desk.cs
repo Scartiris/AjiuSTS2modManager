@@ -566,6 +566,16 @@ sealed partial class Desk
         Write(Paths,paths);
         return Scan();
     }
+    // Keep the native dialog on the UI thread and process frames on a worker.
+    public Func<object> PickPreview(IWin32Window owner)
+    {
+        using(var input=new OpenFileDialog{RestoreDirectory=true,Filter=Translate("工坊主封面|*.png;*.jpg;*.jpeg;*.gif|GIF 动图|*.gif"),Title=Translate("选择工坊主封面（JPG、PNG 或 GIF）"),CheckFileExists=true})
+        {
+            if(input.ShowDialog(owner)!=DialogResult.OK)return null;
+            string file=input.FileName;
+            return ()=>studio.SetCover(file);
+        }
+    }
     public object Interactive(IWin32Window owner,string op,Map a)
     {
         string filter=Translate("播放集文件 (*.json)|*.json");
@@ -582,12 +592,6 @@ sealed partial class Desk
                 {
                     if(input.ShowDialog(owner)!=DialogResult.OK)return false;
                     studio.Clear();studio.Folder=input.SelectedPath;return true;
-                }
-            case "previewPicker":
-                using(var input=new OpenFileDialog{RestoreDirectory=true,Filter=Translate("工坊预览图|*.png;*.jpg;*.jpeg"),Title=Translate("选择工坊主封面（JPG 或 PNG，超过限制将自动压缩副本）"),CheckFileExists=true})
-                {
-                    if(input.ShowDialog(owner)!=DialogResult.OK)return null;
-                    return studio.SetCover(input.FileName);
                 }
             case "coverPicker":
                 using(var input=new OpenFileDialog{RestoreDirectory=true,Filter=Translate("封面图片|*.png;*.jpg;*.jpeg;*.bmp"),Title=Translate("选择你画的管理器封面"),CheckFileExists=true})

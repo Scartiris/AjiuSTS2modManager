@@ -193,7 +193,9 @@ sealed class LocalMods
             if((root==""||root.EndsWith("\\",StringComparison.Ordinal))&&map.ContainsKey(root+"workshop.json")){
                 var workspace=new Dictionary<string,ZipArchiveEntry>(Match);
                 foreach(var item in pkg.Files)workspace.Add("content\\"+item.Key,item.Value);
-                foreach(string file in new[]{"workshop.json","image.png","description.txt","mod_id.txt","uploaded_content.txt"}){
+                string cover=AuthorWorkspace.CoverFiles.FirstOrDefault(name=>map.ContainsKey(root+name));
+                if(cover!=null)workspace.Add(cover,map[root+cover]);
+                foreach(string file in new[]{"workshop.json","description.txt","mod_id.txt","uploaded_content.txt"}){
                     ZipArchiveEntry entry;
                     if(map.TryGetValue(root+file,out entry))workspace.Add(file,entry);
                 }

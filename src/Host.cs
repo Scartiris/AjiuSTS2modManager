@@ -382,7 +382,11 @@ partial class DeskWindow:Form {
             try{
                 if(sessionRequired.Contains(op))await StopSubscriptionWatch();
                 object result;
-                if(op=="authorZipPicker"||op=="sourcePicker"||op=="previewPicker"||op=="coverPicker"||op=="folderPicker"||op=="zipPicker"||op=="browse"||op=="import"||op=="export"||op=="open"||op=="launch"||op=="copy"||op=="paste")result=desk.Interactive(this,op,a);
+                if(op=="previewPicker"){
+                    var read=desk.PickPreview(this);
+                    result=read==null?null:await Task.Run(read);
+                }
+                else if(op=="authorZipPicker"||op=="sourcePicker"||op=="coverPicker"||op=="folderPicker"||op=="zipPicker"||op=="browse"||op=="import"||op=="export"||op=="open"||op=="launch"||op=="copy"||op=="paste")result=desk.Interactive(this,op,a);
                 else result=await Task.Run(()=>desk.Action(op,a));
                 Reply(id,result,null);
             }finally{busy=false;}

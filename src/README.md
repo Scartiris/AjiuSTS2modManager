@@ -1,4 +1,4 @@
-# 阿九的尖塔Mod管理器 v1.0.13
+# 阿九的尖塔Mod管理器 v1.0.18
 
 面向 Windows 10 / 11 x64 的《杀戮尖塔 2》Steam 版 MOD 管理器。桌面窗口使用 WinForms 和 WebView2，完整版使用自包含的 .NET 10，兼容版使用 .NET Framework 4.8。游戏读取目标为 v0.115.0，支持 Mod Launch Manager 的 v1 启动方案。角色、配色与书房封面按阿九提供的美术素材设计。
 
@@ -12,6 +12,14 @@
 - GameRelease.cs 校验本机 Steam 清单的应用编号、安装目录和已挂载分支。SteamWorkshopCache.cs 按 Steam 库、工坊编号及已安装的 manifest 匹配工坊快照。Compatibility.js 区分明确的范围冲突、目标版本提示、作者说明和缺失信息。没有版本上限时，较低的最低版本本身不会触发过期标记。
 - ModDrag.js 用指针事件实现两栏拖动。未启用栏的顺序保存在管理器偏好中，右栏顺序由当前草稿管理。应用更改才写入游戏。联机码沿用 ST2- 和 spire2/1 格式，已识别的常见分支以 [public] 或 [public-beta] 附在游戏版本字段内。旧码无分支时可继续导入。
 - 代码签名与更新包签名是两套机制。随附的是本体更新用公钥，程序不含发版私钥或 Windows 签名证书。更换更新公钥会影响已安装版本对后续版本的验证。
+
+## 工坊动态封面
+
+在「上传新 MOD」或「更新我的 MOD」的「工坊主封面」处选择 GIF。编辑页和核对页均可预览动画。新建时会尝试读取随包图，更新时默认保留原图，需要替换时点「选择图片」或「用随包图」。
+
+使用 `workshop.json` 工作目录或 ZIP 时，把 `image.gif` 放在 `workshop.json` 旁，与 `content` 文件夹同级。若同时有 `image.png`，优先读取 GIF。普通 MOD 目录也可在主清单旁放 `image.gif`、`preview.gif` 或 `cover.gif`，目录内的文件会随 MOD 内容一起分发。
+
+[Steamworks 工坊主封面](https://partner.steamgames.com/doc/api/ISteamUGC#SetItemPreview)支持 GIF、JPG 和 PNG。符合限制的 GIF 保留原字节。完整版使用 PhotoSauce.MagicScaler 0.15.0 在本机尝试把超限 GIF 缩成小于 1 MB 的副本，并检查帧数。处理失败会提示另选图片。兼容版需自行准备小于 1 MB 的 GIF。上传流程不会改写原图。
 
 ## 编译
 
@@ -50,7 +58,7 @@
 
 ## 可重复的检查
 
-从仓库根目录运行。第一个命令用临时游戏库模拟订阅、写入延迟、下载中、重复项和退订清理。第二个命令需要 PowerShell 7.2 或更高版本，在本地核对两种安装包、更新包、增量文件、更新源及 RSA 签名。请把 `-Folder` 指向已下载全部发行附件的目录。两个测试都不连接 Steam。
+从仓库根目录运行。第一个命令用临时游戏库模拟订阅、写入延迟、下载中、重复项和退订清理，并检查新建与更新时的 GIF 暂存、压缩与保留原图。第二个命令需要 PowerShell 7.2 或更高版本，在本地核对两种安装包、更新包、增量文件、更新源及 RSA 签名。请把 `-Folder` 指向已下载全部发行附件的目录。两个测试都不连接 Steam。
 
 ```powershell
 dotnet run --project .\tests\WorkshopChecks.csproj -c Release

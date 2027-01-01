@@ -13,6 +13,7 @@
     <NoWarn>$(NoWarn);SYSLIB0014;SYSLIB0057</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
     <Compile Include="WorkshopChecks.cs;..\src\*.cs" Exclude="..\src\.build-*.cs" />
     <Reference Include="Microsoft.Web.WebView2.Core">
       <HintPath>..\src\lib\WV\lib_manual\netcoreapp3.0\Microsoft.Web.WebView2.Core.dll</HintPath>

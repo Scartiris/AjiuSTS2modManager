@@ -151,6 +151,9 @@ sealed class AuthorWorkspace
     public readonly bool Official;
     public readonly Map Hints=new Map();
     public readonly List<string> Notes=new List<string>();
+    // Fixed names only. An author can include a static fallback alongside image.gif.
+    internal static readonly string[] AnimatedCovers={"image.gif","workshop_preview.gif","mod_preview.gif","preview.gif","cover.gif","mod_image.gif"};
+    internal static readonly string[] CoverFiles=AnimatedCovers.Concat(new[]{"image.png","image.jpg","image.jpeg"}).ToArray();
     public static readonly string[] Categories={"nudity","frequent_violence","adult_only","gratuitous_nudity","general_mature"};
     static string ReadFile(string path,int limit)
     {
@@ -194,8 +197,8 @@ sealed class AuthorWorkspace
         try{cfg=new JavaScriptSerializer{RecursionLimit=16,MaxJsonLength=1024*1024}.DeserializeObject(ReadFile(meta,1024*1024)) as Map;}
         catch{throw new InvalidDataException("无法读取工作目录下的 workshop.json，请检查格式或直接选择 content 文件夹。");}
         if(cfg==null)throw new InvalidDataException("workshop.json 需要一个 JSON 对象。");
-        string desc=Path.Combine(Source,"description.txt"),image=Path.Combine(Source,"image.png");
-        if(File.Exists(image))Image=image;
+        string desc=Path.Combine(Source,"description.txt");
+        Image=CoverFiles.Select(name=>Path.Combine(Source,name)).FirstOrDefault(File.Exists)??"";
         Hints["title"]=Text(cfg,"title");
         Hints["description"]=File.Exists(desc)?ReadFile(desc,128*1024):Text(cfg,"description");
         Hints["note"]=Text(cfg,"changeNote");

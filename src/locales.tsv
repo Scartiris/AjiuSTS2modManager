@@ -1122,9 +1122,12 @@ ZIP 分发包	Release ZIP	配布用ZIP
 改为更新作品	Update instead	既存作品を更新
 主封面	Main cover	メイン画像
 工坊主封面	Workshop cover	工房メイン画像
-· 已压缩副本	· Compressed copy	· 圧縮コピー
+已压缩副本	Compressed copy	圧縮コピー
 本次保留工坊原图	Keeping the original cover	元のカバーを維持
-JPG 或 PNG，超出限制自动压缩	JPG or PNG, compressed if needed	JPG・PNG対応。必要に応じて圧縮
+支持 JPG、PNG 和动态 GIF	JPG, PNG and animated GIF supported	JPG・PNG・アニメーションGIFに対応
+动态 GIF · {0} 帧	Animated GIF · {0} frames	アニメーションGIF · {0}フレーム
+静态 GIF	Still GIF	静止GIF
+正在处理工坊封面…	Preparing Workshop cover…	ワークショップのカバーを処理中…
 上次提交	Last submission	前回の投稿
 未标版本	Unversioned	バージョンなし
 ·　文件内容未变化	· Files unchanged	· ファイル変更なし
@@ -1279,10 +1282,13 @@ MOD 目录不存在，请重新扫描：	Mod folder missing. Rescan first.	MOD�
 分发包中没有可用的预览图。	No usable preview image in the package.	配布パッケージに使用可能な画像がありません。
 预览图太大，请换一张更小的图片。	Preview too large. Choose a smaller image.	画像が大きすぎます。小さな画像を指定してください。
 请先选择作品。	Select an item first.	先に作品を選んでください。
-请选择不超过 48 MB 的 JPG 或 PNG 普通图片文件。	Choose a regular JPG or PNG file up to 48 MB.	48 MB以下の通常のJPGまたはPNGを選択してください。
+请选择不超过 48 MB 的 JPG、PNG 或 GIF 普通图片文件。	Choose a regular JPG, PNG or GIF file up to 48 MB.	48 MB以下の通常のJPG、PNG、GIFファイルを選択してください。
 图片已变更，请重新选择。	Image changed. Select it again.	画像が変わりました。選び直してください。
-请选择 JPG 或 PNG 图片。	Choose a JPG or PNG image.	JPGまたはPNG画像を選択してください。
-请使用 JPG 或 PNG 预览图，尺寸不超过 4800 万像素。	Use JPG or PNG up to 48 megapixels.	4800万画素以下のJPGまたはPNGを指定してください。
+请选择 JPG、PNG 或 GIF 图片。	Choose a JPG, PNG or GIF image.	JPG、PNG、GIFのいずれかを選択してください。
+封面尺寸无效或超过 4800 万像素。	The cover dimensions are invalid or exceed 48 megapixels.	カバー画像のサイズが無効か、4800万画素を超えています。
+GIF 太长或分辨率过高，请缩短动画或降低分辨率后再试。	This GIF is too long or too large to process. Shorten the animation or reduce the resolution.	GIFが長すぎるか解像度が高すぎます。再生時間を短くするか解像度を下げてください。
+无法在保留动画的情况下压缩封面，请选用小于 1 MB 的 GIF。	Could not compress this cover while preserving the animation. Choose a GIF under 1 MB.	アニメーションを維持したまま圧縮できませんでした。1 MB未満のGIFを選択してください。
+封面无法解码，请重新导出 JPG、PNG 或 GIF 后再试。	Cannot decode the cover. Export it again as JPG, PNG or GIF.	カバーを読み込めません。JPG、PNG、GIFのいずれかで再度書き出してください。
 请先重新选择作品目录或 ZIP。	Select the source folder or ZIP again.	作品フォルダーまたはZIPを選び直してください。
 请为新作品选择一张预览图。	Choose a cover for the new item.	新作のカバーを選んでください。
 Steam 已创建项目	Steam created item	Steamが作成した作品
@@ -1330,8 +1336,8 @@ Steam 已接收作品，本机未能保存完整记录。请记下上方工坊�
 单个 MOD 压缩包 (*.zip)|*.zip	Single mod ZIP (*.zip)|*.zip	単体MODのZIP (*.zip)|*.zip
 选择自己的分发 ZIP，仅读取，不安装	Open release ZIP for inspection only	配布ZIPを読み取り専用で開く（インストールなし）
 选择自己的 MOD 分发目录，或含 workshop.json 与 content 的官方工作目录	Choose your release folder or a workspace with workshop.json and content	配布先フォルダーまたはworkshop.jsonとcontentを含む作業フォルダーを選択
-工坊预览图|*.png;*.jpg;*.jpeg	Workshop cover|*.png;*.jpg;*.jpeg	工房カバー|*.png;*.jpg;*.jpeg
-选择工坊主封面（JPG 或 PNG，超过限制将自动压缩副本）	Choose a Workshop cover (JPG or PNG, compressed if needed)	工房のカバーを選択（JPG・PNG、必要に応じて圧縮）
+工坊主封面|*.png;*.jpg;*.jpeg;*.gif|GIF 动图|*.gif	Workshop cover|*.png;*.jpg;*.jpeg;*.gif|Animated GIF|*.gif	工房カバー|*.png;*.jpg;*.jpeg;*.gif|アニメーションGIF|*.gif
+选择工坊主封面（JPG、PNG 或 GIF）	Choose a Workshop cover (JPG, PNG or GIF)	工房のカバーを選択（JPG・PNG・GIF）
 封面图片|*.png;*.jpg;*.jpeg;*.bmp	Cover image|*.png;*.jpg;*.jpeg;*.bmp	カバー画像|*.png;*.jpg;*.jpeg;*.bmp
 选择你画的管理器封面	Choose manager artwork	管理画面の表紙を選択
 选择要扫描的 MOD 目录，可包含多个 MOD 子文件夹	Choose a folder to scan for mods, including subfolders	サブフォルダーも含めてMODを検索する場所を選択

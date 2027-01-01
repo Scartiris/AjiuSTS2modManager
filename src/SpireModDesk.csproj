@@ -33,6 +33,7 @@
     <NoWarn>$(NoWarn);SYSLIB0014;SYSLIB0057</NoWarn>
   </PropertyGroup>
   <ItemGroup>
+    <PackageReference Include="PhotoSauce.MagicScaler" Version="0.15.0" />
     <EmbeddedResource Include="AutoApply.js" LogicalName="AutoApply.js" />
     <Compile Include="*.cs" Exclude=".build-*.cs"/>
     <Reference Include="Microsoft.Web.WebView2.Core">

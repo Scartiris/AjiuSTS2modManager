@@ -264,6 +264,14 @@ function defaultPubLanguage(title){
 const pubLanguages=
 
   [['english','English'],['schinese','简体中文'],['tchinese','繁體中文'],['japanese','日本語'],['koreana','한국어'],['french','Français'],['german','Deutsch'],['spanish','Español'],['russian','Русский'],['portuguese','Português'],['brazilian','Português - Brasil'],['italian','Italiano'],['polish','Polski'],['dutch','Nederlands'],['turkish','Türkçe'],['thai','ไทย'],['vietnamese','Tiếng Việt'],['ukrainian','Українська'],['bulgarian','Български'],['czech','Čeština'],['danish','Dansk'],['finnish','Suomi'],['greek','Ελληνικά'],['hungarian','Magyar'],['norwegian','Norsk'],['romanian','Română'],['latam','Español - Latinoamérica'],['swedish','Svenska']];
+function coverDetails(preview,isUpdate){
+ if(!preview)return (isUpdate?uiT('本次保留工坊原图')+' · ':'')+uiT('支持 JPG、PNG 和动态 GIF');
+ const type=preview.format==='gif'?(preview.frames>1?uiF('动态 GIF · {0} 帧',preview.frames):uiT('静态 GIF')):'';
+ return [preview.name,type,preview.width+' × '+preview.height,humanBytes(preview.bytes),preview.compressed?uiT('已压缩副本'):''].filter(Boolean).join(' · ')
+}
+function loadCover(op){
+ return job(uiT('正在处理工坊封面…'),op)
+}
 function pubEditor(pkg,target,d,preview,expanded){
  const isUpdate=!!target;
  // Keep this list aligned with the tags observed in the local Steam Workshop
@@ -274,7 +282,7 @@ function pubEditor(pkg,target,d,preview,expanded){
  const deps=[...new Set(pkg.requires.map(id=>M.find(m=>m.id===id&&m.workshop)?.workshop).filter(x=>x&&x!==d.workshop))];
  const mk=publicMark.map((s,n)=>!n?'':'<label><input type="checkbox" value="'+n+'" '+(d.descriptors.includes(n)||target?.descriptors?.includes(n)?'checked ':'')+(target?.descriptors?.includes(n)?'disabled':'')+'>'+esc(uiT(s))+'</label>').join('');
  let source=(preview?uiT('<img class="pubImage" alt="主封面" src="')+esc(preview.data)+'">':'<div class="pubImage placeholder">'+icon('image',29)+'</div>')+
-  uiT('<div><b>工坊主封面</b><div class="sub">')+(preview?esc(preview.name)+' · '+preview.width+' × '+preview.height+' · '+humanBytes(preview.bytes)+(preview.compressed?uiT(' · 已压缩副本'):''):isUpdate?uiT('本次保留工坊原图'):uiT('JPG 或 PNG，超出限制自动压缩'))+'</div></div>';
+  uiT('<div><b>工坊主封面</b><div class="sub">')+esc(coverDetails(preview,isUpdate))+'</div></div>';
  return '<div data-room class="studio">'+authorStage(1)+targetHeader(target)+publicationFiles(pkg)+
    (prior?uiT('<p class="sub">上次提交 ')+esc(prior.version||uiT('未标版本'))+'　·　'+esc(prior.time)+(prior.hash===pkg.key?uiT('　·　文件内容未变化'):'')+'</p>':'')+
    (isUpdate?uiT('<div class="pubHelper"><span>只填更新日志即可替换文件，留空的资料保持原样。</span>')+choice('original',uiT('载入工坊资料'),'plain')+(pkg.official||pkg.source==='workspace'?choice('workspace',uiT('载入工作区资料'),'plain'):'')+'</div>':'')+
@@ -319,7 +327,7 @@ function confirmation(pkg,target,d,preview){
  return '<div data-room class="pubConfirm">'+authorStage(2)+'<div class="hubTitle"><div><strong>'+esc(d.title||original||d.workshop)+'</strong><p>'+esc(updating?uiT('更新工坊 #')+d.workshop:uiT('创建新工坊作品'))+'　·　'+esc(visibility)+'</p></div>'+(preview?'<img class="previewSm" src="'+esc(preview.data)+uiT('" alt="工坊主封面">'):'')+'</div>'+
    '<div class="setting"><div class="grow"><b>'+esc(pkg.id)+'　'+esc(pkg.version)+'</b><div class="path">'+esc(pkg.root)+'</div></div><b>'+humanBytes(pkg.bytes)+'</b></div>'+publicationFiles(pkg)+
    (updating&&d.title&&original!==d.title?uiT('<p>原标题　')+esc(original)+'</p>':'')+
-   uiT('<p>更新日志　')+esc(d.note)+'</p><p class="sub">'+esc(uiT('语言')+' '+(pubLanguages.find(x=>x[0]===d.language)?.[1]||'English')+'　·　'+(d.description?uiT('已填写说明'):updating?uiT('保留原说明'):uiT('未填说明'))+'　·　'+(d.tags?uiT('标签 ')+d.tags:updating?uiT('保留原标签'):uiT('未添加标签'))+'　·　'+(preview?uiT('上传主封面'):uiT('保留原图')))+'</p>'+
+   uiT('<p>更新日志　')+esc(d.note)+'</p><p class="sub">'+esc(uiT('语言')+' '+(pubLanguages.find(x=>x[0]===d.language)?.[1]||'English')+'　·　'+(d.description?uiT('已填写说明'):updating?uiT('保留原说明'):uiT('未填说明'))+'　·　'+(d.tags?uiT('标签 ')+d.tags:updating?uiT('保留原标签'):uiT('未添加标签'))+'　·　'+(preview?.frames>1?uiF('动态 GIF · {0} 帧',preview.frames):preview?uiT('上传主封面'):uiT('保留原图')))+'</p>'+
    additions.map(a=>'<p class="sub">'+esc(a)+'</p>').join('')+
    '<p class="amber">'+(updating?uiT('本次将替换原项目的全部分发文件，沿用原工坊编号。'):uiT('提交后 Steam 将创建新条目。'))+(language==='en'?' ':'')+uiT('请确保清单内没有私人文件。</p>')+
    (pkg.members?.length>1?uiT('<label class="agree"><input type="checkbox" id="bundleOk"> 确认将以上主 MOD 和子 MOD 一起提交到同一个作品</label>'):'')+
@@ -357,7 +365,7 @@ async function editPublication(pkg,target=null,separate=false){
    if(!target&&d.visibility!==2)d.visibility=2;
    expanded=!!(d.description||d.tags||d.dependencies||d.descriptors.length)
  }
- if(!target&&pkg.hasImage)try{preview=await api('bundledPreview')}catch(e){notify(e.message+uiT('，可另选主封面'),true)}
+ if(!target&&pkg.hasImage)try{preview=await loadCover('bundledPreview')}catch(e){notify(e.message+uiT('，可另选主封面'),true)}
  if(!target&&hints.visibility>=0&&hints.visibility!==2)pkg.warnings.push(uiT('工作区可见性为“')+visibilityText(hints.visibility)+uiT('”。新作品默认仅自己可见，需要公开时请手动选择。'));
  while(true){
     const updating=!!target;
@@ -390,7 +398,7 @@ async function editPublication(pkg,target=null,separate=false){
       expanded=true;continue
     }
     if(a==='bundle'||a==='image'){
-      try{preview=(await api(a==='bundle'?'bundledPreview':'previewPicker'))||preview}catch(e){await box(uiT('图片无法读取'),esc(e.message))}continue
+      try{preview=(await loadCover(a==='bundle'?'bundledPreview':'previewPicker'))||preview}catch(e){await box(uiT('图片无法读取'),esc(e.message))}continue
     }
     if(a==='clear'){await api('clearPreview');preview=null;continue}
     if(a!=='next')continue;

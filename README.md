@@ -2,7 +2,7 @@
 
 为《杀戮尖塔 2》Steam 版制作的 Windows 桌面工具。管理本地与创意工坊 MOD，保存多套播放集，和朋友同步联机顺序。
 
-**[下载 v1.0.17 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.17/SpireModDesk-Desktop-Starter-1.0.17.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.17)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
+**[下载 v1.0.18 完整版 · Windows x64](https://github.com/Scartiris/AjiuSTS2modManager/releases/download/v1.0.18/SpireModDesk-Desktop-Starter-1.0.18.zip)**　·　[发行说明与校验文件](https://github.com/Scartiris/AjiuSTS2modManager/releases/tag/v1.0.18)　·　[旧版接入自动更新](docs/updates.md)　·　[从源码构建](src/README.md)
 
 支持简体中文、English、日本語。完整版和兼容版均包含作者上传、更新作品和联机分享功能。按 `F1` 打开离线图解。
 
@@ -30,7 +30,7 @@
 | 查看封面 | 单击 MOD 切换左侧封面，点大图放大。按 `Esc` 返回书房。可按来源和类型筛选。 |
 | 查看新订阅 | 保持管理器打开，在工坊订阅。Steam 写入本机记录和文件后，默认会自动刷新。新订阅从未启用栏开始。 |
 | 更新 MOD | 在「设置 → 工坊 MOD 更新」查看排队与安装状态。默认跟随 Steam 下载，主动请求更新可单独开启。 |
-| 作者发布 | 在「上传 / 更新」中选择上传新 MOD 或更新自己的作品，核对内容、预览、可见性和作品编号后再提交。 |
+| 作者发布 | 在「上传 / 更新」中选择上传新 MOD 或更新自己的作品，主封面支持动态 GIF。更新作品时可选择「用随包图」或「选择图片」替换封面，未选择时保留原图。 |
 
 ### 刚订阅的 MOD 在哪里？
 
@@ -59,15 +59,15 @@
 
 ## 更新与校验
 
-首次使用 Desktop-Starter 包时会识别随附的签名更新配置。完整版也内置同一份签名配置。v1.0.10 自动更新会收到功能相同的兼容版，继续使用系统的 .NET Framework 4.8。默认自动检查并提醒，可在「设置 → 管理器更新」切换为「自动下载，下次启动安装」。已有用户可[复制作者更新码](docs/updates.md)连接本仓库。
+首次使用 Desktop-Starter 包时会识别随附的签名更新配置。完整版也内置同一份签名配置。本次发布仅更新 Windows x64 完整版。旧版 .NET Framework 用户可下载 Desktop-Starter 并在独立目录解压使用。默认自动检查并提醒，可在「设置 → 管理器更新」切换为「自动下载，下次启动安装」。已有用户可[复制作者更新码](docs/updates.md)连接本仓库。
 
-发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.17 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
+发行页提供 SHA-256 校验值。程序使用发布公钥验证本体更新，公钥指纹为 `3DECD4BF5AF41298`。v1.0.18 未附 Windows Authenticode 签名，Windows 可能显示「未知发布者」。请从本仓库的 Releases 下载。
 
 ## 源码和美术版权
 
 - 项目代码沿用 [MIT 许可证](LICENSE)。[构建指南](src/README.md)包含完整版、兼容版、本地模式和发版助手的编译方法。
 - **角色图、头像、书房原画及相关美术由阿九大魔王保留版权，不适用 MIT 许可。** 详见[美术作品版权声明](ARTWORK.md)。
-- [WebView2](src/THIRD-PARTY.txt) 和 [.NET](src/lib/DotNet/) 按各自许可分发。本项目是玩家制作的非官方工具，与 Mega Crit 和 Valve 无隶属关系。
+- [WebView2 和 PhotoSauce.MagicScaler](src/THIRD-PARTY.txt) 和 [.NET](src/lib/DotNet/) 按各自许可分发。本项目是玩家制作的非官方工具，与 Mega Crit 和 Valve 无隶属关系。
 
 ## English · 日本語
 
